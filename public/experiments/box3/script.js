@@ -41,6 +41,7 @@ const thumbs = Array.from(document.querySelectorAll(".cd-thumb"));
 /* ---------- State ---------- */
 let activeIndex = -1;       // which CD is on the platter (-1 = none)
 let isPaused = false;
+let playbackRequestId = 0;
 let isBusy = false;         // true while a CD is flying onto the platter
 let spinAngle = 0;
 let spinSpeed = 0;
@@ -204,6 +205,7 @@ async function placeCd(index, ghost, fromPoint, fromScaleOverride) {
     thumbs[index].querySelector(".cd-art").getBoundingClientRect().width / ghostSize;
 
   // If something is already playing: lift the arm, fade the old music, slow the vinyl
+  playbackRequestId += 1;
   clearTimeout(pendingMusicTimer);
   card.classList.remove("is-playing");
   spinTarget = 0;
@@ -263,11 +265,17 @@ function unlockAudio(audio) {
 }
 
 function startAudio(audio) {
+  const requestId = ++playbackRequestId;
+  const selectedIndex = activeIndex;
   audio.currentTime = 0;
   audio.volume = 0;
   const playPromise = audio.play();
   if (playPromise) {
     playPromise.catch((error) => {
+      if (requestId === playbackRequestId && selectedIndex === activeIndex && !isPaused) {
+        isPaused = true;
+        updatePlaybackToggle();
+      }
       console.warn("Audio playback could not start.", error);
     });
   }
@@ -314,13 +322,14 @@ playbackToggle.addEventListener("click", (event) => {
   pendingMusicTimer = null;
 
   if (isPaused) {
+    const requestId = ++playbackRequestId;
     const playPromise = audio.play();
     isPaused = false;
     spinTarget = SETTINGS.spinSpeed;
     updatePlaybackToggle();
     if (playPromise) {
       playPromise.catch((error) => {
-        if (selectedIndex === activeIndex) {
+        if (requestId === playbackRequestId && selectedIndex === activeIndex) {
           isPaused = true;
           updatePlaybackToggle();
         }
@@ -331,6 +340,7 @@ playbackToggle.addEventListener("click", (event) => {
     return;
   }
 
+  playbackRequestId += 1;
   cancelAnimationFrame(audio._fadeFrame);
   audio.pause();
   isPaused = true;
