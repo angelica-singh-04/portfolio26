@@ -1,0 +1,520 @@
+@import "tailwindcss";
+
+/* ============================================================
+   1. DESIGN VALUES — change these first!
+   ============================================================ */
+:root {
+  /* Colours */
+  --background: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #8c8c8c;
+  --card-background: #f6f6f6;
+  --chip-background: #ffffff;
+  --border: #eeeeee;
+
+  /* Font */
+  --font-main: "Inter", sans-serif;
+  --font-size-body: 15px;
+  --font-size-small: 13px;
+
+  /* Layout */
+  --page-width: 600px;
+  --page-padding-top: 110px;
+
+  /* Shapes */
+  --radius-card: 22px;
+  --radius-chip: 10px;
+  --radius-icon: 5px;
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.05);
+
+  /* Speed of animations */
+  --transition-speed: 350ms;
+}
+
+/* ============================================================
+   2. PAGE BASICS
+   ============================================================ */
+html,
+body {
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { display: none; }
+
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--page-padding-top) 20px 100px;
+}
+
+.section-title { color: var(--text-secondary); }
+.muted { color: var(--text-secondary); }
+
+/* Links with the dotted underline */
+.dotted-link {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  transition: color var(--transition-speed);
+}
+.dotted-link:hover { color: var(--text-secondary); }
+
+/* Small white label pill */
+.chip {
+  background: var(--chip-background);
+  border-radius: var(--radius-chip);
+  font-size: var(--font-size-small);
+  padding: 6px 10px;
+}
+
+/* ============================================================
+   3. HEADER (clock, flower, intro)
+   ============================================================ */
+.clock {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+}
+
+.flower-image { display: block; object-fit: contain; }
+
+/* Swap flowers with a small pop, without rotating them. */
+.flower-change { animation: flower-change 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes flower-change {
+  0%   { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   4. EXPERIENCE
+   ============================================================ */
+.company-icon {
+  /* border-radius: var(--radius-icon); */
+  /* display: block; */
+  height: 16px;
+  object-fit: contain;
+  width: 16px;
+}
+
+.experience-row { transition: color var(--transition-speed); }
+.experience-row:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 3px; }
+.experience-row .company-name {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.experience-row-active .company-name {
+  text-decoration: underline dotted;
+}
+.experience-row .company-name {
+  transition: color 0.3s ease;
+}
+
+.experience-row:hover .company-name,
+.experience-row-active .company-name {
+  color: #898989;
+}
+
+.pointer-logo {
+  border-radius: 6px;
+  height: 28px;
+  left: -100px;
+  object-fit: contain;
+  pointer-events: none;
+  position: fixed;
+  top: -100px;
+  transform: translate(12px, 12px);
+  transition: opacity 120ms ease;
+  width: 28px;
+  z-index: 20;
+}
+.pointer-logo-visible { opacity: 1; }
+.pointer-logo:not(.pointer-logo-visible) { opacity: 0; }
+
+/* The floating card (hidden until a row is hovered) */
+.info-card {
+  /* background: var(--card-background); */
+  background: #FAFAFA;
+  border-radius: 12px;
+  /* border-radius: var(--radius-card); */
+  /* box-shadow: var(--shadow-card); */
+  opacity: 0;
+  padding: 16px 16px;
+  pointer-events: none; /* stops the card from stealing the mouse = no flicker */
+  transform: translateY(6px);
+  transition: top var(--transition-speed) ease,
+              opacity var(--transition-speed) ease,
+              transform var(--transition-speed) ease;
+}
+.info-card-visible { opacity: 1; transform: translateY(0); }
+.info-card-content { animation: info-card-content-in 320ms ease-out both; }
+@keyframes info-card-content-in {
+  0% { opacity: 0; transform: translateY(4px) scale(0.995); }
+  72% { opacity: 1; transform: translateY(-1px) scale(1.002); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.info-card-point {
+  align-items: flex-start;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size:13px;
+}
+.info-card-point .flower-image { flex: 0 0 16px; }
+.info-card-point p { margin: 0; }
+.info-card-point strong { color: var(--text-primary); font-weight: 500; }
+.info-card-footer {
+  color: var(--text-secondary);
+  display: flex;
+  font-size: var(--font-size-small);
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* ============================================================
+   5. SELECTED WORK
+   ============================================================ */
+.work-row:hover span { text-decoration: underline dotted; text-underline-offset: 4px; color:#8c8c8c; }
+
+.work-preview { position: relative; font-size:13px; font-weight: 500; }
+
+.preview-card {
+  /* background: var(--card-background);
+  border-radius: var(--radius-card); */
+  background: #FAFAFA;
+  border-radius: 12px;
+  flex: 1;
+  height: 0;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: height var(--transition-speed), opacity var(--transition-speed), transform var(--transition-speed), visibility var(--transition-speed);
+  visibility: hidden;
+}
+.preview-card-visible {
+  height: 132px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+.preview-image {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  transform: scale(1.04);
+  transition: opacity var(--transition-speed), transform var(--transition-speed);
+  width: 100%;
+}
+.preview-image-visible { opacity: 1;  }
+.preview-card .chip { position: relative; z-index: 1; color: #555555; background: #ffffff; font-size: 11px; font-weight: 300; padding: 4px 6px; border-radius: 4px; gap:2px; }
+
+/* ============================================================
+   6. EXPERIMENTS
+   ============================================================ */
+.experiments-row {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: calc(50vw + 280px);
+}
+.experiments-row::-webkit-scrollbar { display: none; }
+
+.experiment-column {
+  display: flex;
+  flex: 0 0 min(377px, calc(100vw - 40px));
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  scroll-snap-align: start;
+  width: min(417px, calc(100vw - 40px));
+}
+
+.experiment-card {
+  --mx: 0;
+  --my: 0;
+  background: #f7f7f7;
+  border-radius: var(--radius-card);
+  display: block;
+  flex: none;
+  height: 377px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.experiment-preview {
+  align-items: var(--preview-align-y, center);
+  display: flex;
+  inset: 0;
+  justify-content: var(--preview-align-x, center);
+  overflow: var(--preview-overflow, hidden);
+  position: absolute;
+}
+.experiment-preview-expanded {
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+.experiment-preview-frame {
+  background: var(--preview-background, transparent);
+  border-radius: var(--preview-radius, 0);
+  box-sizing: border-box;
+  height: var(--preview-height, 100%);
+  max-height: var(--preview-max-height, 100%);
+  max-width: var(--preview-max-width, 100%);
+  overflow: var(--preview-overflow, hidden);
+  padding: var(--preview-padding, 0);
+  position: relative;
+  transform: scale(var(--preview-scale, 1));
+  transform-origin: var(--preview-transform-origin, center);
+  width: var(--preview-width, 100%);
+}
+.experiment-asset,
+.experiment-embed {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+.experiment-asset { object-fit: contain; }
+.experiment-embed,
+.experiment-component { border: 0; inset: 0; position: absolute; }
+.experiment-component { height: 100%; width: 100%; }
+.experiment-tags {
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  position: absolute;
+  right: 14px;
+  transition: opacity var(--transition-speed);
+}
+.experiment-card:hover .experiment-tags,
+.experiment-card:focus-visible .experiment-tags { opacity: 1; }
+.experiment-label,
+.experiment-tags { z-index: 2; }
+
+.experiment-open-link {
+  align-items: center;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid #e4e4e4;
+  border-radius: 50%;
+  color: #555;
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  transition: opacity var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+  width: 34px;
+  z-index: 4;
+}
+.experiment-open-link svg {
+  fill: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 16px;
+}
+.experiment-column:hover .experiment-open-link,
+.experiment-open-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.experiment-open-link:hover { background: #f0f0f0; color: #111; }
+
+.experiment-heading-actions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+.experiment-scroll-button,
+.experiment-expand-button,
+.experiment-dialog-close {
+  align-items: center;
+  border: 1px solid #e4e4e4;
+  border-radius: 50%;
+  color: #555;
+  display: inline-flex;
+  justify-content: center;
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+}
+.experiment-scroll-button {
+  height: 32px;
+  width: 32px;
+}
+.experiment-scroll-button:hover,
+.experiment-expand-button:hover,
+.experiment-dialog-close:hover {
+  background: #f0f0f0;
+  color: #111;
+}
+.experiment-scroll-button:active,
+.experiment-expand-button:active,
+.experiment-dialog-close:active { transform: scale(.94); }
+.experiment-scroll-button svg,
+.experiment-expand-button svg,
+.experiment-dialog-close svg {
+  fill: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 16px;
+}
+.experiment-expand-button {
+  background: rgba(255, 255, 255, .92);
+  height: 34px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 34px;
+  z-index: 3;
+}
+
+.experiment-dialog {
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  color: inherit;
+  height: min(900px, 100vh);
+  max-height: 100vh;
+  max-width: 100vw;
+  padding: 24px;
+  width: min(1280px, 100vw);
+}
+.experiment-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.experiment-dialog-panel {
+  background: #f7f7f7;
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  width: 100%;
+}
+.experiment-dialog-header {
+  align-items: flex-start;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  gap: 16px;
+}
+.experiment-dialog-header h3 { font-size: 18px; font-weight: 500; margin: 0; }
+.experiment-dialog-header p { color: #666; font-size: 13px; margin: 5px 0 0; }
+.experiment-dialog-close {
+  background: #fff;
+  flex: 0 0 36px;
+  height: 36px;
+  width: 36px;
+}
+.experiment-dialog-media {
+  background: #f7f7f7;
+  border-radius: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.sony-showcase {
+  background: #000;
+  border-radius: var(--radius-card);
+  box-sizing: border-box;
+  padding: 24px;
+  width: 100%;
+}
+.sony-showcase iframe {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  width: 100%;
+}
+
+/* Shape that follows the mouse */
+.shape-mover {
+  position: absolute;
+  transform: translate(calc(var(--mx) * var(--depth)), calc(var(--my) * var(--depth)));
+  transition: transform 400ms ease-out;
+}
+.shape { display: block; transition: transform var(--transition-speed); }
+.shape-circle { border-radius: 50%; }
+.shape-square { border-radius: 14px; }
+.experiment-card:hover .shape { transform: scale(1.15) rotate(12deg); }
+
+/* Floating animations (speed = the seconds value) */
+.float-0 { animation: float 5s ease-in-out infinite; }
+.float-1 { animation: float 7s ease-in-out infinite reverse; }
+.float-2 { animation: float 6s ease-in-out infinite 1s; }
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -14px; }
+}
+
+/* Label that lifts a little on hover */
+.experiment-label {
+  bottom: 14px;
+  left: 14px;
+  opacity: 0;
+  position: absolute;
+  transform: translateY(5px);
+  transition: opacity var(--transition-speed), transform var(--transition-speed);
+}
+.experiment-card:hover .experiment-label,
+.experiment-card:focus-visible .experiment-label {
+  opacity: 1;
+  transform: translateY(-4px);
+}
+.experiment-card:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .experiments-row { width: calc(100vw - 20px); }
+  .experiment-heading-actions { gap: 6px; }
+  .experiment-dialog { height: 100dvh; padding: 8px; width: 100vw; }
+  .experiment-dialog-panel { border-radius: 12px; padding: 12px; }
+}
+
+@media (max-width: 390px) {
+  .experiment-column {
+    flex-basis: calc(100vw - 40px);
+    width: calc(100vw - 40px);
+  }
+
+  @media (hover: none) {
+    .experiment-open-link {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
