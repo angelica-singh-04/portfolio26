@@ -20,9 +20,6 @@ const playBtn = $("playBtn"), prevBtn = $("prevBtn"), nextBtn = $("nextBtn"), re
 const sliderEl = $("slider"), timeCurrentEl = $("timeCurrent"), timeTotalEl = $("timeTotal"), canvas = $("visualizer");
 const waveformEl = $("custom-audio-wave");
 
-// Speaker grille dots (6 x 9, as in Figma)
-$("device").querySelector(".grille").innerHTML = "<i></i>".repeat(54);
-
 // ---------- 3. STATE ----------
 const audio = new Audio();
 audio.preload = "auto";

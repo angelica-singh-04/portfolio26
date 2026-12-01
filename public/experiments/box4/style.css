@@ -1,0 +1,457 @@
+/* =========================================================
+   PROMPT STUDIO — compact portfolio presentation
+   Edit the variables here to customise the component.
+   ========================================================= */
+:root {
+  --page-background: #f7f7f7;
+  --panel-background: #ffffff;
+  --toolbar-background: #f4f4f4;
+  --button-background: #eaeaea;
+  --active-background: #e0e0e0;
+  --text-primary: #080808;
+  --text-secondary: #555555;
+  --placeholder-color: #989898;
+  --border-color: #e0e0e0;
+  --dashed-border: #bbbbbb;
+  --send-background: #121212;
+  --send-text: #ffffff;
+
+  --panel-radius: 19px;
+  --toolbar-radius: 16px;
+  --button-radius: 10px;
+  --thumbnail-radius: 12px;
+  --chip-radius: 999px;
+
+  --panel-shadow: 0 1px 5px rgba(0,0,0,.035), inset 0 1px 2px rgba(255,255,255,.95);
+  --soft-button-shadow: 0 2px 4px rgba(0,0,0,.045), inset 0 2px 3px rgba(255,255,255,.95);
+  --send-shadow: 0 2px 4px rgba(0,0,0,.12), inset 0 2px 3px rgba(255,255,255,.18);
+  --toolbar-shadow: inset 0 1px 2px rgba(0,0,0,.045);
+
+  --font-family: Inter, Arial, Helvetica, sans-serif;
+  --prompt-size: 13px;
+  --toolbar-label-size: 11px;
+  --button-label-size: 11px;
+
+  --fast: 180ms;
+  --normal: 420ms;
+  --slow: 720ms;
+  --smooth-ease: cubic-bezier(.22, 1, .36, 1);
+  --bounce-ease: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--page-background);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  scale: 0.8;
+}
+button, textarea { font: inherit; }
+button { color: inherit; -webkit-tap-highlight-color: transparent; }
+
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Desktop reference size is approximately 416 × 283px. */
+.composer {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  min-height: 0;
+  height: auto;
+  padding: 12px 8px 8px;
+  overflow: hidden;
+  border: 1px solid #e7e7e7;
+  border-radius: 200px;
+  /* border-radius: var(--panel-radius); */
+  background: var(--panel-background);
+  box-shadow: var(--panel-shadow);
+  transition: box-shadow var(--normal) var(--smooth-ease), border-color var(--normal) var(--smooth-ease);
+}
+.composer.is-dragging {
+  border-color: #999;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.045), var(--panel-shadow);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22px;
+  flex: 0 0 auto;
+  padding-right: 6px;
+}
+.close-button {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #eaeaea;
+  cursor: pointer;
+  transition: background var(--normal) var(--smooth-ease), color var(--normal) var(--smooth-ease);
+}
+.close-button:hover { background: #dedede; }
+.close-button:active { background: #d7d7d7; }
+.close-button svg { width: 13px; height: 13px; fill: none; stroke: #050505; stroke-width: 1.6; stroke-linecap: round; }
+.clear-button {
+  padding: 4px 0 4px 12px;
+  border: 0;
+  background: transparent;
+  color: #080808;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--fast) ease;
+}
+.clear-button:hover { color: #777777; }
+.clear-button:active { color: #999999; }
+
+/* The clip animates its height (from script.js) when thumbnails are added,
+   removed or wrap onto a new row. Side padding keeps hover shadows visible. */
+.attachments-clip { margin: 0 -12px; overflow: hidden; flex: 0 0 auto; }
+.attachments {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 10px 10px;
+}
+.attachments.is-empty { padding-top: 0; padding-bottom: 0; }
+.attachment {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: var(--thumbnail-radius);
+}
+.image-attachment {
+  padding: 0;
+  border: 0;
+  background: #e9e9e9;
+  cursor: zoom-in;
+  transition: box-shadow var(--normal) var(--smooth-ease);
+}
+.image-attachment:hover { box-shadow: 0 5px 12px rgba(0,0,0,.10); }
+.image-attachment img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.remove-attachment {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.68);
+  color: white;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--fast) ease;
+}
+.image-attachment:hover .remove-attachment,
+.image-attachment:focus-within .remove-attachment { opacity: 1; }
+.add-attachment { display: none !important; }
+.image-attachment.is-leaving { pointer-events: none; z-index: 0; }
+
+.writing-area {
+  flex: 0 0 auto;
+  min-height: 24px;
+  margin-top: 5px;
+  display: flex;
+  align-items: flex-start;
+}
+#promptInput {
+  width: 100%;
+  min-height: 28px;
+  max-height: 220px;
+  resize: none;
+  overflow-y: hidden;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: var(--prompt-size);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: .005em;
+}
+#promptInput::placeholder {
+  color: var(--placeholder-color);
+  font-style: italic;
+  opacity: 1;
+}
+
+/* Suggestions open/close by animating the grid row from 0fr to 1fr,
+   so the card follows the content frame by frame (no jump). */
+.suggestions-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  flex: 0 0 auto;
+  transition: grid-template-rows 520ms var(--smooth-ease);
+}
+.suggestions-wrap.open { grid-template-rows: 1fr; }
+.suggestions-clip { min-height: 0; overflow: hidden; }
+.suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 0 8px;
+  margin-top: 12px;
+}
+.suggestion-chip {
+  min-height: 25px;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px dashed var(--dashed-border);
+  border-radius: var(--chip-radius);
+  background: rgba(255,255,255,.55);
+  color: #303030;
+  font-size: 9px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 320ms ease, transform 520ms var(--smooth-ease), background var(--normal) var(--smooth-ease), border-color var(--normal) ease, color var(--normal) ease;
+}
+.suggestions-wrap.open .suggestion-chip { opacity: 1; transform: none; }
+.suggestions-wrap.open .suggestion-chip:nth-child(1) { transition-delay: 70ms, 70ms, 0s, 0s, 0s; }
+.suggestions-wrap.open .suggestion-chip:nth-child(2) { transition-delay: 120ms, 120ms, 0s, 0s, 0s; }
+.suggestion-chip:hover { background: #fff; border-color: #888; }
+.suggestion-chip:active { background: #eeeeee; }
+.suggestion-chip span { font-size: 13px; font-weight: 300; }
+.suggestion-chip svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 4px 5px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--toolbar-radius);
+  background: var(--toolbar-background);
+  box-shadow: var(--toolbar-shadow);
+}
+.toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 5px; }
+.tool-button {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: var(--button-radius);
+  background: linear-gradient(145deg, #fafafa, #f0f0f0);
+  box-shadow: var(--soft-button-shadow);
+  cursor: pointer;
+  transition: box-shadow var(--normal) var(--smooth-ease), background var(--normal) ease;
+}
+.tool-button:hover { box-shadow: 0 3px 8px rgba(0,0,0,.09), inset 0 2px 3px rgba(255,255,255,.95); }
+.tool-button:active { background: #e9e9e9; }
+.tool-button svg { width: 17px; height: 17px; fill: none; stroke: #050505; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.enhance-tool svg { width: 16px; height: 16px; }
+.mode-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 3px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 11px;
+  background: #f7f7f7;
+  box-shadow: var(--soft-button-shadow);
+  overflow: hidden;
+}
+.mode-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 8px;
+  background: var(--active-background);
+  transform: translateX(100%);
+  transition: transform 520ms var(--smooth-ease);
+  pointer-events: none;
+}
+.mode-button {
+  position: relative;
+  z-index: 1;
+  min-width: 62px;
+  height: 27px;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5c5c5c;
+  font-size: var(--toolbar-label-size);
+  cursor: pointer;
+  transition: color 380ms var(--smooth-ease);
+}
+.mode-button.active { color: #050505; }
+.mode-button svg { width: 13px; height: 13px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.toolbar-right { margin-left: auto; }
+.send-button {
+  min-width: 68px;
+  height: 35px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #050505;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #222, #050505 42%);
+  color: var(--send-text);
+  box-shadow: var(--send-shadow);
+  font-size: var(--button-label-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow var(--normal) var(--smooth-ease), opacity var(--normal) ease, border-color var(--normal) ease;
+}
+.send-button:hover:not(:disabled) { box-shadow: 0 4px 9px rgba(0,0,0,.2), inset 0 2px 3px rgba(255,255,255,.2); }
+.send-button:active:not(:disabled) { background: #000; }
+.send-button:disabled { opacity: .42; cursor: not-allowed; }
+.send-content { display: inline-flex; align-items: center; gap: 5px; }
+/* Green layer fades in over the dark button (gradients can't be transitioned directly). */
+.send-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #28764c, #145b35);
+  opacity: 0;
+  transition: opacity 420ms var(--smooth-ease);
+}
+.send-button.success::before { opacity: 1; }
+.send-button.success { border-color: #145b35; cursor: default; }
+.send-button.error { background: linear-gradient(180deg, #a74444, #812b2b); }
+.send-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.send-button.is-loading .send-icon { animation: spin 900ms linear infinite; }
+.status-message {
+  position: absolute;
+  left: 50%;
+  bottom: 57px;
+  transform: translate(-50%, 8px);
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(20,20,20,.88);
+  color: white;
+  font-size: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--normal), transform var(--normal) var(--smooth-ease);
+  white-space: nowrap;
+}
+.status-message.visible { opacity: 1; transform: translate(-50%, 0); }
+.drop-message {
+  position: absolute;
+  inset: 8px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--normal) var(--smooth-ease), visibility var(--normal);
+  border: 2px dashed #777;
+  border-radius: 14px;
+  background: rgba(255,255,255,.9);
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.composer.is-dragging .drop-message { opacity: 1; visibility: visible; }
+
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--normal) var(--smooth-ease), visibility var(--normal);
+}
+.preview-modal.open { opacity: 1; visibility: visible; }
+.preview-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(8px); cursor: zoom-out; }
+.preview-content {
+  position: relative;
+  z-index: 1;
+  max-width: min(850px, 92vw);
+  max-height: 88vh;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 25px 70px rgba(0,0,0,.3);
+  transform: translateY(12px) scale(.97);
+  transition: transform 420ms var(--smooth-ease);
+}
+.preview-modal.open .preview-content { transform: translateY(0) scale(1); }
+.preview-content img { display: block; max-width: 100%; max-height: calc(88vh - 24px); object-fit: contain; border-radius: 12px; }
+.preview-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0,0,0,.72); color: #fff; font-size: 22px; cursor: pointer; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@keyframes thumbnail-enter { from { opacity: 0; transform: translateY(5px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes suggestions-open { from { opacity: 0; transform: translateY(-7px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .composer { width: 100%; min-height: 0; padding: 14px 14px 12px; border-radius: 17px; }
+  .attachment { width: 62px; height: 62px; }
+  .writing-area { margin-top: 4px; }
+  #promptInput { font-size: 13px; }
+  .toolbar { gap: 5px; padding: 4px; }
+  .toolbar-left, .toolbar-right { gap: 4px; }
+  .tool-button { width: 32px; height: 34px; }
+  .mode-switch { min-height: 34px; }
+  .mode-button { min-width: 56px; padding: 4px 5px; gap: 4px; font-size: 10px; }
+  .send-button { min-width: 64px; height: 34px; padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

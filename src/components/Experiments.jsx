@@ -229,7 +229,7 @@ export default function Experiments() {
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
-          <a href="/experiments" className="dotted-link muted">view more</a>
+          {/* <a href="/experiments" className="dotted-link muted">view more</a> */}
         </div>
       </div>
 

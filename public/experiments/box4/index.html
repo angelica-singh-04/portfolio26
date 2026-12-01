@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f7">
+  <title>Prompt Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="composer" id="composer" aria-label="Prompt Studio composer">
+      <header class="topbar">
+        <button class="close-button" id="closeButton" type="button" aria-label="Close composer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <button class="clear-button" id="clearButton" type="button">Clear</button>
+      </header>
+
+      <div class="attachments-clip" id="attachmentsClip">
+        <section class="attachments" id="attachments" aria-label="Attached references">
+          <button class="attachment add-attachment" id="addButton" type="button" aria-label="Add attachments">
+            <span class="plus-mark">+</span>
+          </button>
+        </section>
+      </div>
+
+      <section class="writing-area">
+        <label class="visually-hidden" for="promptInput">Describe what you want to create</label>
+        <textarea id="promptInput" rows="1" placeholder="Describe what you want to create..." spellcheck="true"></textarea>
+      </section>
+
+      <div class="suggestions-wrap" id="suggestionsWrap" inert>
+        <div class="suggestions-clip">
+          <section class="suggestions" id="suggestions" aria-label="Prompt suggestions">
+            <button class="suggestion-chip" type="button" data-suggestion="Keep the composition clean, simple and uncluttered.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> Keep it minimal
+            </button>
+            <button class="suggestion-chip" type="button" data-suggestion="Add richer visual details, texture and depth while keeping the composition balanced.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> Add visual details
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <footer class="toolbar">
+        <div class="toolbar-left">
+          <button class="tool-button add-tool" id="toolbarAddButton" type="button" aria-label="Add attachments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+          </button>
+          <button class="tool-button enhance-tool" id="enhanceButton" type="button" aria-label="Prompt suggestions" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.8 5.8 13h5.7l-.9 8.2L18.5 10h-5.8l.7-7.2Z"/></svg>
+          </button>
+          <div class="mode-switch" role="group" aria-label="Output mode">
+            <span class="mode-indicator" id="modeIndicator"></span>
+            <button class="mode-button" type="button" data-mode="image" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3H6a3 3 0 0 0-3 3v3M15 3h3a3 3 0 0 1 3 3v3M21 15v3a3 3 0 0 1-3 3h-3M3 15v3a3 3 0 0 0 3 3h3"/><path d="m9 14 2-2 4 4"/></svg>
+              <span>Image</span>
+            </button>
+            <button class="mode-button active" type="button" data-mode="text" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M9 20h6"/></svg>
+              <span>Text</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button class="send-button" id="sendButton" type="button" disabled>
+            <span class="send-content" id="sendContent">
+              <svg class="send-icon" id="sendIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+              <span id="sendLabel">Send</span>
+            </span>
+          </button>
+        </div>
+      </footer>
+
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <div class="drop-message" id="dropMessage">Drop images to attach</div>
+      <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="preview-modal" id="previewModal" aria-hidden="true">
+    <button class="preview-backdrop" id="previewBackdrop" type="button" aria-label="Close image preview"></button>
+    <div class="preview-content" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button class="preview-close" id="previewClose" type="button" aria-label="Close preview">×</button>
+      <img id="previewImage" alt="Attachment preview">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

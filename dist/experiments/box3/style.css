@@ -1,0 +1,396 @@
+/* =========================================================
+   CD TURNTABLE – STYLES
+   Everything is sized with --u, "one design unit".
+   1 unit = 1 pixel of the original 1448px-wide Figma card,
+   so the whole component scales proportionally.
+   ========================================================= */
+
+/* ---------- 1. Colours (edit these to restyle) ---------- */
+:root {
+  --page-background: #f7f7f7;
+  --card-background: #ffffff;
+  --card-border: #d9d9d9;
+
+  --platter-outer: #e6dcde;
+  --platter-surface: #ece3e3;
+  --platter-edge-light: #f6eff0;
+
+  --hub-light: #ece7e8;
+  --hub-dark: #cfc8c9;
+  --hub-hole: #4a4448;
+
+  --arm-color: #ebe7e7;
+  --pivot-outer: #e4dddd;
+  --pivot-inner: #ece6e6;
+  --stylus-red: #d1262f;
+
+  --thumb-ring: #e6dddf;
+  --active-orange-1: #ff9500;
+  --active-orange-2: #ffc21a;
+
+  --hint-color: #999999;
+
+  /* Animation timing */
+  --arm-duration: 1000ms;
+  --ease-smooth: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ---------- 2. Page ---------- */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--page-background);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 3. Component wrapper (keeps proportions, never overflows) ---------- */
+.component {
+  /* width is limited by screen width AND screen height */
+  width: min(100%, 560px, calc((100vh - 32px) * 1448 / 1676));
+  container-type: inline-size;
+}
+
+/* ---------- 4. Card ---------- */
+.card {
+  --u: calc(100cqw / 1448);   /* one design unit */
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1448 / 1676;
+  background: var(--card-background);
+  border: calc(2 * var(--u)) solid var(--card-border);
+  border-radius: calc(190 * var(--u));
+  box-shadow:
+    0 calc(30 * var(--u)) calc(30 * var(--u)) rgba(88, 88, 88, 0.1);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle grain overlay */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 50;
+}
+
+/* ---------- 5. Platter (large vinyl holder) ---------- */
+/* Centre of the platter: x 721, y 638 (design units) */
+.platter {
+  position: absolute;
+  left: calc(721 * var(--u));
+  top: calc(638 * var(--u));
+  width: 0;
+  height: 0;
+}
+
+/* Every round platter part is centred on the platter's centre point */
+.platter-base,
+.platter-surface,
+.disc,
+.platter-hub {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* Outer ring */
+.platter-base {
+  width: calc(940 * var(--u));
+  height: calc(940 * var(--u));
+  background: linear-gradient(180deg, #ebe3e4 0%, var(--platter-outer) 100%);
+  border: calc(3 * var(--u)) solid var(--platter-edge-light);
+  box-shadow:
+    inset 0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(120, 100, 105, 0.28),
+    inset 0 calc(-4 * var(--u)) calc(8 * var(--u)) rgba(255, 255, 255, 0.5);
+}
+
+/* Inner recessed surface (what you see when empty) */
+.platter-surface {
+  width: calc(847 * var(--u));
+  height: calc(847 * var(--u));
+  background: var(--platter-surface);
+  border: calc(2 * var(--u)) solid var(--platter-edge-light);
+  box-shadow:
+    0 calc(-3 * var(--u)) calc(5 * var(--u)) rgba(255, 255, 255, 0.7),
+    0 calc(7 * var(--u)) calc(10 * var(--u)) rgba(95, 75, 80, 0.30);
+}
+
+/* The CD lying on the platter */
+.disc {
+  width: calc(828 * var(--u));
+  height: calc(828 * var(--u));
+  overflow: hidden;
+  background: var(--platter-surface);
+  will-change: transform;
+  opacity: 1;
+  transition: opacity 250ms ease;
+}
+.disc.is-empty { opacity: 0; }
+.disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- 6. Spindle / hub (used on platter AND small CDs) ---------- */
+.cd-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 33.5%;                      /* size relative to the CD */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #efeaea 0%, #d6d0d1 100%);
+  box-shadow:
+    0 2px 5px rgba(60, 45, 50, 0.30),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+/* middle raised ring */
+.cd-hub::before {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #d9d3d4 0%, #f3efef 100%);
+  box-shadow: inset 0 1px 2px rgba(70, 55, 60, 0.35);
+}
+/* centre hole */
+.cd-hub::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #6b6468, var(--hub-hole) 70%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Platter hub is a fixed size (200 units) */
+.platter-hub {
+  width: calc(200 * var(--u));
+  height: calc(200 * var(--u));
+  background: linear-gradient(180deg, #e9e3e4 0%, #e1dadb 100%);
+  box-shadow:
+    0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(60, 45, 50, 0.25),
+    inset 0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- 7. Tonearm ---------- */
+/* Pivot centre: x 1145, y 266 */
+.tonearm {
+  position: absolute;
+  left: calc(1145 * var(--u));
+  top: calc(266 * var(--u));
+  width: 0;
+  height: 0;
+  z-index: 10;
+  transform-origin: 0 0;
+  transform: rotate(38.4deg);                          /* resting (off the CD) */
+  transition: transform var(--arm-duration) var(--ease-smooth);
+}
+.card.is-playing .tonearm {
+  transform: rotate(-38.6deg);                          /* playing (on the CD) */
+}
+
+/* The arm bar. Its origin is the pivot; the stylus points to the left. */
+.tonearm-bar {
+  position: absolute;
+  left: calc(-243 * var(--u));
+  top: calc(-27 * var(--u));
+  width: calc(349 * var(--u));
+  height: calc(54 * var(--u));
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eeeaea, var(--arm-color));
+  box-shadow:
+    0 calc(5 * var(--u)) calc(10 * var(--u)) rgba(70, 55, 60, 0.22),
+    0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Red stylus */
+.tonearm-stylus {
+  position: absolute;
+  left: calc(5 * var(--u));
+  top: calc(5 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f06a72, var(--stylus-red) 60%, #b11a23);
+  box-shadow: 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(90, 20, 25, 0.35);
+}
+
+/* Pivot cap (does not rotate, it is a circle) */
+.tonearm-pivot {
+  position: absolute;
+  left: calc(1145 * var(--u));
+  top: calc(266 * var(--u));
+  width: calc(140 * var(--u));
+  height: calc(140 * var(--u));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--pivot-outer);
+  box-shadow:
+    0 calc(5 * var(--u)) calc(10 * var(--u)) rgba(70, 55, 60, 0.25),
+    inset 0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(255, 255, 255, 0.7);
+  z-index: 11;
+}
+.tonearm-pivot-inner {
+  position: absolute;
+  inset: calc(11 * var(--u));
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e9e3e3, var(--pivot-inner));
+  box-shadow:
+    0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(70, 55, 60, 0.25),
+    inset 0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- 8. Small CD shelf ---------- */
+/* Thumbnails are 212 units wide, 40 units apart, centred at y = 1299 */
+.cd-shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1193 * var(--u));
+  display: flex;
+  justify-content: center;
+  gap: calc(40 * var(--u));
+}
+
+.cd-thumb {
+  position: relative;
+  width: calc(212 * var(--u));
+  height: calc(212 * var(--u));
+  padding: 0;
+  border: calc(6 * var(--u)) solid var(--thumb-ring);
+  border-radius: 50%;
+  background: var(--thumb-ring);
+  box-shadow: 0 calc(12 * var(--u)) calc(14 * var(--u)) rgba(70, 55, 60, 0.22);
+  cursor: grab;
+  touch-action: none;                 /* lets fingers drag without scrolling */
+  transition: opacity 250ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  outline: none;
+}
+.cd-thumb:focus-visible { box-shadow: 0 0 0 calc(5 * var(--u)) rgba(255, 149, 0, 0.5); }
+
+/* The artwork area inside the ring (also used by the drag ghost) */
+.cd-art {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+}
+.cd-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Active (selected) CD: orange border */
+.cd-thumb.is-active {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--thumb-ring), var(--thumb-ring)) padding-box,
+    linear-gradient(180deg, var(--active-orange-1), var(--active-orange-2)) border-box;
+  box-shadow: 0 calc(12 * var(--u)) calc(14 * var(--u)) rgba(255, 160, 0, 0.30);
+}
+
+/* Faded while its copy is being dragged */
+.cd-thumb.is-lifted { opacity: 0.4; cursor: grabbing; }
+
+/* ---------- 9. Drag ghost (the CD that follows the finger) ---------- */
+.drag-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+.drag-ghost-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.drag-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 10. Hint text ---------- */
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(1478 * var(--u));
+  margin: 0;
+  text-align: center;
+  font-size: calc(64 * var(--u));
+  line-height: calc(74 * var(--u));
+  color: var(--hint-color);
+  pointer-events: none;
+}
+
+.player-toggle {
+  position: absolute;
+  left: calc(58 * var(--u));
+  top: calc(58 * var(--u));
+  z-index: 60;
+
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+
+  color: var(--hint-color);
+  background: transparent;
+
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.card.has-track .player-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.player-toggle svg {
+  display: block;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  min-height: 16px;
+  fill: currentColor;
+}
+.player-toggle .play-icon { display: none; }
+.player-toggle.is-paused .play-icon { display: block; }
+.player-toggle.is-paused .pause-icon { display: none; }
+
+/* ---------- 11. Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tonearm { transition-duration: 1ms; }
+  .player-toggle { transition-duration: 1ms; }
+}

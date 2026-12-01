@@ -343,7 +343,7 @@ body {
   top: calc(1478 * var(--u));
   margin: 0;
   text-align: center;
-  font-size: calc(52 * var(--u));
+  font-size: calc(64 * var(--u));
   line-height: calc(74 * var(--u));
   color: var(--hint-color);
   pointer-events: none;
@@ -354,27 +354,35 @@ body {
   left: calc(58 * var(--u));
   top: calc(58 * var(--u));
   z-index: 60;
+
   display: grid;
   place-items: center;
-  width: calc(72 * var(--u));
-  height: calc(72 * var(--u));
+
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 0;
+
   color: var(--hint-color);
   background: transparent;
+
   opacity: 0;
   pointer-events: none;
   cursor: pointer;
   transition: opacity 180ms ease;
 }
+
 .card.has-track .player-toggle {
   opacity: 1;
   pointer-events: auto;
 }
+
 .player-toggle svg {
   display: block;
-  width: calc(38 * var(--u));
-  height: calc(38 * var(--u));
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  min-height: 16px;
   fill: currentColor;
 }
 .player-toggle .play-icon { display: none; }

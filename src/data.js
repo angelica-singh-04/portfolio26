@@ -7,6 +7,9 @@ export const profile = {
   name: "Angelica Singh",
   email: "hello@example.com",        // <-- your email
   twitterUrl: "https://x.com/yourhandle", // <-- your X / Twitter profile
+  instagramUrl: "https://www.instagram.com/yourhandle/",
+  linkedinUrl: "https://www.linkedin.com/in/yourhandle/",
+  resumeUrl: "/resume.pdf",
 };
 
 // PNG flower assets used by the header and selected-work list.
@@ -189,12 +192,12 @@ export const projects = [
   { title: "Zomato AI meal planner", url: "/work/zomato-meal-planner", flower: 0,
     image: "/coverimg/zomato.png", tags: ["Figma", "Notion"] },
   { title: "Flutter Kanpur Case study", url: "/work/flutter-kanpur", flower: 1,
-    image: "https://picsum.photos/seed/flutter/700/420", tags: ["Figma", "Illustrator"] },
-  { title: "Airly flight booking", url: "/work/airly", flower: 2,
-    image: "https://picsum.photos/seed/airly/700/420", tags: ["Figma", "Miro"] },
-  { title: "TruDev assessments", url: "/work/trudev", flower: 3,
-    image: "https://picsum.photos/seed/trudev/700/420", tags: ["Figma", "Notion"] },
+    image: "/coverimg/flutter_kanpur.png", tags: ["Figma", "Illustrator"] },
+  { title: "Avelia post flight booking", url: "/work/airly", flower: 2,
+    image: "/coverimg/avelia.png", tags: ["Figma", "Miro"] },
+  { title: "Cache", url: "/work/trudev", flower: 3,
+    image: "/coverimg/cache.png", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
-    image: "https://picsum.photos/seed/system/700/420", tags: ["Figma"] },
+    image: "/coverimg/zomato.png", tags: ["Figma"] },
 ];
 
