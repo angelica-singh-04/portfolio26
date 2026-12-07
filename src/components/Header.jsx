@@ -6,12 +6,7 @@ import {
   XLogo,
 } from "@phosphor-icons/react";
 import { introCompanies, profile } from "../data.js";
-
-function renderBold(text) {
-  return text.split("**").map((part, index) =>
-    index % 2 === 1 ? <strong key={index}>{part}</strong> : part
-  );
-}
+import CompanyHoverContent from "./CompanyHoverContent.jsx";
 
 function CompanyMention({
   company,
@@ -60,19 +55,7 @@ function CompanyMention({
             visibility: cardPosition ? "visible" : "hidden",
           }}
         >
-          <span className="hero-company-cover">
-            {company.image && <img src={company.image} alt="" />}
-          </span>
-          <span className="hero-company-card-meta">
-            <span className="hero-company-role">
-              <img src={company.logo} alt="" />
-              <strong>{company.role}</strong>
-            </span>
-            <span>{company.duration}</span>
-          </span>
-          <span className="hero-company-description">
-            {renderBold(company.points[0])}
-          </span>
+          <CompanyHoverContent company={company} />
         </span>
       )}
     </span>
@@ -206,11 +189,13 @@ export default function Header() {
         <p>
           I&apos;m a product designer based in India, with 3 years of experience across B2B SaaS,
           AI-powered products, and G2C platforms. More{" "}
-          <a className="hero-link hero-link-bold" href="/about">about me :)</a>.
+          <a className="hero-link hero-link-bold" href="/about">about me :)</a>
         </p>
         <p>
           Open to work on your project, drop a mail{" "}
-          <a className="hero-link hero-link-bold" href={`mailto:${profile.email}`}>here :)</a>
+          <a className="hero-link hero-link-bold" href="https://mail.google.com/mail/?view=cm&fs=1&to=angelicasingh2004@gmail.com"
+  target="_blank"
+  rel="noopener noreferrer">here.</a>
         </p>
       </div>
     </header>

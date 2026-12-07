@@ -216,8 +216,63 @@ export const projects = [
     image: "/coverimg/zomato.png", type: "image", tags: ["Figma"] },
 ];
 
-export const aboutTools = [...new Set(projects.flatMap((project) => project.tags))];
-export const aboutAwardsAndCertificates = [
-  { title: "Add award or certificate", issuer: "Add organization", year: "Add year" },
+export const aboutTools = [
+  "Figma",
+  "Framer",
+  "Miro",
+  "Maze",
+  "Hotjar",
+  "Zeplin",
+  "Notion",
+  "Adobe Illustrator",
+  "Photoshop",
+  "LottieFiles",
+  "Procreate",
+  "Claude",
+  "ChatGPT",
 ];
+
+export const aboutHoverCompanies = [
+  { id: "point-blank", ...getExperienceRecord("Point Blank") },
+  { id: "genesis", ...getExperienceRecord("Genesis") },
+  { id: "flutter-kanpur", ...getExperienceRecord("Flutter Kanpur Community") },
+];
+
+const getProjectUrl = (title) => {
+  const project = projects.find((item) => item.title === title);
+  if (!project) throw new Error(`Missing project data for ${title}`);
+  return project.url;
+};
+
+export const aboutWritings = [
+  { title: "Improving an observability platform through design decisions", date: "Coming soon" },
+  {
+    title: "Reimagining the FlutterKanpur Experience",
+    date: "Jan 2025",
+    href: getProjectUrl("Flutter Kanpur Case study"),
+  },
+  {
+    title: "Rethinking the Zomato Experience",
+    date: "May 2025",
+    href: getProjectUrl("Zomato AI meal planner"),
+  },
+  { title: "Reimagining LinkedIn's Web Experience", date: "Apr 2024" },
+  {
+    title: "Beyond the Booking: The Avelia Experience",
+    date: "May 2025",
+    href: getProjectUrl("Avelia post flight booking"),
+  },
+];
+
+export const aboutAwardsAndCertificates = [
+  { achievement: "Winner", title: "Flutter Kanpur Design Hackathon", date: "Coming soon" },
+  { achievement: "Runner-up", title: "UI/UX Competition", date: "Jan 2025" },
+  { achievement: "Winner", title: "Photography Competition", date: "May 2025" },
+];
+
+export const aboutPhotos = Array.from({ length: 6 }, (_, index) => ({
+  id: `photo-${index + 1}`,
+  alt: `Photo placeholder ${index + 1}`,
+  src: null,
+}));
 
