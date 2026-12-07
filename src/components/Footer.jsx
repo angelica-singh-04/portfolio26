@@ -1,24 +1,23 @@
-import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  File01Icon,
-  InstagramIcon,
-  Linkedin01Icon,
-  NewTwitterIcon,
-} from "@hugeicons/core-free-icons";
+  FilePdf,
+  InstagramLogo,
+  LinkedinLogo,
+  XLogo,
+} from "@phosphor-icons/react";
 import { profile } from "../data.js";
 
 const links = [
-  { label: "Instagram", href: profile.instagramUrl, icon: InstagramIcon },
-  { label: "Twitter", href: profile.twitterUrl, icon: NewTwitterIcon },
-  { label: "LinkedIn", href: profile.linkedinUrl, icon: Linkedin01Icon },
-  { label: "Resume", href: profile.resumeUrl, icon: File01Icon },
+  { label: "Instagram", href: profile.instagramUrl, icon: InstagramLogo },
+  { label: "Twitter", href: profile.twitterUrl, icon: XLogo },
+  { label: "LinkedIn", href: profile.linkedinUrl, icon: LinkedinLogo },
+  { label: "Resume", href: profile.resumeUrl, icon: FilePdf },
 ];
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <nav className="footer-links" aria-label="Social profiles and resume">
-        {links.map(({ label, href, icon }) => (
+        {links.map(({ label, href, icon: Icon }) => (
           <a
             key={label}
             className="footer-link"
@@ -28,12 +27,7 @@ export default function Footer() {
             aria-label={label}
             title={label}
           >
-            <HugeiconsIcon
-              icon={icon}
-              size={20}
-              strokeWidth={1.6}
-              aria-hidden="true"
-            />
+            <Icon size={20} weight="regular" aria-hidden="true" />
           </a>
         ))}
       </nav>

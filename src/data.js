@@ -5,10 +5,12 @@
 
 export const profile = {
   name: "Angelica Singh",
-  email: "hello@example.com",        // <-- your email
+  email: "angelicasingh2004@gmail.com",
+  behanceUrl: "https://www.behance.com/angelica21",
   twitterUrl: "https://x.com/yourhandle", // <-- your X / Twitter profile
   instagramUrl: "https://www.instagram.com/yourhandle/",
   linkedinUrl: "https://www.linkedin.com/in/yourhandle/",
+  githubUrl: "https://github.com/yourhandle",
   resumeUrl: "/resume.pdf",
 };
 
@@ -29,10 +31,9 @@ export const experience = [
     current: true,
     logo: "/logos/rapido.png",
     role: "Product Designer",
-    duration: "Oct 2026 - Present",
+    duration: "Oct'26 - Present",
     points: [
-      "Conducted **on-site UX research** and contextual inquiry across restaurant environments, observing end-to-end order management workflows, staff interactions, and online/offline operations to identify user pain points.",
-      "Synthesized field research findings into **workflow insights**, identified usability gaps and product opportunities, and translated them into actionable design recommendations.",
+      "Conducted **on-site restaurant research** to map order management workflows and identify product opportunities."
     ],
   },
   {
@@ -40,10 +41,9 @@ export const experience = [
     current: false,
     logo: "/logos/parseable.png",
     role: "Product Designer",
-    duration: "Aug - Oct 2026",
+    duration: "Aug - Oct'26",
     points: [
-      "Designed **product interfaces, information architectures, and interactive coded animations**, translating complex observability concepts into intuitive experiences while collaborating with engineering and marketing teams.",
-      "Worked on improving **B2B product experiences** by understanding user workflows, identifying usability challenges, and refining interface designs.",
+      "Shaped intuitive **observability workflows** and designed interactive animations for an enterprise platform."
     ],
   },
   {
@@ -51,10 +51,9 @@ export const experience = [
     current: false,
     logo: "/logos/rapsora.png",
     role: "Freelance Product Designer",
-    duration: "Jun - Jul 2026",
+    duration: "Jun - Jul'26",
     points: [
-      "Designed end-to-end workflows for a **G2C PLEDGE Portal**, serving **Promoters** and **Government Departments** across the full application and approval lifecycle.",
-      "Translated **complex government policies** and stakeholder requirements into **developer-ready Figma specs**.",
+      "Designed end-to-end **G2C PLEDGE Portal workflows** for promoters and government departments."
     ],
   },
   {
@@ -62,7 +61,7 @@ export const experience = [
     current: false,
     logo: "/logos/trudev.png",
     role: "Freelance Product Designer",
-    duration: "Jun - Jul 2026",
+    duration: "Jun - Jul'26",
     points: [
       "Designed **end-to-end UX** for a **B2B developer assessment platform**, simplifying hiring workflows with adaptive assessments, coding evaluations, and ATS integration.",
     ],
@@ -71,10 +70,10 @@ export const experience = [
     company: "Lazy Trunk",
     current: false,
     logo: "/logos/lazytrunk.png",
-    role: "Visual and UI/UX Design Intern",
-    duration: "Aug - Oct 2025",
+    role: "Visual & UI/UX Design Intern",
+    duration: "Aug - Oct'25",
     points: [
-      "Designed interfaces and visual assets across multiple social party game apps by designing **reusable UI patterns, gaming assets, and game-specific experiences**.",
+      "Designed **game interfaces**, reusable UI patterns and visual assets for social party games."
     ],
   },
   {
@@ -84,7 +83,7 @@ export const experience = [
     role: "UI/UX Designer",
     duration: "Mar - May 2025",
     points: [
-      "Designed interfaces for **AI-powered SaaS products**, translating requirements into intuitive user experiences and refining designs through client feedback.",
+      "Designed user interfaces for **AI-powered SaaS products**, refining experiences through client feedback."
     ],
   },
   {
@@ -92,9 +91,9 @@ export const experience = [
     current: false,
     logo: "/logos/wandergiene.png",
     role: "UI/UX & Graphic Designer",
-    duration: "Nov 2024 - Jan 2025",
+    duration: "Nov'24 - Jan'25",
     points: [
-      "Designed **AI-powered travel planning experiences** by mapping user journeys and translating product requirements into intuitive itinerary creation, destination discovery, and AI interaction flows.",
+      "Designed **AI-driven travel experiences** covering itinerary creation and destination discovery."
     ],
   },
   {
@@ -127,6 +126,22 @@ export const experience = [
       "Led the design team, driving UI/UX and collaborating with developers and marketing on community initiatives.",
     ],
   },
+];
+
+const getExperienceRecord = (companyName) => {
+  const record = experience.find((item) => item.company === companyName);
+  if (!record) throw new Error(`Missing experience data for ${companyName}`);
+  return record;
+};
+
+export const introCompanies = [
+  { id: "rapido", name: "Rapido", ...getExperienceRecord("Rapido (Ownly)") },
+  { id: "parseable", name: "Parseable", ...getExperienceRecord("Parseable") },
+  { id: "rapsora", name: "Rapsora Technologies", ...getExperienceRecord("Rapsora Technologies") },
+  { id: "trudev", name: "TruDev", ...getExperienceRecord("TruDev") },
+  { id: "lazy-trunk", name: "Lazy Trunk", ...getExperienceRecord("Lazy Trunk") },
+  { id: "artizence", name: "Artizence", ...getExperienceRecord("Artizence") },
+  { id: "wandergenie", name: "WanderGenie", ...getExperienceRecord("WanderGenie LLM") },
 ];
 // export const experience = [
 //   {
@@ -199,5 +214,10 @@ export const projects = [
     image: "/coverimg/cache.png", type: "image", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
     image: "/coverimg/zomato.png", type: "image", tags: ["Figma"] },
+];
+
+export const aboutTools = [...new Set(projects.flatMap((project) => project.tags))];
+export const aboutAwardsAndCertificates = [
+  { title: "Add award or certificate", issuer: "Add organization", year: "Add year" },
 ];
 
