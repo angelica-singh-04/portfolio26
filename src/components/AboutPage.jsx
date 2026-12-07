@@ -1,14 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   BehanceLogo,
+  Blueprint,
+  ChalkboardSimple,
+  ChatCircleDots,
   EnvelopeSimple,
-  FigmaLogo,
-  FramerLogo,
+  Fire,
+  FrameCorners,
+  ImageSquare,
   LinkedinLogo,
-  Layout,
-  NotionLogo,
-  OpenAiLogo,
+  Notepad,
   PaintBrush,
+  Path,
+  PenNib,
+  Play,
+  Shapes,
+  Sparkle,
   XLogo,
 } from "@phosphor-icons/react";
 import {
@@ -23,19 +30,19 @@ import { playClick } from "../sound.js";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
 
 const toolIcons = {
-  Figma: { Icon: FigmaLogo },
-  Framer: { Icon: FramerLogo },
-  Miro: { src: "/tool-icons/miro.svg" },
-  Maze: { src: "/tool-icons/maze.svg" },
-  Hotjar: { src: "/tool-icons/hotjar.svg" },
-  Zeplin: { Icon: Layout },
-  Notion: { Icon: NotionLogo },
-  "Adobe Illustrator": { src: "/tool-icons/adobe-illustrator.svg" },
-  Photoshop: { src: "/tool-icons/adobe-photoshop.svg" },
-  LottieFiles: { src: "/tool-icons/lottiefiles.svg" },
+  Figma: { Icon: Shapes },
+  Framer: { Icon: FrameCorners },
+  Miro: { Icon: ChalkboardSimple },
+  Maze: { Icon: Path },
+  Hotjar: { Icon: Fire },
+  Zeplin: { Icon: Blueprint },
+  Notion: { Icon: Notepad },
+  "Adobe Illustrator": { Icon: PenNib },
+  Photoshop: { Icon: ImageSquare },
+  LottieFiles: { Icon: Play },
   Procreate: { Icon: PaintBrush },
-  Claude: { src: "/tool-icons/claude.svg" },
-  ChatGPT: { Icon: OpenAiLogo },
+  Claude: { Icon: Sparkle },
+  ChatGPT: { Icon: ChatCircleDots },
 };
 
 const socialLinks = [
@@ -125,9 +132,8 @@ function AboutHoverLink({
             <CompanyHoverContent company={item.company} />
           ) : (
             <span className="about-interest-content">
-              <strong>{item.name}</strong>
-              <span className="about-interest-grid" aria-label={`${item.name} image placeholders`}>
-                {Array.from({ length: 9 }, (_, index) => (
+              <span className="about-interest-grid" aria-label={`${item.name} image gallery`}>
+                {Array.from({ length: 6 }, (_, index) => (
                   <span key={index} aria-hidden="true" />
                 ))}
               </span>
@@ -293,11 +299,7 @@ export default function AboutPage() {
                   aria-label={tool}
                   aria-describedby={`about-tool-${toolId}`}
                 >
-                  {Icon ? (
-                    <Icon size={18} weight="regular" aria-hidden="true" />
-                  ) : (
-                    <img src={toolIcons[tool].src} alt="" />
-                  )}
+                  <Icon size={18} weight="regular" aria-hidden="true" />
                 </button>
                 <span
                   className="about-tool-tooltip"

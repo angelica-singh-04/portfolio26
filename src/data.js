@@ -245,7 +245,7 @@ const getProjectUrl = (title) => {
 };
 
 export const aboutWritings = [
-  { title: "Improving an observability platform through design decisions", date: "Coming soon" },
+  { title: "Improving an observability platform through design", date: "Coming soon" },
   {
     title: "Reimagining the FlutterKanpur Experience",
     date: "Jan 2025",
