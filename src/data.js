@@ -190,14 +190,14 @@ export const experience = [
 // url = the case study page that opens on click
 export const projects = [
   { title: "Zomato AI meal planner", url: "/work/zomato-meal-planner", flower: 0,
-    image: "/coverimg/zomato.png", tags: ["Figma", "Notion"] },
+    image: "/coverimg/zomato.png", type: "image", tags: ["Figma", "Notion"] },
   { title: "Flutter Kanpur Case study", url: "/work/flutter-kanpur", flower: 1,
-    image: "/coverimg/flutter_kanpur.png", tags: ["Figma", "Illustrator"] },
+    image: "/coverimg/flutter_kanpur.png", type: "image", tags: ["Figma", "Illustrator"] },
   { title: "Avelia post flight booking", url: "/work/airly", flower: 2,
-    image: "/coverimg/avelia.png", tags: ["Figma", "Miro"] },
+    image: "/coverimg/avelia.png", type: "image", tags: ["Figma", "Miro"] },
   { title: "Cache", url: "/work/trudev", flower: 3,
-    image: "/coverimg/cache.png", tags: ["Figma", "Notion"] },
+    image: "/coverimg/cache.png", type: "image", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
-    image: "/coverimg/zomato.png", tags: ["Figma"] },
+    image: "/coverimg/zomato.png", type: "image", tags: ["Figma"] },
 ];
 

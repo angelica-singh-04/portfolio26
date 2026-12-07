@@ -123,6 +123,29 @@ export const experiments = [
       responsive: true,
     },
   },
+  {
+    id: "yamaha-mini-keyboard",
+    order: 7,
+    visible: true,
+    title: "Yamaha Mini Keyboard",
+    description: "An interactive virtual mini keyboard.",
+    type: "component",
+    src: "/experiments/yamaha-mini-keyboard.html",
+    standaloneUrl: "/experiments/yamaha-mini-keyboard.html",
+    tags: [],
+    preview: {
+      width: "100%",
+      height: "100%",
+      scale: 1,
+      rotation: "90deg",
+      position: "center",
+      padding: "0px",
+      background: "transparent",
+      borderRadius: "0px",
+      overflow: "hidden",
+      responsive: true,
+    },
+  },
 ];
 
 /*

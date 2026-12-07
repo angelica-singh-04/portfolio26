@@ -92,6 +92,7 @@ function ExperimentPreview({ experiment, expanded = false }) {
     "--preview-align-x": alignment.justifyContent,
     "--preview-align-y": alignment.alignItems,
     "--preview-transform-origin": alignment.transformOrigin,
+    "--preview-rotation": expanded ? "0deg" : preview.rotation || "0deg",
   };
 
   return (

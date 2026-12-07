@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yamaha Mini Keyboard</title>
+<style>
+:root{--bg:#f7f7f7;--ink:#1c1c1c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#f7f7f7}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif;
+ padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);user-select:none;touch-action:none}
+#fit{position:relative}
+/* ---------- design space: 403 x 1235 ---------- */
+#kb{position:absolute;left:0;top:0;width:403px;height:1235px;transform-origin:0 0}
+.case{position:absolute;inset:0;border-radius:62px;
+ background:linear-gradient(145deg,#fff 0%,#f1efee 45%,#d9d6d4 100%);
+ box-shadow:0 2px 0 #fff inset,0 -3px 4px rgba(0,0,0,.18) inset,0 0 0 1.5px #c9c5c2,0 22px 30px -8px rgba(60,40,30,.28),0 6px 10px rgba(60,40,30,.18)}
+.case::before{content:"";position:absolute;inset:9px;border-radius:54px;border:2px solid #fff;box-shadow:0 0 0 1px #cfcbc8,0 2px 3px rgba(0,0,0,.2) inset;background:#e9e7e5}
+.body{position:absolute;left:25px;top:25px;width:350px;height:1185px;border-radius:30px;
+ background:radial-gradient(120% 60% at 50% 0,#303030,#1f1f1f 60%,#191919),#1d1d1d;
+ box-shadow:0 0 0 2px #0c0c0c,0 0 0 4px #4a4a4a,0 3px 5px rgba(0,0,0,.6) inset,0 -2px 4px rgba(255,255,255,.08) inset}
+.body::before{content:"";position:absolute;inset:0;border-radius:30px;opacity:.35;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.abs{position:absolute}.layer{position:absolute;inset:0}
+/* speakers */
+.spk{left:65px;width:90px;height:80px;border-radius:3px;background:
+ radial-gradient(circle at 50% 50%,#2a2a2a 0 1.6px,transparent 2.2px) 0 0/6px 6px,linear-gradient(#bdbdbd,#8f8f8f);
+ box-shadow:0 0 0 2px #6a6a6a,0 0 0 3px #d5d5d5,0 2px 3px rgba(0,0,0,.6) inset}
+/* panels */
+.blk{left:68px;width:84px;background:linear-gradient(90deg,#0d0d0d,#1b1b1b 50%,#0f0f0f);border:1px solid #3a3a3a;box-shadow:0 1px 2px #000 inset}
+.grey{left:65px;top:725px;width:90px;height:440px;background:linear-gradient(90deg,#8d8d8d,#c4c4c4 40%,#a6a6a6 80%,#8a8a8a);
+ box-shadow:0 0 0 1px #555,0 1px 0 #ddd inset}
+.lbl{position:absolute;font-size:8.5px;letter-spacing:.5px;color:#d8d8d8;font-weight:600;white-space:nowrap}
+.lbl.dk{color:#222}
+.rot{transform:rotate(-90deg);transform-origin:left top}
+/* knobs */
+.knob{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;cursor:grab;touch-action:none;
+ background:radial-gradient(circle,#000 0 60%,#2a2a2a 62%,#0a0a0a 100%);box-shadow:0 0 0 2px #111,0 0 0 3px #666,0 3px 5px rgba(0,0,0,.8)}
+.knob:active{cursor:grabbing}
+.knob .cap{position:absolute;inset:7px;border-radius:50%;
+ background:conic-gradient(from 0deg,#555,#171717,#6a6a6a,#1a1a1a,#5a5a5a,#161616,#707070,#1b1b1b,#555);
+ box-shadow:0 0 0 1px #000,0 2px 4px rgba(0,0,0,.9)}
+.knob .cap::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4b4b4b,#171717 70%);box-shadow:0 0 3px #000 inset,0 1px 0 rgba(255,255,255,.15)}
+.knob .cap::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:10px;margin-left:-1px;background:#e8e8e8;border-radius:1px;box-shadow:0 0 2px #000}
+/* leds */
+.led{position:absolute;width:9px;height:9px;border-radius:2px;background:#4a0d0a;box-shadow:0 0 0 1px #000,0 0 0 2px #333;transition:.12s}
+.led.on{background:#ff3a22;box-shadow:0 0 0 1px #000,0 0 7px 2px rgba(255,60,30,.8)}
+.led.am{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#6c5a2a,#2a2210);box-shadow:0 0 0 2px #111,0 0 0 3px #444}
+.led.am.on{background:radial-gradient(circle at 40% 35%,#ffe28a,#c68a1a);box-shadow:0 0 0 2px #111,0 0 0 3px #444,0 0 8px 2px rgba(255,190,60,.7)}
+/* sliders */
+.trk{position:absolute;width:5px;height:96px;background:#2b2b2b;border-radius:3px;box-shadow:0 1px 0 #eee,0 1px 2px #000 inset}
+.hdl{position:absolute;left:50%;width:36px;height:20px;margin-left:-18px;cursor:grab;touch-action:none;
+ background:linear-gradient(#444,#0d0d0d 50%,#1d1d1d);border-radius:2px;box-shadow:0 0 0 1px #000,0 3px 3px rgba(0,0,0,.6)}
+.hdl::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:2px;background:#aaa}
+/* slot */
+.slot{left:174px;top:157px;width:22px;height:76px;border-radius:12px;border:2px solid #7d7d7d;background:linear-gradient(90deg,#111,#2a2a2a);box-shadow:0 0 0 1px #000,0 1px 0 #555 inset;cursor:pointer}
+.slot::after{content:"";position:absolute;left:4px;top:4px;width:8px;height:44px;border-radius:5px;background:#000;box-shadow:0 0 0 1px #555}
+.slot.on::after{background:#27180a;box-shadow:0 0 0 1px #888,0 0 6px rgba(255,160,50,.6)}
+/* branding */
+.brand{left:175px;top:1090px;font:700 24px/1 "Helvetica Neue",Arial,sans-serif;color:#f1f1f1;letter-spacing:-.5px;transform:rotate(-90deg);transform-origin:0 0;white-space:nowrap}
+.logo{left:174px;top:1102px;width:26px;height:26px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:14px}
+/* key bed */
+.bed{left:205px;top:190px;width:170px;height:843px;background:#0b0b0b;border-radius:6px;box-shadow:0 0 0 2px #000,0 0 0 3px #3b3b3b,0 4px 6px rgba(0,0,0,.8) inset}
+.wk{position:absolute;left:5px;width:160px;height:62px;border-radius:2px 5px 5px 2px;cursor:pointer;touch-action:none;
+ background:linear-gradient(90deg,#d7d7d7 0,#fff 6%,#fff 85%,#e6e6e6);box-shadow:0 0 0 1px #8b8b8b,0 2px 0 #cfcfcf,1px 0 3px rgba(0,0,0,.35);transition:transform .07s ease-out,box-shadow .07s,filter .07s}
+.wk.dn{transform:translateX(2.5px);filter:brightness(.88);box-shadow:0 0 0 1px #777,0 0 4px rgba(0,0,0,.4) inset}
+.bk{position:absolute;left:5px;width:97px;height:32px;border-radius:2px 7px 7px 2px;cursor:pointer;touch-action:none;z-index:2;
+ background:linear-gradient(180deg,#3c3c3c 0,#111 22%,#050505 70%,#1d1d1d);box-shadow:0 0 0 1px #000,0 5px 6px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.18) inset;transition:transform .07s ease-out,box-shadow .07s}
+.bk::before{content:"";position:absolute;left:3px;right:12px;top:3px;bottom:5px;border-radius:2px 5px 5px 2px;background:linear-gradient(180deg,#2a2a2a,#0a0a0a)}
+.bk.dn{transform:translateX(3px);box-shadow:0 0 0 1px #000,0 1px 2px rgba(0,0,0,.6)}
+.hint{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0));left:0;right:0;text-align:center;font-size:11px;color:#8a817c}
+</style>
+</head>
+<body>
+<div id="fit" style="scale:0.9 ;transform-origin: center;"><div id="kb">
+ <div class="case" ></div>
+ <div class="body"></div>
+ <div class="layer" >
+  <div class="abs spk" style="top:72px"></div>
+  <div class="abs spk" style="top:1075px"></div>
+  <div class="abs blk" style="top:160px;height:130px"></div>
+  <div class="abs blk" style="top:292px;height:215px"></div>
+  <div class="abs blk" style="top:510px;height:215px"></div>
+  <div class="abs grey"></div>
+  <div class="abs slot" id="slot" title="Sustain pedal"></div>
+  <div class="abs bed" id="bed"></div>
+  <div class="abs logo">✻</div><div class="abs brand">YAMAHA</div>
+ </div>
+ <div id="ctl"></div>
+</div></div>
+<!-- <div class="hint">Click, touch or play with A S D F G H J K L ; ' Z X · black keys W E R T Y U O P</div> -->
+
+<script>
+(()=>{
+const $=(t,c,p,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.style.cssText=s;(p||document.body).appendChild(e);return e};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* ================= AUDIO ENGINE ================= */
+const P={vrate:5.2,vol:.7,tone:.6,rev:.3,sus:.5,rel:.35,pitch:.5,mod:0,oct:0,pedal:false};
+const Synth={ctx:null,voices:new Map(),
+ init(){ if(this.ctx){ if(this.ctx.state==='suspended')this.ctx.resume(); return; }
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+  const c=this.ctx=new AC();
+  this.master=c.createGain(); this.comp=c.createDynamicsCompressor();
+  this.comp.threshold.value=-14;this.comp.ratio.value=4;
+  this.bus=c.createGain(); this.dry=c.createGain(); this.wet=c.createGain();
+  this.conv=c.createConvolver(); this.conv.buffer=this.impulse(2.4,2.8);
+  this.bus.connect(this.dry);this.bus.connect(this.conv);this.conv.connect(this.wet);
+  this.dry.connect(this.master);this.wet.connect(this.master);
+  this.master.connect(this.comp);this.comp.connect(c.destination);
+  this.apply(); },
+ impulse(sec,decay){const c=this.ctx,n=c.sampleRate*sec|0,b=c.createBuffer(2,n,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b},
+ apply(){ if(!this.ctx)return; const t=this.ctx.currentTime;
+  this.master.gain.setTargetAtTime(P.vol*P.vol*1.1,t,.02);
+  this.wet.gain.setTargetAtTime(P.rev*.9,t,.05); this.dry.gain.setTargetAtTime(1-P.rev*.35,t,.05); },
+ freq(m){return 440*Math.pow(2,(m-69+12*P.oct)/12)*Math.pow(2,((P.pitch-.5)*200)/1200)},
+ on(id,midi){ this.init(); const c=this.ctx; if(!c||this.voices.has(id))return; const t=c.currentTime,f=this.freq(midi);
+  const out=c.createGain(), lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=.7;
+  const hi=1500+P.tone*7500+f, lo=500+P.tone*1200+f*.5;
+  lp.frequency.setValueAtTime(hi,t); lp.frequency.setTargetAtTime(lo,t+.01,.6);
+  const peak=.28*(1.15-Math.min(midi-48,36)/90);
+  const tc=.35+P.sus*3.2, floor=P.sus*.22*peak;
+  out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(peak,t+.006);          // Attack
+  out.gain.setTargetAtTime(floor,t+.006,tc*.45);                                        // Decay -> Sustain
+  const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=P.vrate; lg.gain.value=P.mod*35; lfo.connect(lg); lfo.start(t);
+  const oscs=[lfo];
+  [[1,1],[2,.5],[3,.28],[4,.17],[5,.1],[6,.06],[7,.03]].forEach(([n,a],i)=>{
+   [-3,3].forEach(d=>{ if(i>2&&d>0)return; const o=c.createOscillator(),g=c.createGain();
+    o.type=i===0?'triangle':'sine'; o.frequency.value=f*n*(1+.00035*n*n); o.detune.value=d*(i?.6:1);
+    g.gain.value=a*(i>2?1:.5)*(i?1:1.2); lg.connect(o.detune); o.connect(g);g.connect(lp);o.start(t);oscs.push(o)});
+  });
+  const nz=c.createBufferSource(), nb=c.createBuffer(1,2205,c.sampleRate), d=nb.getChannelData(0); // hammer thump
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  nz.buffer=nb; const ng=c.createGain(); ng.gain.value=.07; nz.connect(ng); ng.connect(lp); nz.start(t);
+  lp.connect(out); out.connect(this.bus);
+  this.voices.set(id,{out,oscs,held:true,pedal:false,lp}); },
+ off(id,force){ const v=this.voices.get(id); if(!v)return; v.held=false;
+  if(P.pedal&&!force){v.pedal=true;return}
+  const c=this.ctx,t=c.currentTime,r=.06+P.rel*1.1; v.out.gain.cancelScheduledValues(t);
+  v.out.gain.setValueAtTime(v.out.gain.value,t); v.out.gain.setTargetAtTime(0,t,r/3.5);
+  const end=t+r*2.2+.1; v.oscs.forEach(o=>{try{o.stop(end)}catch(e){}});
+  setTimeout(()=>{try{v.out.disconnect()}catch(e){}},(r*2.2+.3)*1000); this.voices.delete(id); },
+ pedalUp(){ this.voices.forEach((v,id)=>{ if(v.pedal&&!v.held)this.off(id,true)}) }
+};
+/* ================= KEYBOARD (13 white keys, top = high) ================= */
+const bed=document.getElementById('bed');
+const WH=62.5; // white-key pitch
+const whites=[64,65,67,69,71,72,74,76,77,79,81,83,84]; // E3 .. C5 (bottom -> top)
+const wkeys='asdfghjkl;\'zx'.split(''), bkeys='wertyuop'.split('');
+const blackAfter=[1,2,3,5,6,8,9,10]; // black sits between white i and i+1 (counting from bottom)
+const keyEls=new Map(), keyMap={};
+const press=(id,el,midi)=>{Synth.on(id,midi);el.classList.add('dn');act(1)};
+const release=(id,el)=>{Synth.off(id);el.classList.remove('dn');act(-1)};
+function bindPointer(el,id,midi){
+ const dn=e=>{e.preventDefault();try{el.releasePointerCapture(e.pointerId)}catch(_){ } press(id,el,midi)};
+ el.addEventListener('pointerdown',dn);
+ el.addEventListener('pointerenter',e=>{if(e.buttons&1&&!el.classList.contains('dn'))press(id,el,midi)});
+ ['pointerup','pointerleave','pointercancel'].forEach(n=>el.addEventListener(n,()=>{if(el.classList.contains('dn'))release(id,el)}));
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+whites.forEach((m,i)=>{ const top=843-5-(i+1)*WH+ (i===12?0:0);
+ const el=$('div','wk',bed,`top:${(12-i)*WH+4}px;height:${WH-2}px`); const id='m'+m; keyEls.set(id,el); bindPointer(el,id,m); keyMap[wkeys[i]]=[id,el,m]; });
+blackAfter.forEach((i,j)=>{ const m=whites[i]+1; const y=(12-i)*WH+4-16+1;
+ const el=$('div','bk',bed,`top:${y}px`); const id='m'+m; bindPointer(el,id,m); keyMap[bkeys[j]]=[id,el,m]; });
+const down=new Set();
+addEventListener('keydown',e=>{ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return; const k=keyMap[e.key.toLowerCase()];
+ if(k){ if(down.has(e.key.toLowerCase()))return; down.add(e.key.toLowerCase()); press(k[0],k[1],k[2]); }
+ else if(e.code==='Space'){e.preventDefault();setPedal(true)} });
+addEventListener('keyup',e=>{ const kk=e.key.toLowerCase(),k=keyMap[kk]; if(k&&down.has(kk)){down.delete(kk);release(k[0],k[1])} else if(e.code==='Space')setPedal(false) });
+addEventListener('blur',()=>{down.forEach(kk=>{const k=keyMap[kk];release(k[0],k[1])});down.clear()});
+/* ================= CONTROL PANEL ================= */
+const ctl=document.getElementById('ctl'),kbEl=document.getElementById('kb'),fit=document.getElementById('fit'),slot=document.getElementById('slot');
+let scale=1,count=0;
+const leds={};
+const addLed=(n,x,y,cls)=>{leds[n]=$('div','led '+(cls||''),ctl,`left:${x}px;top:${y}px`)};
+const lbl=(t,x,y,cls,rot)=>{const e=$('div','lbl '+(cls||'')+(rot?' rot':''),ctl,`left:${x}px;top:${y}px`);e.textContent=t};
+function updateLeds(){
+ const o=(n,b)=>leds[n].classList.toggle('on',!!b);
+ o('pw',P.vol>.02);o('rv',P.rev>.03);o('tn',P.tone>.5);o('su',P.sus>.5);o('rl',P.rel>.5);o('act',count>0||P.pedal);}
+function act(d){count=Math.max(0,count+d);updateLeds()}
+function setPedal(b){P.pedal=b;slot.classList.toggle('on',b);if(!b)Synth.pedalUp();updateLeds()}
+slot.addEventListener('pointerdown',e=>{e.preventDefault();Synth.init();setPedal(!P.pedal)});
+function knob(key,x,y,init){
+ const el=$('div','knob',ctl,`left:${x}px;top:${y}px`);$('div','cap',el);
+ let v=init,sy,sv,drag=false;
+ const draw=()=>{el.style.transform=`rotate(${-135+v*270}deg)`};
+ const set=nv=>{v=clamp(nv,0,1);draw();P[key]=v;Synth.apply();updateLeds()};
+ draw();P[key]=init;
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);sy=e.clientY;sv=v;drag=true;Synth.init()});
+ el.addEventListener('pointermove',e=>{if(drag)set(sv+(sy-e.clientY)/(140*scale))});
+ ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>{drag=false}));
+ el.addEventListener('wheel',e=>{e.preventDefault();set(v-Math.sign(e.deltaY)*.04)},{passive:false});
+ el.addEventListener('dblclick',()=>set(init));
+}
+function slider(x,top,init,onChange,steps){
+ const t=$('div','trk',ctl,`left:${x-2.5}px;top:${top}px`),h=$('div','hdl',t);
+ const R=96-20;let v=init;
+ const draw=()=>{h.style.top=(1-v)*R+'px'};draw();
+ let drag=false,sy,sv;
+ h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);drag=true;sy=e.clientY;sv=v;Synth.init()});
+ h.addEventListener('pointermove',e=>{if(!drag)return;let n=clamp(sv+(sy-e.clientY)/(R*scale),0,1);
+  if(steps)n=Math.round(n*(steps-1))/(steps-1);v=n;draw();onChange(n)});
+ ['pointerup','pointercancel'].forEach(n=>h.addEventListener(n,()=>{drag=false}));
+ onChange(v);
+}
+/* knobs (case coordinates) */
+lbl('VOLUME',83,215,'',1);
+knob('vol',110,240,.7);
+knob('tone',110,340,.6);knob('rev',110,457,.3);
+lbl('TONE',83,420,'',1);lbl('REVERB',135,430,'',1);
+knob('sus',110,557,.5);knob('rel',110,672,.35);
+lbl('SUSTAIN',83,632,'',1);lbl('RELEASE',135,632,'',1);
+addLed('tn',104,386,'am');addLed('rl',104,603,'am');
+addLed('pw',78,273);addLed('rv',78,491);addLed('su',78,708);
+knob('pitch',110,785,.5);knob('mod',112,880,0);
+lbl('+',82,826,'dk');lbl('−',108,826,'dk');
+lbl('PITCH',83,950,'dk',1);lbl('MOD',133,942,'dk',1);
+addLed('act',134,829);
+slider(88,950,.5,n=>{P.oct=Math.round(n*2)-1},3);
+slider(132,950,0,n=>{P.vrate=3+n*6},0);
+function fitAll(){scale=Math.min(innerHeight*.94/1235,innerWidth*.96/403);
+ fit.style.width=403*scale+'px';fit.style.height=1235*scale+'px';kbEl.style.transform=`scale(${scale})`}
+addEventListener('resize',fitAll);fitAll();
+document.addEventListener('pointerdown',()=>Synth.init(),{once:true});
+updateLeds();
+})();
+</script>
+</body>
+</html>
