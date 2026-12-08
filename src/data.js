@@ -30,6 +30,7 @@ export const experience = [
     company: "Rapido (Ownly)",
     current: true,
     logo: "/logos/rapido.png",
+    image: "/coverimg/rapido.png",
     role: "Product Designer",
     duration: "Oct'26 - Present",
     points: [
@@ -40,6 +41,7 @@ export const experience = [
     company: "Parseable",
     current: false,
     logo: "/logos/parseable.png",
+    image: "/coverimg/parseable.png",
     role: "Product Designer",
     duration: "Aug - Oct'26",
     points: [
@@ -50,6 +52,7 @@ export const experience = [
     company: "Rapsora Technologies",
     current: false,
     logo: "/logos/rapsora.png",
+    image: "/coverimg/rapsora.png",
     role: "Freelance Product Designer",
     duration: "Jun - Jul'26",
     points: [
@@ -70,6 +73,7 @@ export const experience = [
     company: "Lazy Trunk",
     current: false,
     logo: "/logos/lazytrunk.png",
+    image: "/coverimg/lazytrunk.png",
     role: "Visual & UI/UX Design Intern",
     duration: "Aug - Oct'25",
     points: [
@@ -80,6 +84,7 @@ export const experience = [
     company: "Artizence",
     current: false,
     logo: "/logos/artizence.png",
+    image: "/coverimg/artizence.png",
     role: "UI/UX Designer",
     duration: "Mar - May 2025",
     points: [
@@ -90,6 +95,7 @@ export const experience = [
     company: "WanderGenie LLM",
     current: false,
     logo: "/logos/wandergiene.png",
+    image: "/coverimg/wandergiene.png",
     role: "UI/UX & Graphic Designer",
     duration: "Nov'24 - Jan'25",
     points: [
@@ -100,6 +106,7 @@ export const experience = [
     company: "Point Blank",
     current: true,
     logo: "/logos/point-blank.png",
+    image: "/coverimg/pointblank.png",
     role: "Media Team Member",
     duration: "Nov 2024 - Present",
     points: [
@@ -110,6 +117,7 @@ export const experience = [
     company: "Genesis",
     current: true,
     logo: "/logos/genesis.png",
+    image: "/coverimg/genesis.png",
     role: "Design Lead",
     duration: "Nov 2024 - Present",
     points: [
@@ -120,6 +128,7 @@ export const experience = [
     company: "Flutter Kanpur Community",
     current: false,
     logo: "/logos/flutter-kanpur.png",
+    image: "/coverimg/flutterkanpur.png",
     role: "Design Lead",
     duration: "Mar - Apr 2026",
     points: [
@@ -200,9 +209,6 @@ export const introCompanies = [
 // ];
 
 // ---------- SELECTED WORK ----------
-// flower = which flowerVariations number (0-4) to show as the icon
-// image = cover image shown on hover (random placeholders for now)
-// url = the case study page that opens on click
 export const projects = [
   { title: "Zomato AI meal planner", url: "/work/zomato-meal-planner", flower: 0,
     image: "/coverimg/zomato.png", type: "image", tags: ["Figma", "Notion"] },
@@ -214,6 +220,22 @@ export const projects = [
     image: "/coverimg/cache.png", type: "image", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
     image: "/coverimg/zomato.png", type: "image", tags: ["Figma"] },
+  { title: "Parseable", url: "/work/parseable",
+    image: "/logos/parseable.png", type: "image", tags: ["Observability"] },
+];
+
+const projectByUrl = (url) => {
+  const project = projects.find((item) => item.url === url);
+  if (!project) throw new Error(`Missing project data for ${url}`);
+  return project;
+};
+
+export const featuredProjects = [
+  { ...projectByUrl("/work/airly"), featuredTitle: "Post-Booking Airport Experience" },
+  { ...projectByUrl("/work/zomato-meal-planner"), featuredTitle: "Zomato AI Meal Planner" },
+  { ...projectByUrl("/work/flutter-kanpur"), featuredTitle: "Flutter Kanpur App Revamp" },
+  { ...projectByUrl("/work/parseable"), featuredTitle: "Parseable" },
+  { ...projectByUrl("/work/trudev"), featuredTitle: "TruDev" },
 ];
 
 export const aboutTools = [
@@ -238,29 +260,30 @@ export const aboutHoverCompanies = [
   { id: "flutter-kanpur", ...getExperienceRecord("Flutter Kanpur Community") },
 ];
 
-const getProjectUrl = (title) => {
-  const project = projects.find((item) => item.title === title);
-  if (!project) throw new Error(`Missing project data for ${title}`);
-  return project.url;
-};
-
-export const aboutWritings = [
-  { title: "Improving an observability platform through design", date: "Coming soon" },
+export const writingEntries = [
   {
-    title: "Reimagining the FlutterKanpur Experience",
-    date: "Jan 2025",
-    href: getProjectUrl("Flutter Kanpur Case study"),
+    id: "custom-domain-email",
+    title: "The $0 Custom Domain Email Setup I Wish I Knew Earlier",
+    date: "Sep' 26",
+    dateTime: "2026-09-08",
+    href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
+    thumbnail: null,
   },
   {
-    title: "Rethinking the Zomato Experience",
-    date: "May 2025",
-    href: getProjectUrl("Zomato AI meal planner"),
+    id: "job-search",
+    title: "UI/UX Case Study: The FlutterKanpur App Revamp",
+    date: "Sep' 26",
+    dateTime: "2026-03-24",
+    href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
+    thumbnail: null,
   },
-  { title: "Reimagining LinkedIn's Web Experience", date: "Apr 2024" },
   {
-    title: "Beyond the Booking: The Avelia Experience",
-    date: "May 2025",
-    href: getProjectUrl("Avelia post flight booking"),
+    id: "supabase-dns",
+    title: "LinkedIn Reimagined: A UI/UX Case Study on Website Redesign for new users!",
+    date: "Sep' 26",
+    dateTime: "2026-02-27",
+    href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
+    thumbnail: null,
   },
 ];
 

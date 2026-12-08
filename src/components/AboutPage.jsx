@@ -23,11 +23,11 @@ import {
   aboutHoverCompanies,
   aboutPhotos,
   aboutTools,
-  aboutWritings,
   profile,
 } from "../data.js";
 import { playClick } from "../sound.js";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
+import Experience from "./Experience.jsx";
 
 const toolIcons = {
   Figma: { Icon: Shapes },
@@ -284,6 +284,10 @@ export default function AboutPage() {
         </p>
       </div>
 
+      <div className="about-experience">
+        <Experience />
+      </div>
+
       <section className="about-section" aria-labelledby="about-tools-heading">
         <h2 id="about-tools-heading">tools</h2>
         <ul className="about-tools">
@@ -311,25 +315,6 @@ export default function AboutPage() {
               </li>
             );
           })}
-        </ul>
-      </section>
-
-      <section className="about-section" aria-labelledby="about-writings-heading">
-        <h2 id="about-writings-heading">writings</h2>
-        <ul className="about-editorial-list">
-          {aboutWritings.map((item) => (
-            <li className="about-editorial-row" key={item.title}>
-              {item.href ? (
-                <a className="about-editorial-title" href={item.href}>
-                  {item.title}
-                </a>
-              ) : (
-                <span className="about-editorial-title">{item.title}</span>
-              )}
-              <span className="about-editorial-dots" aria-hidden="true" />
-              <span className="about-editorial-date">{item.date}</span>
-            </li>
-          ))}
         </ul>
       </section>
 

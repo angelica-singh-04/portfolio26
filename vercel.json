@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/about", "destination": "/" },
+    { "source": "/writing", "destination": "/" },
     { "source": "/work", "destination": "/" },
     { "source": "/work/:path*", "destination": "/" }
   ]

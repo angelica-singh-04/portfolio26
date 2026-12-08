@@ -85,6 +85,10 @@ body::-webkit-scrollbar { display: none; }
 }
 
 .page-content { margin-left: auto; margin-right: auto; max-width: 538px; width: 100%; }
+.homepage-section-stack {
+  gap: 52px;
+  margin-top: 52px;
+}
 
 .hero-section {
   color: #565660;
@@ -450,6 +454,7 @@ body::-webkit-scrollbar { display: none; }
 }
 .about-copy p:last-child { margin-bottom: 0; }
 .about-copy strong { color: #222; font-weight: 650; }
+.about-experience { margin-top: 44px; }
 .about-section { margin-top: 44px; }
 .about-section h2 {
   color: #777;
@@ -781,44 +786,200 @@ body::-webkit-scrollbar { display: none; }
 /* ============================================================
    5. SELECTED WORK
    ============================================================ */
-.work-row:hover span { text-decoration: underline dotted; text-underline-offset: 4px; color:#8c8c8c; }
-
-.work-preview { position: relative; font-size:13px; font-weight: 500; }
-
-.preview-card {
-  /* background: var(--card-background);
-  border-radius: var(--radius-card); */
-  background: #FAFAFA;
-  border-radius: 12px;
-  flex: 1;
-  height: 0;
+.featured-projects-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.featured-projects-title {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+.featured-projects-more {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.featured-projects-more:hover { color: var(--text-primary); }
+.featured-projects-track {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding: 0 40px 0px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: calc(50vw + 280px);
+  -webkit-overflow-scrolling: touch;
+}
+.featured-projects-track::-webkit-scrollbar { display: none; }
+.featured-project-item {
+  flex: 0 0 clamp(230px, 21vw, 375px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.featured-project-card {
+  aspect-ratio: 1.5;
+  background: #f7f7f7;
+  border-radius: 18px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
   overflow: hidden;
-  position: relative;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(6px);
-  transition: height var(--transition-speed), opacity var(--transition-speed), transform var(--transition-speed), visibility var(--transition-speed);
-  visibility: hidden;
+  padding: 12px 12px 12px;
+  text-decoration: none;
+  transition: background-color 160ms ease;
 }
-.preview-card-visible {
-  height: 132px;
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-  visibility: visible;
+/* .featured-project-card:hover { border: 1px solid #b6b6b6; } */
+.featured-project-card:hover .featured-project-title {
+  color: #222;
+  transition: color 200ms ease;
 }
-.preview-image {
+.featured-project-card:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 3px;
+}
+.featured-project-visual {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+.featured-project-visual img {
   height: 100%;
-  inset: 0;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  width: 100%;
+
+}
+.featured-project-title {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 10px;
+  color:#7d7d7d;
+    padding-left: 6px;
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .featured-projects-track { width: calc(100vw - 32px); }
+  .featured-project-item { flex-basis: clamp(250px, 38vw, 330px); }
+}
+
+@media (max-width: 640px) {
+  .featured-projects-track { width: calc(100vw - 40px); }
+  .featured-project-item { flex-basis: 85%; }
+}
+
+.homepage-writing-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.homepage-writing-header h2,
+.writing-archive-header h1 {
+  color: #8c8c8c;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+.homepage-writing-archive-link {
+  align-items: center;
+  color: var(--text-secondary);
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+.homepage-writing-archive-link:hover { color: var(--text-primary); }
+.homepage-writing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.homepage-writing-entry {
+  align-items: center;
+  color: inherit;
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) max-content;
+  min-width: 0;
+  text-decoration: none;
+}
+.homepage-writing-thumbnail {
+  border-radius: 7px;
+  display: block;
+  height: 32px;
   object-fit: cover;
-  opacity: 0;
-  position: absolute;
-  transform: scale(1.04);
-  transition: opacity var(--transition-speed), transform var(--transition-speed);
+  width: 46px;
+}
+.homepage-writing-thumbnail-empty {
+  background: #f1f1f1;
+}
+.homepage-writing-title {
+  color: #52525c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  min-width: 0;
+}
+.homepage-writing-entry[href] .homepage-writing-title {
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.homepage-writing-entry[href]:hover .homepage-writing-title {
+  color: #222;
+  text-decoration: underline;
+  text-decoration-color: #b7b7b7;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.homepage-writing-date {
+  color: #ababb0;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.writing-archive-page {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 884px;
+  min-height: 100vh;
+  padding: 64px 32px;
   width: 100%;
 }
-.preview-image-visible { opacity: 1;  }
-.preview-card .chip { position: relative; z-index: 1; color: #555555; background: #ffffff; font-size: 11px; font-weight: 300; padding: 4px 6px; border-radius: 4px; gap:2px; }
+.writing-archive-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.writing-archive-header a {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+.writing-archive-header a:hover { color: var(--text-primary); }
+.writing-archive-content .homepage-writing-list { gap: 22px; }
 
 /* ============================================================
    6. EXPERIMENTS
