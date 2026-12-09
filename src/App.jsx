@@ -32,7 +32,7 @@ export default function App() {
 
   if (path === "/work") {
     return (
-      <main className="work-page" onClick={playClick}>
+      <main className="work-page work-gallery-page" onClick={playClick}>
         <WorkGallery />
       </main>
     );

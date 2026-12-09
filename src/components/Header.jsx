@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  BehanceLogo,
-  EnvelopeSimple,
-  LinkedinLogo,
-  XLogo,
-} from "@phosphor-icons/react";
+  Behance01Icon,
+  Linkedin02Icon,
+  NewTwitterIcon,
+} from "@hugeicons/core-free-icons";
 import { introCompanies, profile } from "../data.js";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
+
+const SOCIAL_ICON_STROKE_WIDTH = 1.8;
 
 function CompanyMention({
   company,
@@ -131,10 +133,9 @@ export default function Header() {
   }, [activeCompany]);
 
   const socialLinks = [
-    { label: "Behance", href: profile.behanceUrl, icon: BehanceLogo },
-    { label: "LinkedIn", href: profile.linkedinUrl, icon: LinkedinLogo },
-    { label: "Email", href: `mailto:${profile.email}`, icon: EnvelopeSimple },
-    { label: "X (Twitter)", href: profile.twitterUrl, icon: XLogo },
+    { label: "Twitter", href: profile.twitterUrl, icon: NewTwitterIcon },
+    { label: "LinkedIn", href: profile.linkedinUrl, icon: Linkedin02Icon },
+    { label: "Behance", href: profile.behanceUrl, icon: Behance01Icon },
   ];
 
   const companyMention = (id) => {
@@ -168,10 +169,15 @@ export default function Header() {
               href={href}
               key={label}
               aria-label={label}
-              target={label === "Email" ? undefined : "_blank"}
-              rel={label === "Email" ? undefined : "noopener noreferrer"}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Icon size={16} weight="regular" aria-hidden="true" />
+              <HugeiconsIcon
+                icon={Icon}
+                size={18}
+                strokeWidth={SOCIAL_ICON_STROKE_WIDTH}
+                aria-hidden="true"
+              />
             </a>
           ))}
         </nav>

@@ -63,6 +63,7 @@ export const experience = [
     company: "TruDev",
     current: false,
     logo: "/logos/trudev.png",
+    image: "/coverimg/trudev.png",
     role: "Freelance Product Designer",
     duration: "Jun - Jul'26",
     points: [
@@ -211,20 +212,32 @@ export const introCompanies = [
 // ---------- SELECTED WORK ----------
 export const projects = [
   { title: "Zomato AI meal planner", url: "/work/zomato-meal-planner", flower: 0,
-    image: "/coverimg/zomato.png", type: "image", tags: ["Figma", "Notion"] },
+    image: "/coverimg/zomato.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
   { title: "Flutter Kanpur Case study", url: "/work/flutter-kanpur", flower: 1,
-    image: "/coverimg/flutter_kanpur.png", type: "image", tags: ["Figma", "Illustrator"] },
+    image: "/coverimg/flutter_kanpur.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Illustrator"] },
   { title: "Avelia post flight booking", url: "/work/airly", flower: 2,
-    image: "/coverimg/avelia.png", type: "image", tags: ["Figma", "Miro"],
+    image: "/coverimg/avelia.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Miro"],
     detailTitle: "AVELIA : The Post-Booking Airport Experience",
     role: "solo product designer", duration: "2 months (2026)", projectType: "concept project",
     description: "", caption: "", overview: "", links: [], figmaDesigns: [] },
   { title: "Cache", url: "/work/trudev", flower: 3,
-    image: "/coverimg/cache.png", type: "image", tags: ["Figma", "Notion"] },
+    image: "/coverimg/cache.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
-    image: "/coverimg/zomato.png", type: "image", tags: ["Figma"] },
+    image: "/coverimg/zomato.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma"] },
   { title: "Parseable", url: "/work/parseable",
-    image: "/logos/parseable.png", type: "image", tags: ["Observability"] },
+    image: "/logos/parseable.png", type: "image", aspectRatio: "1 / 1", tags: ["Observability"] },
+];
+
+export const workGallerySamples = [
+  { id: "gallery-sample-1", image: "/coverimg/rapsora.png", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-2", image: "/coverimg/lazytrunk.png", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-3", image: "/coverimg/artizence.png", aspectRatio: "3 / 2", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-4", image: "/coverimg/wandergiene.png", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-5", image: "/coverimg/pointblank.png", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-6", image: "/coverimg/genesis.png", aspectRatio: "3 / 2", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-7", image: "/coverimg/flutterkanpur.png", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
+  { id: "gallery-sample-8", image: "/coverimg/rapido.png", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments", "UI/UX"] },
+  { id: "gallery-sample-9", image: "/coverimg/rapidoo.png", aspectRatio: "3 / 2", categories: ["UI/UX"] },
 ];
 
 const projectByUrl = (url) => {
@@ -265,28 +278,36 @@ export const aboutHoverCompanies = [
 
 export const writingEntries = [
   {
-    id: "custom-domain-email",
-    title: "The $0 Custom Domain Email Setup I Wish I Knew Earlier",
-    date: "Sep' 26",
-    dateTime: "2026-09-08",
-    href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
-    thumbnail: null,
+    id: "zomato-meal-planning",
+    title: "What Should I Eat Today? Exploring AI-Powered Meal Planning with Zomato",
+    date: "23 May’ 26",
+    dateTime: "2026-05-23",
+    href: "https://medium.com/@angelica21/a-zomato-ux-case-study-90d226896d99?postPublishedType=repub",
+    thumbnail: "/coverimg/writing_zomato.png",
   },
   {
-    id: "job-search",
-    title: "UI/UX Case Study: The FlutterKanpur App Revamp",
-    date: "Sep' 26",
-    dateTime: "2026-03-24",
+    id: "linkedin-redesign",
+    title: "LinkedIn Reimagined: A UI/UX Case Study on Website Redesign!",
+    date: "8 Apr’25",
+    dateTime: "2025-04-08",
     href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
-    thumbnail: null,
+    thumbnail: "/coverimg/writing_linkedin.png",
   },
   {
-    id: "supabase-dns",
-    title: "LinkedIn Reimagined: A UI/UX Case Study on Website Redesign for new users!",
-    date: "Sep' 26",
-    dateTime: "2026-02-27",
-    href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
-    thumbnail: null,
+    id: "avelia-post-booking",
+    title: "Rethinking the Post-Booking Airport Experience",
+    date: "7 May’ 26",
+    dateTime: "2026-05-07",
+    href: "https://medium.com/@angelica21/avelia-the-post-booking-airport-experience-deeb0832d3cb",
+    thumbnail: "/coverimg/writing_avelia.png",
+  },
+  {
+    id: "flutter-kanpur-community",
+    title: "Reimagining the Flutter Kanpur Community Experience",
+    date: "17 Jan’ 26",
+    dateTime: "2026-01-17",
+    href: "https://medium.com/@angelica21/ui-ux-case-study-the-flutterkanpur-app-revamp-f801c97d36d7",
+    thumbnail: "/coverimg/writing_flutterkanpur.png",
   },
 ];
 
