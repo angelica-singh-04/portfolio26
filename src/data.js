@@ -63,7 +63,6 @@ export const experience = [
     company: "TruDev",
     current: false,
     logo: "/logos/trudev.png",
-    image: "/coverimg/trudev.png",
     role: "Freelance Product Designer",
     duration: "Jun - Jul'26",
     points: [

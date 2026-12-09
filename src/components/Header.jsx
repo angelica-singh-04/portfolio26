@@ -1,14 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Behance01Icon,
-  Linkedin02Icon,
-  NewTwitterIcon,
-} from "@hugeicons/core-free-icons";
 import { introCompanies, profile } from "../data.js";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
-
-const SOCIAL_ICON_STROKE_WIDTH = 1.8;
 
 function CompanyMention({
   company,
@@ -133,9 +125,12 @@ export default function Header() {
   }, [activeCompany]);
 
   const socialLinks = [
-    { label: "Twitter", href: profile.twitterUrl, icon: NewTwitterIcon },
-    { label: "LinkedIn", href: profile.linkedinUrl, icon: Linkedin02Icon },
-    { label: "Behance", href: profile.behanceUrl, icon: Behance01Icon },
+    // { label: "Instagram", href: profile.instagramUrl, image: "/social-icons/instagram-social.png" },
+    { label: "Twitter", href: profile.twitterUrl, image: "/social-icons/x-social.png" },
+    { label: "LinkedIn", href: profile.linkedinUrl, image: "/social-icons/linkedin-social.png" },
+        { label: "Resume", href: profile.resumeUrl, image: "/social-icons/resume-social.png" },
+    { label: "Behance", href: profile.behanceUrl, image: "/social-icons/behance-social.png" },
+
   ];
 
   const companyMention = (id) => {
@@ -163,7 +158,7 @@ export default function Header() {
           <p className="hero-role">Product Designer</p>
         </div>
         <nav className="hero-social-links" aria-label="Social links">
-          {socialLinks.map(({ label, href, icon: Icon }) => (
+          {socialLinks.map(({ label, href, image }) => (
             <a
               className="hero-social-link"
               href={href}
@@ -172,12 +167,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <HugeiconsIcon
-                icon={Icon}
-                size={18}
-                strokeWidth={SOCIAL_ICON_STROKE_WIDTH}
-                aria-hidden="true"
-              />
+              <img className="hero-social-image" src={image} alt="" />
             </a>
           ))}
         </nav>

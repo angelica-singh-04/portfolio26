@@ -135,6 +135,21 @@ body::-webkit-scrollbar { display: none; }
 .hero-social-link:hover,
 .hero-social-link:focus-visible { background: #f0f0f1; } */
 
+/* .hero-social-links {
+  align-items: center;
+  display: flex;
+  gap: -10px;
+} */
+
+.hero-social-links {
+  align-items: center;
+  display: flex;
+  gap: 0;
+}
+
+.hero-social-link + .hero-social-link {
+  margin-left: -4px;
+}
 .hero-social-link {
   align-items: center;
   background: transparent;
@@ -143,13 +158,21 @@ body::-webkit-scrollbar { display: none; }
   display: inline-flex;
   height: 28px;
   justify-content: center;
+  transform: translateY(0);
+  transition: color 200ms ease, transform 180ms ease;
   width: 28px;
-  transition: color 200ms ease;
 }
 
 .hero-social-link:hover,
 .hero-social-link:focus-visible {
   color: #000000;
+  transform: translateY(-1px) scale(1.04);
+}
+.hero-social-image {
+  display: block;
+  height: 26px;
+  object-fit: contain;
+  width: 26px;
 }
 .hero-copy {
   font-size: 14px;
