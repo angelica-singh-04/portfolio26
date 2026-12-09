@@ -4,10 +4,15 @@ import Writing, { WritingArchive } from "./components/Writing.jsx";
 import Experiments from "./components/Experiments.jsx";
 import Footer from "./components/Footer.jsx";
 import WorkGallery from "./components/WorkGallery.jsx";
-import WorkDetail from "./components/WorkDetail.jsx";
+import ProjectDetail from "./components/ProjectDetail.jsx";
 import AboutPage from "./components/AboutPage.jsx";
 import { playClick } from "./sound.js";
 import { projects } from "./data.js";
+
+const projectRouteAliases = {
+  "/work/avelia": "/work/airly",
+  "/work/zomato": "/work/zomato-meal-planner",
+};
 
 // The whole page: sections stacked top to bottom.
 export default function App() {
@@ -33,11 +38,12 @@ export default function App() {
     );
   }
 
-  const selectedProject = projects.find((project) => project.url === path);
+  const projectPath = projectRouteAliases[path] || path;
+  const selectedProject = projects.find((project) => project.url === projectPath);
   if (selectedProject) {
     return (
-      <main className="work-page" onClick={playClick}>
-        <WorkDetail project={selectedProject} />
+      <main className="work-page project-detail-page" onClick={playClick}>
+        <ProjectDetail project={selectedProject} />
       </main>
     );
   }
