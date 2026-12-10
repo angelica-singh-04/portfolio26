@@ -21,7 +21,7 @@ export default function Work() {
               aria-label={`View ${project.featuredTitle}`}
             >
               <span className="featured-project-visual" aria-hidden="true">
-                <img src={project.image} alt="" loading="lazy" decoding="async" />
+                <img src={project.featuredImage || project.image} alt="" loading="lazy" decoding="async" />
               </span>
               <span className="featured-project-title">{project.featuredTitle}</span>
             </a>

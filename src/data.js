@@ -211,7 +211,7 @@ export const introCompanies = [
 // ---------- SELECTED WORK ----------
 export const projects = [
   { title: "Zomato AI meal planner", url: "/work/zomato-meal-planner", flower: 0,
-    image: "/coverimg/zomato.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
+    image: "/coverimg/project_zomato (2).png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
   { title: "Flutter Kanpur Case study", url: "/work/flutter-kanpur", flower: 1,
     image: "/coverimg/flutter_kanpur.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Illustrator"] },
   { title: "Avelia post flight booking", url: "/work/airly", flower: 2,
@@ -220,11 +220,13 @@ export const projects = [
     role: "solo product designer", duration: "2 months (2026)", projectType: "concept project",
     description: "", caption: "", overview: "", links: [], figmaDesigns: [] },
   { title: "Cache", url: "/work/trudev", flower: 3,
-    image: "/coverimg/cache.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
+    image: "/coverimg/cache.png", featuredImage: "/coverimg/zomato-placeholder-1.png",
+    type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
     image: "/coverimg/zomato.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma"] },
   { title: "Parseable", url: "/work/parseable",
-    image: "/logos/parseable.png", type: "image", aspectRatio: "1 / 1", tags: ["Observability"] },
+    image: "/logos/parseable.png", featuredImage: "/coverimg/zomato-placeholder-2.png",
+    type: "image", aspectRatio: "1 / 1", tags: ["Observability"] },
 ];
 
 export const workGallerySamples = [
@@ -246,11 +248,31 @@ const projectByUrl = (url) => {
 };
 
 export const featuredProjects = [
-  { ...projectByUrl("/work/airly"), featuredTitle: "Post-Booking Airport Experience" },
-  { ...projectByUrl("/work/zomato-meal-planner"), featuredTitle: "Zomato AI Meal Planner" },
-  { ...projectByUrl("/work/flutter-kanpur"), featuredTitle: "Flutter Kanpur App Revamp" },
-  { ...projectByUrl("/work/parseable"), featuredTitle: "Parseable" },
-  { ...projectByUrl("/work/trudev"), featuredTitle: "TruDev" },
+  {
+    ...projectByUrl("/work/flutter-kanpur"),
+    featuredTitle: "Flutter Kanpur App Revamp",
+    featuredImage: "/coverimg/featured_flutter_kanpur.png",
+  },
+  {
+    ...projectByUrl("/work/trudev"),
+    featuredTitle: "Cache Mobile App Experience",
+    featuredImage: "/coverimg/featured_cache.png",
+  },
+  {
+    ...projectByUrl("/work/zomato-meal-planner"),
+    featuredTitle: "Zomato AI Meal Planner",
+    featuredImage: "/coverimg/featured_zomato.png",
+  },
+  {
+    ...projectByUrl("/work/airly"),
+    featuredTitle: "Avelia Post-Booking Experience",
+    featuredImage: "/coverimg/featured_avelia.png",
+  },
+  {
+    ...projectByUrl("/work/design-system"),
+    featuredTitle: "Design System & Component Library",
+    featuredImage: "/coverimg/featured_design_system.png",
+  },
 ];
 
 export const aboutTools = [
