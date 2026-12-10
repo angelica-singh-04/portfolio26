@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { experience } from "../data.js";
-import Flower from "./Flower.jsx";
 
 // Turns "Hello **world**" into Hello <strong>world</strong>
 function renderBold(text) {
@@ -9,11 +8,29 @@ function renderBold(text) {
   );
 }
 
+function InfoCardContent({ item }) {
+  return (
+    <div className="info-card-content">
+      {item.points.map((point, i) => (
+        <div key={i} className="info-card-point">
+          <img src="/logos/p1.png" alt="" className="flower-image" height="22" width="22" />
+          <p>{renderBold(point)}</p>
+        </div>
+      ))}
+      <div className="info-card-footer">
+        <span>{item.role}</span>
+        <span>{item.duration}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Experience() {
   const [activeIndex, setActiveIndex] = useState(0); // which row the card describes
   const [cardLeft, setCardLeft] = useState(0);
   const [cardTop, setCardTop] = useState(0);
   const [showCard, setShowCard] = useState(false);   // card visible or hidden
+  const [mobileOpenIndex, setMobileOpenIndex] = useState(null);
   const [pointerLogo, setPointerLogo] = useState(null);
   const sectionRef = useRef(null);
   const cardRef = useRef(null);
@@ -44,7 +61,7 @@ export default function Experience() {
   }
 
   function getCardLeft(row) {
-    const companyList = row.parentElement;
+    const companyList = row.closest("ul");
     const section = row.closest("section");
     return companyList.getBoundingClientRect().right - section.getBoundingClientRect().left + 12;
   }
@@ -90,22 +107,35 @@ export default function Experience() {
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) setShowCard(false);
           }}
-          className="w-fit"
+          className="w-fit experience-list"
         >
           {experience.map((item, index) => (
-            <li
-              key={item.company}
-              onMouseEnter={(e) => handleEnter(index, e)}
-              onMouseMove={handleMove}
-              onFocus={(e) => handleFocus(index, e)}
-              className={`experience-row flex cursor-default items-center gap-2 py-[3px] ${
-                showCard && activeIndex === index ? "experience-row-active" : ""
-              }`}
-              tabIndex="0"
-            >
-              <img className="company-icon" src={item.logo} alt={`${item.company} logo`} />
-              <span className="company-name">{item.company}</span>
-              {item.current && <span className="muted" style={{ color: "#9c9c9c" }}>current</span>}
+            <li key={item.company} className="experience-list-item">
+              <button
+                type="button"
+                id={`experience-company-${index}`}
+                aria-expanded={mobileOpenIndex === index}
+                aria-controls={`experience-mobile-card-${index}`}
+                onClick={() => setMobileOpenIndex((current) => current === index ? null : index)}
+                onMouseEnter={(e) => handleEnter(index, e)}
+                onMouseMove={handleMove}
+                onFocus={(e) => handleFocus(index, e)}
+                className={`experience-row flex cursor-default items-center gap-2 py-[3px] ${
+                  showCard && activeIndex === index ? "experience-row-active" : ""
+                }`}
+              >
+                <img className="company-icon" src={item.logo} alt={`${item.company} logo`} />
+                <span className="company-name">{item.company}</span>
+                {item.current && <span className="muted" style={{ color: "#9c9c9c" }}>current</span>}
+              </button>
+              {mobileOpenIndex === index && (
+                <div
+                  id={`experience-mobile-card-${index}`}
+                  className="info-card info-card-visible experience-mobile-card"
+                >
+                  <InfoCardContent item={item} />
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -121,22 +151,10 @@ export default function Experience() {
         {/* The details card stays aligned with the section while its content follows the hovered row. */}
         <div
           ref={cardRef}
-          className={`info-card ${showCard ? "info-card-visible" : ""} mt-4 md:absolute md:mt-0 md:w-[380px]`}
+          className={`info-card experience-desktop-card ${showCard ? "info-card-visible" : ""} mt-4 md:absolute md:mt-0 md:w-[380px]`}
           style={{ left: cardLeft, top: cardTop }}
         >
-          <div className="info-card-content" key={activeIndex}>
-            {active.points.map((point, i) => (
-              <div key={i} className="info-card-point">
-                {/* <Flower variation={i} size={16} /> */}
-                <img src="logos/p1.png" alt="" className="flower-image" height="22" width="22" />
-                <p>{renderBold(point)}</p>
-              </div>
-            ))}
-            <div className="info-card-footer">
-              <span>{active.role}</span>
-              <span>{active.duration}</span>
-            </div>
-          </div>
+          <InfoCardContent item={active} key={activeIndex} />
         </div>
       </div>
     </section>
