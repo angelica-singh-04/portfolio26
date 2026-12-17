@@ -27,6 +27,8 @@ function ProjectCover({ project }) {
         loop
         muted
         playsInline
+        onMouseEnter={(event) => event.currentTarget.pause()}
+        onMouseLeave={(event) => event.currentTarget.play()}
       />
     );
   }

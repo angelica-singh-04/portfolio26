@@ -12,14 +12,18 @@ const placeholderLinks = [
   { label: "view prototype", url: "https://example.com/prototype" },
 ];
 const placeholderFigmaDesigns = [
-  { src: "/coverimg/avelia.png", alt: "Placeholder Figma design preview 1" },
-  { src: "/coverimg/zomato.png", alt: "Placeholder Figma design preview 2" },
-  { src: "/coverimg/flutter_kanpur.png", alt: "Placeholder Figma design preview 3" },
+  { src: "/coverimg/avelia.png", alt: "Placeholder square Figma design preview", shape: "square" },
+  { src: "/coverimg/zomato.png", alt: "Placeholder square Figma design preview", shape: "square" },
+  { src: "/coverimg/flutter_kanpur.png", alt: "Placeholder landscape Figma design preview", shape: "landscape" },
+  { src: "/coverimg/cache.png", alt: "Placeholder portrait Figma design preview", shape: "portrait" },
+  { src: "/coverimg/rapido.png", alt: "Placeholder portrait Figma design preview", shape: "portrait" },
 ];
 
 function renderEmphasis(text) {
   return text.split("**").map((part, index) =>
-    index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+    index % 2 === 1
+      ? <span className="project-detail-emphasis" key={index}>{part}</span>
+      : part
   );
 }
 
@@ -67,7 +71,7 @@ export default function ProjectDetail({ project }) {
     projectType,
   ].filter(Boolean);
   const description = project.description || placeholderDescription;
-  const caption = project.caption || placeholderCaption;
+  const caption = project.caption ?? placeholderCaption;
   const overview = project.overview || placeholderOverview;
   const links = (project.links?.length ? project.links : placeholderLinks).filter((link) =>
     link?.label && link?.url
@@ -102,7 +106,7 @@ export default function ProjectDetail({ project }) {
           className="project-detail-cover-image"
           alt={title}
         />
-        <figcaption className="project-detail-caption">{caption}</figcaption>
+        {caption && <figcaption className="project-detail-caption">{caption}</figcaption>}
       </figure>
 
       <section className="project-detail-overview" aria-label="Project overview">
@@ -130,8 +134,11 @@ export default function ProjectDetail({ project }) {
         <div className="project-detail-design-list">
           {figmaDesigns.map((design, index) => {
             const image = typeof design === "string" ? { src: design } : design;
+            const shape = ["square", "landscape", "portrait"].includes(image.shape)
+              ? image.shape
+              : "square";
             return (
-              <figure className="project-detail-design" key={image.src}>
+              <figure className={`project-detail-design project-detail-design--${shape}`} key={`${image.src}-${index}`}>
                 <img
                   src={image.src}
                   alt={image.alt || `${title} design preview ${index + 1}`}
