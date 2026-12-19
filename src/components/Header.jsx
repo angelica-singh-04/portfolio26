@@ -56,8 +56,9 @@ export default function Header() {
   };
 
   return (
-    <header className="hero-section">
-      <div className="hero-top">
+    <>
+      {/* Stays at the top of the screen while the page scrolls */}
+      <header className="hero-section hero-top">
         <div className="hero-identity">
           <h1 className="hero-name">Angelica</h1>
           <p className="hero-role">Product Designer</p>
@@ -82,9 +83,9 @@ export default function Header() {
             </a>
           ))}
         </nav>
-      </div>
+      </header>
 
-      <div className="hero-copy" onPointerEnter={preload}>
+      <div className="hero-section hero-copy" onPointerEnter={preload}>
         <p>
           Currently, I work as a product designer with {companyMention("rapido")}. Before that, I shaped intuitive
           observability workflows for {companyMention("parseable")}, built workflows for{" "}
@@ -106,6 +107,6 @@ export default function Header() {
         </p>
       </div>
       {card}
-    </header>
+    </>
   );
 }

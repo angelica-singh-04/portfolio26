@@ -2,6 +2,7 @@ import Header from "./components/Header.jsx";
 import Work from "./components/Work.jsx";
 import Writing, { WritingArchive } from "./components/Writing.jsx";
 import Experiments from "./components/Experiments.jsx";
+import Testimonials from "./components/Testimonials.jsx";
 import Footer from "./components/Footer.jsx";
 import WorkGallery from "./components/WorkGallery.jsx";
 import ProjectDetail from "./components/ProjectDetail.jsx";
@@ -13,6 +14,9 @@ const projectRouteAliases = {
   "/work/avelia": "/work/airly",
   "/work/zomato": "/work/zomato-meal-planner",
 };
+
+// Experiments is hidden for now. Change to true to bring it back.
+const SHOW_EXPERIMENTS = false;
 
 // The whole page: sections stacked top to bottom.
 export default function App() {
@@ -54,7 +58,8 @@ export default function App() {
       <div className="page-content homepage-section-stack flex flex-col">
         <Work />
         <Writing />
-        <Experiments />
+        {SHOW_EXPERIMENTS && <Experiments />}
+        <Testimonials />
         <Footer />
       </div>
     </main>

@@ -2,9 +2,12 @@ import {
   BehanceLogo,
   EnvelopeSimple,
   LinkedinLogo,
+  Moon,
+  SunDim,
   XLogo,
 } from "@phosphor-icons/react";
 import { profile } from "../data.js";
+import { useTheme } from "../theme.js";
 import { useEffect, useState } from "react";
 
 const projectLinks = [
@@ -57,9 +60,21 @@ export function ProjectDetailFooter() {
 }
 
 export default function Footer() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  const Icon = isDark ? Moon : SunDim;
+
   return (
     <footer className="site-footer">
-      <small className="site-footer-copy">© 2026 Angelica Singh · Bangalore, India</small>
+      <small className="site-footer-copy">© 2026 Angelica Singh</small>
+      <button
+        type="button"
+        className="theme-toggle"
+        aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+        onClick={toggleTheme}
+      >
+        <Icon size={20} aria-hidden="true" />
+      </button>
     </footer>
   );
 }

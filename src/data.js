@@ -393,6 +393,37 @@ export const writingEntries = [
   },
 ];
 
+// ---------- TESTIMONIALS ----------
+// Cards without a `quote` show "Testimonial coming soon."
+// Optional photo: avatar: "/path/to/photo.png". Quotes over 280 characters get a "read more" link.
+export const testimonials = [
+  {
+    name: "Hariom Vishwakarma",
+    role: "Client, Flutter Kanpur",
+    avatar: "/testimonials/hariom-vishwakarma.png",
+    quote: "Working with her has been a great experience. She has a strong eye for detail and consistently delivers clean, modern, and user-focused designs. She contributed significantly to the Flutter Kanpur platform by designing intuitive and visually appealing interfaces, and I've also had the opportunity to see her work across several other projects, where she maintained the same high standard of quality. I would highly recommend her to anyone looking for a talented UI/UX designer.",
+  },
+  {
+    name: "Akhil Mulagada",
+    role: "Client, TruDev",
+    avatar: "/testimonials/akhil-mulagada.png",
+    quote: "Working with her on Trudev was a great experience. She was responsive, professional, and genuinely cared about delivering the best result. What stood out most was how open she was to feedback. she patiently worked through every revision until we were completely happy. She also shared multiple design variations, giving us great options to choose from. Highly recommend her to anyone looking for a skilled and collaborative designer.",
+  },
+  {
+    name: "Suyash Kumar Dewangan",
+    role: "Client, Perseverance Enterprise",
+    avatar: "/testimonials/perseverance-enterprise.png",
+    avatarColor: "#111e36", // fills the circle around the logo
+    quote: "Angelica worked with us as a UI/UX and Graphics Intern and supported us with interface design, visual assets, and design refinements for our product and marketing requirements. She was sincere, responsive, and open to feedback throughout the internship. Her work showed creativity, attention to detail, and a willingness to improve through each iteration. We appreciate her contribution and wish her the best for her future opportunities.",
+  },
+  {
+    name: "Vipin Yadav",
+    role: "Founder, Rapsora Technologies Pvt. Ltd.",
+    avatar: "/testimonials/vipin-yadav.png",
+    quote: "I had a great experience working with Angelica on a recent project. Despite being early in her UI/UX career, she has a strong understanding of modern design principles and quickly understands project requirements. For our government-sector project, she delivered clean, modern, and user-friendly designs that met industry standards. She was responsive, detail-oriented, open to feedback, and committed to delivering quality work. I would confidently recommend her to anyone looking for a UI/UX person",
+  },
+];
+
 export const aboutAwardsAndCertificates = [
   { achievement: "Winner", title: "Flutter Kanpur Design Hackathon", date: "Coming soon" },
   { achievement: "Runner-up", title: "UI/UX Competition", date: "Jan 2025" },
