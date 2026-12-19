@@ -1,24 +1,17 @@
 @import "tailwindcss";
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: page-transition-out 150ms ease both;
-}
-
-::view-transition-new(root) {
-  animation: page-transition-in 220ms ease both;
-}
+/* Moving between pages (see src/router.js): the old page fades away while the
+   new one fades in and settles upwards. */
+::view-transition { background: var(--background); }
+::view-transition-old(root) { animation: page-transition-out 260ms ease-in-out both; }
+::view-transition-new(root) { animation: page-transition-in 520ms cubic-bezier(.22, 1, .36, 1) 90ms both; }
 
 @keyframes page-transition-out {
-  to { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 0; }
 }
 
 @keyframes page-transition-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(10px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,7 +89,7 @@
   --font-size-small: 13px;
 
   /* Layout */
-  --page-width: 640px;   /* content width on every page */
+  --page-width: 580px;   /* content width on every page */
   --page-gutter: 20px;   /* minimum space at the screen edges */
   --page-padding-top: 110px;
 
@@ -172,7 +165,7 @@
 
 /* Switching theme is a plain cross-fade, without the page-change movement */
 .theme-switching::view-transition-old(root),
-.theme-switching::view-transition-new(root) { animation-duration: 350ms; animation-timing-function: ease-in-out; }
+.theme-switching::view-transition-new(root) { animation-delay: 0ms; animation-duration: 350ms; animation-timing-function: ease-in-out; }
 .theme-switching::view-transition-old(root) { animation-name: none; }
 .theme-switching::view-transition-new(root) { animation-name: theme-fade-in; }
 @keyframes theme-fade-in { from { opacity: 0; } }
@@ -1085,6 +1078,8 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   vertical-align: -1px;
 }
 a:hover > * > .hover-arrow,
+.homepage-writing-entry:hover .hover-arrow,
+.homepage-writing-entry:focus-visible .hover-arrow,
 a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 /* On project cards the arrow takes no room, so it can never push a title onto a second line */
 .featured-project-title .hover-arrow { margin-top: 3px; position: absolute; }
@@ -1301,6 +1296,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   padding: 6px 6px 12px;
   text-decoration: none;
   transition: background-color 160ms ease;
+  position: relative; /* keeps the hover arrow inside the scrolling row */
   width: 100%; /* never wider than its slot, so cards keep their gap */
 }
 /* .featured-project-card:hover { border: 1px solid #b6b6b6; } */
@@ -1332,6 +1328,9 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   transform: scale(1.12); /* trims the empty margin so the artwork reads larger */
   width: 100%;
 }
+.cover-dark,
+[data-theme="dark"] .cover-light { display: none; }
+[data-theme="dark"] .cover-dark { display: block; }
 .featured-project-title {
   flex: 0 0 auto;
   font-size: 13px;
@@ -1385,10 +1384,10 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 .homepage-writing-entry {
   align-items: center;
   color: inherit;
-  column-gap: 12px;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) max-content;
+  grid-template-columns: 60px minmax(0, 1fr); /* thumbnail and its gap, then title and date */
   min-width: 0;
+  position: relative;
   text-decoration: none;
 }
 .homepage-writing-thumbnail {
@@ -1418,6 +1417,30 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 .homepage-writing-entry[href]:hover .homepage-writing-thumbnail {
   opacity: .8;
+}
+/* Title, dots and date share the first line, also when the title needs two */
+.homepage-writing-line { align-items: baseline; display: flex; min-width: 0; }
+/* The dotted line runs behind the title cell; the text covers it up to the end of
+   its longest line, so every row shows dots, including titles on two lines. */
+.homepage-writing-entry .homepage-writing-title {
+  background: radial-gradient(circle, var(--text-a9a9a9) 0.6px, transparent 0.7px) right 8px / 4px 3px repeat-x;
+  flex: 1 1 0;
+  margin-right: 10px;
+  padding-right: 10px;
+}
+.homepage-writing-text {
+  background: var(--background);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 2px 8px 2px 0;
+}
+/* The hover arrow takes no room of its own; it covers the first few dots */
+.homepage-writing-title .hover-arrow {
+  background: var(--background);
+  border-right: 6px solid var(--background);
+  box-sizing: content-box;
+  margin: 3px 0 0 -4px;
+  position: absolute;
 }
 .homepage-writing-date {
   color: var(--text-929296);
@@ -1787,6 +1810,9 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
+  /* Titles need the room on phones, so no dots there */
+  .homepage-writing-entry .homepage-writing-title { background: none; margin-right: 12px; padding-right: 0; }
+  .homepage-writing-text { padding: 0; }
   .writing-archive-page { padding: 110px 20px 48px; }
   .experiment-dialog-panel { border-radius: 12px; padding: 12px; }
 }
@@ -1827,7 +1853,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   box-sizing: border-box;
   grid-area: 1 / 1;
   min-width: 0;
-  padding: 15px;
+  padding: 16px;
   transform-origin: 50% 0;
   transition: transform var(--card-move), opacity 420ms ease, background-color 420ms ease;
   position: relative;
@@ -1863,8 +1889,8 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 .testimonial-name { color: var(--text-222); font-size: 13px; font-weight: 500; line-height: 17px; }
 .testimonial-role { color: var(--text-a7a7a7); font-size: 12px; font-weight: 500; line-height: 16px; }
-.testimonial-text { margin-top: 32px; overflow: hidden; }
-.testimonial-quote { color: var(--text-52525c); font-size: 14px; font-weight: 500; line-height: 21px; margin: 0; }
+.testimonial-text { margin-top: 24px; overflow: hidden; }
+.testimonial-quote { color: var(--text-52525c); font-size: 13px; font-weight: 500; line-height: 21px; margin: 0; }
 .testimonial-empty { color: var(--text-a7a7a7); }
 .testimonial-more {
   background: none;
@@ -1900,7 +1926,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 .site-footer-copy {
   color: var(--text-52525c);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
 }

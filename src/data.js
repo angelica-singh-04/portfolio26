@@ -296,36 +296,47 @@ const projectByUrl = (url) => {
 
 // featuredSizes = sharp, pre-resized copies of featuredImage (480 to 800px wide).
 // If you swap a featuredImage, delete its featuredSizes line so the new image shows.
+// The ...Dark pair is the same thing for dark mode; without it the normal cover is used.
 export const featuredProjects = [
   {
     ...projectByUrl("/work/flutter-kanpur"),
     featuredTitle: "Flutter Kanpur App Revamp",
     featuredImage: "/coverimg/featured_flutter_kanpur.png",
     featuredSizes: "/coverimg/featured/flutter_kanpur",
+    featuredImageDark: "/coverimg/featured_flutter_kanpur_dark.webp",
+    featuredSizesDark: "/coverimg/featured/flutter_kanpur_dark",
   },
   {
     ...projectByUrl("/work/trudev"),
     featuredTitle: "Cache Mobile App Experience",
     featuredImage: "/coverimg/featured_cache.png",
     featuredSizes: "/coverimg/featured/cache",
+    featuredImageDark: "/coverimg/featured_cache_dark.png",
+    featuredSizesDark: "/coverimg/featured/cache_dark",
   },
   {
     ...projectByUrl("/work/zomato-meal-planner"),
     featuredTitle: "Zomato AI Meal Planner",
     featuredImage: "/coverimg/featured_zomato.png",
     featuredSizes: "/coverimg/featured/zomato",
+    featuredImageDark: "/coverimg/featured_zomato_dark.webp",
+    featuredSizesDark: "/coverimg/featured/zomato_dark",
   },
   {
     ...projectByUrl("/work/airly"),
     featuredTitle: "Avelia Post-Booking Experience",
     featuredImage: "/coverimg/featured_avelia.png",
     featuredSizes: "/coverimg/featured/avelia",
+    featuredImageDark: "/coverimg/featured_avelia_dark.webp",
+    featuredSizesDark: "/coverimg/featured/avelia_dark",
   },
   {
     ...projectByUrl("/work/design-system"),
     featuredTitle: "Design System & Component Library",
     featuredImage: "/coverimg/featured_design_components.webp",
     featuredSizes: "/coverimg/featured/design_components",
+    featuredImageDark: "/coverimg/featured_design_components_dark.webp",
+    featuredSizesDark: "/coverimg/featured/design_components_dark",
   },
 ];
 
@@ -354,8 +365,8 @@ export const aboutHoverCompanies = [
 export const writingEntries = [
   {
     id: "zomato-meal-planning",
-    title: "What Should I Eat Today? Exploring AI-Powered Meal Planning with Zomato",
-    date: "23 May’ 26",
+    title: "What Should I Eat Today? Exploring AI-Powered Meal Planning with\u00a0Zomato", // \u00a0 keeps "with Zomato" together on the second line
+    date: "23 May, 2026",
     dateTime: "2026-05-23",
     href: "https://medium.com/@angelica21/a-zomato-ux-case-study-90d226896d99?postPublishedType=repub",
     thumbnail: "/coverimg/writing_zomato.png",
@@ -363,7 +374,7 @@ export const writingEntries = [
   {
     id: "linkedin-redesign",
     title: "LinkedIn Reimagined: A UI/UX Case Study on Website Redesign!",
-    date: "8 Apr’25",
+    date: "8 April, 2025",
     dateTime: "2025-04-08",
     href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
     thumbnail: "/coverimg/writing_linkedin.png",
@@ -371,7 +382,7 @@ export const writingEntries = [
   {
     id: "avelia-post-booking",
     title: "Rethinking the Post-Booking Airport Experience",
-    date: "7 May’ 26",
+    date: "7 May, 2026",
     dateTime: "2026-05-07",
     href: "https://medium.com/@angelica21/avelia-the-post-booking-airport-experience-deeb0832d3cb",
     thumbnail: "/coverimg/writing_avelia.png",
@@ -379,7 +390,7 @@ export const writingEntries = [
   {
     id: "flutter-kanpur-community",
     title: "Reimagining the Flutter Kanpur Community Experience",
-    date: "17 Jan’ 26",
+    date: "17 January, 2026",
     dateTime: "2026-01-17",
     href: "https://medium.com/@angelica21/ui-ux-case-study-the-flutterkanpur-app-revamp-f801c97d36d7",
     thumbnail: "/coverimg/writing_flutterkanpur.png",

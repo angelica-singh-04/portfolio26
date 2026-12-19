@@ -20,17 +20,19 @@ function WritingEntries() {
                 aria-hidden="true"
               />
             )}
-            <span className="homepage-writing-title">
-              {entry.title}
-              {entry.href && <ArrowUpRight className="hover-arrow" size={12} weight="bold" aria-hidden="true" />}
+            <span className="homepage-writing-line">
+              <span className="homepage-writing-title">
+                <span className="homepage-writing-text">{entry.title}</span>
+                {entry.href && <ArrowUpRight className="hover-arrow" size={12} weight="bold" aria-hidden="true" />}
+              </span>
+              {entry.dateTime ? (
+                <time className="homepage-writing-date" dateTime={entry.dateTime}>
+                  {entry.date}
+                </time>
+              ) : (
+                <span className="homepage-writing-date">{entry.date}</span>
+              )}
             </span>
-            {entry.dateTime ? (
-              <time className="homepage-writing-date" dateTime={entry.dateTime}>
-                {entry.date}
-              </time>
-            ) : (
-              <span className="homepage-writing-date">{entry.date}</span>
-            )}
           </>
         );
 

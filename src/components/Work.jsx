@@ -3,9 +3,9 @@ import { featuredProjects } from "../data.js";
 
 // About twice the displayed size is the sweet spot for crisp small text:
 // the full-size originals only look right on high-resolution (2x and up) screens.
-function coverSrcSet({ featuredSizes: base, featuredImage }) {
+function coverSrcSet(base, fullSize) {
   if (!base) return undefined;
-  return `${base}-480.png 1x, ${base}-640.png 1.25x, ${base}-800.png 1.5x, ${featuredImage} 2x`;
+  return `${base}-480.png 1x, ${base}-640.png 1.25x, ${base}-800.png 1.5x, ${fullSize} 2x`;
 }
 
 export default function Work() {
@@ -30,11 +30,22 @@ export default function Work() {
             >
               <span className="featured-project-visual" aria-hidden="true">
                 <img
-                  srcSet={coverSrcSet(project)}
+                  className={project.featuredImageDark && "cover-light"}
+                  srcSet={coverSrcSet(project.featuredSizes, project.featuredImage)}
                   src={project.featuredImage || project.image}
                   alt=""
                   decoding="async"
                 />
+                {/* Both covers load up front, so switching theme never shows an empty card */}
+                {project.featuredImageDark && (
+                  <img
+                    className="cover-dark"
+                    srcSet={coverSrcSet(project.featuredSizesDark, project.featuredImageDark)}
+                    src={project.featuredImageDark}
+                    alt=""
+                    decoding="sync"
+                  />
+                )}
               </span>
               <span className="featured-project-title">
                 {project.featuredTitle}

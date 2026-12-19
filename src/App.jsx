@@ -8,19 +8,14 @@ import WorkGallery from "./components/WorkGallery.jsx";
 import ProjectDetail from "./components/ProjectDetail.jsx";
 import AboutPage from "./components/AboutPage.jsx";
 import { playClick } from "./sound.js";
-import { projects } from "./data.js";
-
-const projectRouteAliases = {
-  "/work/avelia": "/work/airly",
-  "/work/zomato": "/work/zomato-meal-planner",
-};
+import { findProject, usePath } from "./router.js";
 
 // Experiments is hidden for now. Change to true to bring it back.
 const SHOW_EXPERIMENTS = false;
 
 // The whole page: sections stacked top to bottom.
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const path = usePath();
 
   if (path === "/about") {
     return <AboutPage />;
@@ -42,8 +37,7 @@ export default function App() {
     );
   }
 
-  const projectPath = projectRouteAliases[path] || path;
-  const selectedProject = projects.find((project) => project.url === projectPath);
+  const selectedProject = findProject(path);
   if (selectedProject) {
     return (
       <main className="work-page project-detail-page" onClick={playClick}>
