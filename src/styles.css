@@ -1086,6 +1086,8 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 }
 a:hover > * > .hover-arrow,
 a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
+/* On project cards the arrow takes no room, so it can never push a title onto a second line */
+.featured-project-title .hover-arrow { margin-top: 3px; position: absolute; }
 @media (hover: none) {
   .hover-arrow { display: none; }
 }
