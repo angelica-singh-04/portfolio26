@@ -10,6 +10,7 @@ const projectRouteAliases = {
   "/work/zomato": "/work/zomato-meal-planner",
 };
 const IMAGE_WAIT_MS = 80;
+const START_LIMIT_MS = 300;
 const SCROLL_KEY = "scroll-positions";
 
 const cleanPath = (pathname) => pathname.replace(/\/+$/, "") || "/";
@@ -55,6 +56,9 @@ export function usePath() {
     window.history.scrollRestoration = "manual";
     window.scrollTo({ top: readPositions()[key] || 0, behavior: "instant" });
 
+    let running = null; // the fade in progress, if any
+    let interrupted = false; // the button went down during a fade
+
     function show(nextPath, top, animate) {
       const render = () => {
         flushSync(() => setPath(nextPath));
@@ -62,13 +66,32 @@ export function usePath() {
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!animate || reduceMotion || !document.startViewTransition) return render();
-      document.startViewTransition(() => {
+      const transition = document.startViewTransition(() => {
+        clearTimeout(giveUp);
         render();
         return visibleImagesReady();
       });
+      // On a busy computer the animation may not start in time: switch without it.
+      const giveUp = setTimeout(() => transition.skipTransition(), START_LIMIT_MS);
+      transition.ready.catch(() => {}); // skipped transitions are fine
+      running = transition;
+      transition.finished.finally(() => { if (running === transition) running = null; });
+    }
+
+    // Browsers ignore clicks during a fade. End it at once and pass the click on
+    // to whatever is under the pointer, so quick visitors never have to wait.
+    function onPointerDown() {
+      interrupted = Boolean(running);
+      running?.skipTransition();
     }
 
     function onClick(event) {
+      if (interrupted && event.target === document.documentElement) {
+        interrupted = false;
+        const target = document.elementFromPoint(event.clientX, event.clientY);
+        target?.closest("a, button")?.click();
+        return;
+      }
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest?.("a[href]");
@@ -93,10 +116,12 @@ export function usePath() {
     }
 
     const onPageHide = () => savePosition(key);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("click", onClick);
     window.addEventListener("popstate", onPopState);
     window.addEventListener("pagehide", onPageHide);
     return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("click", onClick);
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("pagehide", onPageHide);

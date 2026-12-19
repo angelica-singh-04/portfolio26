@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   BehanceLogo,
   Blueprint,
@@ -25,7 +25,10 @@ import {
   aboutTools,
   profile,
 } from "../data.js";
+import { artGalleries } from "../gallery.js";
 import { playClick } from "../sound.js";
+import ArtLightbox from "./ArtLightbox.jsx";
+import ArtWord from "./ArtWord.jsx";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
 import Experience from "./Experience.jsx";
 
@@ -52,26 +55,16 @@ const socialLinks = [
   { label: "X", href: profile.twitterUrl, Icon: XLogo },
 ];
 
-const aboutParagraphs = [
-  "Hey, I'm Angelica! A **Product Designer**, visual thinker, and someone who's always curious about how things work.",
-  "I'm currently pursuing my **B.E. in Information Science at Dayananda Sagar College of Engineering (DSCE), Bangalore**. While my academic journey introduced me to the technical side of technology, I found myself drawn towards its creative side.",
-  "Over the past 3 years, I've explored different corners of product design, working across **AI-powered products, B2B SaaS, G2C platforms, travel experiences, and gaming applications**. I've had the chance to work with different teams, take ownership of design problems, and see how ideas move from rough sketches to real products.",
-];
+const studyParagraph =
+  "I'm currently pursuing my **B.E.** in **Information Science** at **Dayananda Sagar College of Engineering (DSCE), Bangalore.** While my academic journey introduced me to the technical side of technology, I found myself drawn towards its creative side.";
+const workParagraph =
+  "Over the past 3 years, I've explored different corners of product design, working across **AI-powered products, B2B SaaS, G2C platforms, travel experiences,** and **gaming applications**.";
 
-const interestItems = ["illustration", "painting", "photography"].map((name) => ({
-  id: `interest-${name}`,
-  kind: "interest",
-  name,
-}));
-
-const companyItems = aboutHoverCompanies.map((company) => ({
+const hoverItems = aboutHoverCompanies.map((company) => ({
   id: `company-${company.id}`,
-  kind: "company",
   name: company.company,
   company,
 }));
-
-const hoverItems = [...interestItems, ...companyItems];
 
 function renderBold(text) {
   return text.split("**").map((part, index) =>
@@ -119,7 +112,7 @@ function AboutHoverLink({
         <span
           ref={cardRef}
           id={`about-card-${item.id}`}
-          className={`hero-company-card${isClosing ? " hero-company-card-closing" : ""}${item.kind === "interest" ? " about-interest-card" : ""}`}
+          className={`hero-company-card${isClosing ? " hero-company-card-closing" : ""}`}
           role="dialog"
           aria-label={`${item.name} details`}
           style={{
@@ -128,17 +121,7 @@ function AboutHoverLink({
             visibility: cardPosition ? "visible" : "hidden",
           }}
         >
-          {item.kind === "company" ? (
-            <CompanyHoverContent company={item.company} />
-          ) : (
-            <span className="about-interest-content">
-              <span className="about-interest-grid" aria-label={`${item.name} image gallery`}>
-                {Array.from({ length: 6 }, (_, index) => (
-                  <span key={index} aria-hidden="true" />
-                ))}
-              </span>
-            </span>
-          )}
+          <CompanyHoverContent company={item.company} />
         </span>
       )}
     </span>
@@ -158,6 +141,7 @@ function getLocalTime() {
 export default function AboutPage() {
   const [localTime, setLocalTime] = useState(getLocalTime);
   const [activePhotoId, setActivePhotoId] = useState(null);
+  const [openGallery, setOpenGallery] = useState(null); // { gallery, index }
   const [activeInfoId, setActiveInfoId] = useState(null);
   const [cardPosition, setCardPosition] = useState(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -241,6 +225,13 @@ export default function AboutPage() {
     setCardPosition({ left, top });
   }, [activeInfoItem]);
 
+  const closeGallery = useCallback(() => setOpenGallery(null), []);
+  const artWord = (word, gallery) => (
+    <ArtWord gallery={gallery} onOpenGallery={(chosen, index) => setOpenGallery({ gallery: chosen, index })}>
+      {word}
+    </ArtWord>
+  );
+
   const hoverLink = (id) => {
     const item = hoverItems.find((entry) => entry.id === id);
     return (
@@ -266,14 +257,11 @@ export default function AboutPage() {
       </header>
 
       <div className="about-copy">
-        {aboutParagraphs.map((paragraph) => (
-          <p key={paragraph}>{renderBold(paragraph)}</p>
-        ))}
         <p>
-          I love {hoverLink("interest-illustration")}, {hoverLink("interest-painting")}, and{" "}
-          {hoverLink("interest-photography")}. I&apos;ve always enjoyed experimenting with colours,
-          compositions, textures, and visual storytelling.
+          Hey, I&apos;m Angelica! A <strong className="about-role">Product Designer</strong>, visual
+          thinker, and someone who&apos;s always curious about how things work.
         </p>
+        <p>{renderBold(studyParagraph)}</p>
         <p>
           I&apos;ve been actively involved in design and tech communities like{" "}
           {hoverLink("company-point-blank")}, where I&apos;ve contributed to media and event
@@ -281,6 +269,14 @@ export default function AboutPage() {
           <strong>Design Lead</strong>. I also led the design team at{" "}
           {hoverLink("company-flutter-kanpur")}, collaborating with developers and marketing on
           community initiatives.
+        </p>
+        <p>{renderBold(workParagraph)}</p>
+        <p>
+          Outside of screens, I {artWord("sketch", artGalleries.sketches)} with pen and paper,{" "}
+          {artWord("paint", artGalleries.paintings)} on canvas,{" "}
+          {artWord("illustrate", artGalleries.illustrations)}, and take{" "}
+          {artWord("photographs", artGalleries.photographs)}. I&apos;ve always enjoyed experimenting
+          with colours, compositions, textures, and visual storytelling.
         </p>
       </div>
 
@@ -384,6 +380,10 @@ export default function AboutPage() {
           IST {localTime}
         </time>
       </footer>
+
+      {openGallery && (
+        <ArtLightbox gallery={openGallery.gallery} startIndex={openGallery.index} onClose={closeGallery} />
+      )}
 
       {activePhoto && (
         <div

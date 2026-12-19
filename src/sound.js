@@ -1,10 +1,19 @@
 let audioContext;
 
-export function playClick() {
+function prepareAudio() {
   const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextConstructor) return;
+  if (AudioContextConstructor) audioContext ||= new AudioContextConstructor();
+}
 
-  audioContext ||= new AudioContextConstructor();
+// Starting audio takes a moment the first time. Doing it as the button goes down
+// keeps the click itself, and any page change it triggers, smooth.
+window.addEventListener("pointerdown", prepareAudio, { once: true, passive: true });
+
+export function playClick() {
+  prepareAudio();
+  if (!audioContext) return;
+  if (audioContext.state === "suspended") audioContext.resume();
+
   const now = audioContext.currentTime;
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
