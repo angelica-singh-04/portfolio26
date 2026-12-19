@@ -40,6 +40,9 @@ function renderParagraphs(content, className) {
 function ProjectMedia({ project, className, alt }) {
   const src = project.coverImage || project.image;
   const isVideo = project.type === "video" || /\.(mp4|webm)(?:$|[?#])/i.test(src || "");
+  const style = project.coverAspectRatio
+    ? { aspectRatio: project.coverAspectRatio }
+    : undefined;
 
   if (!src) return null;
 
@@ -49,6 +52,7 @@ function ProjectMedia({ project, className, alt }) {
         className={className}
         src={src}
         poster={project.thumbnail || undefined}
+        style={style}
         autoPlay
         loop
         muted
@@ -57,7 +61,7 @@ function ProjectMedia({ project, className, alt }) {
     );
   }
 
-  return <img className={className} src={src} alt={alt} />;
+  return <img className={className} src={src} alt={alt} style={style} />;
 }
 
 export default function ProjectDetail({ project }) {
@@ -130,7 +134,7 @@ export default function ProjectDetail({ project }) {
       </nav>
 
       <section className="project-detail-designs" aria-labelledby="project-detail-designs-title">
-        <h2 id="project-detail-designs-title">figma designs</h2>
+        <h2 id="project-detail-designs-title">{project.designsTitle || "figma designs"}</h2>
         <div className="project-detail-design-list">
           {figmaDesigns.map((design, index) => {
             const image = typeof design === "string" ? { src: design } : design;

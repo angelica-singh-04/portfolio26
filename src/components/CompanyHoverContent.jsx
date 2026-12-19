@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "@phosphor-icons/react";
+
 function renderBold(text) {
   return text.split("**").map((part, index) =>
     index % 2 === 1 ? <strong key={index}>{part}</strong> : part
@@ -20,6 +22,19 @@ export default function CompanyHoverContent({ company }) {
       <span className="hero-company-description">
         {renderBold(company.points[0])}
       </span>
+      {company.website && (
+        <span className="hero-company-visit">
+          <a
+            className="hero-company-link"
+            href={`https://${company.website}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{company.website}</span>
+            <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+          </a>
+        </span>
+      )}
     </>
   );
 }

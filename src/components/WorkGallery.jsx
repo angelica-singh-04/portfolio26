@@ -6,7 +6,7 @@ const galleryItems = [
   ...projects.map((project) => ({
     ...project,
     id: project.url,
-    categories: ["UI/UX"],
+    categories: project.categories || ["UI/UX"],
   })),
   ...workGallerySamples.map((sample) => ({
     ...sample,

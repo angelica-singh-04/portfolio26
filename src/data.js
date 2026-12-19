@@ -6,6 +6,7 @@
 export const profile = {
   name: "Angelica Singh",
   email: "angelicasingh2004@gmail.com",
+  mediumUrl: "https://medium.com/@angelica21",
   behanceUrl: "https://www.behance.com/angelica21",
   twitterUrl: "https://x.com/yourhandle", // <-- your X / Twitter profile
   instagramUrl: "https://www.instagram.com/yourhandle/",
@@ -42,6 +43,7 @@ export const experience = [
     current: false,
     logo: "/logos/parseable.png",
     image: "/coverimg/parseable.png",
+    website: "www.parseable.com",
     role: "Product Designer",
     duration: "Aug - Oct'26",
     points: [
@@ -62,7 +64,9 @@ export const experience = [
   {
     company: "TruDev",
     current: false,
-    logo: "/logos/trudev.png",
+    logo: "/logos/trudev-logo.png",
+    image: "/coverimg/trudev-cover.webp",
+    website: "www.trudev.io",
     role: "Freelance Product Designer",
     duration: "Jun - Jul'26",
     points: [
@@ -242,12 +246,36 @@ export const projects = [
   { title: "Parseable", url: "/work/parseable",
     image: "/logos/parseable.png", featuredImage: "/coverimg/zomato-placeholder-2.png",
     type: "image", aspectRatio: "1 / 1", tags: ["Observability"] },
+  {
+    title: "Cat Diwali Illustrations",
+    url: "/work/cat-diwali-illustrations",
+    detailTitle: "Cat Diwali Illustrations",
+    image: "/project-details/cat-diwali/diwali-showcase.mp4",
+    coverImage: "/project-details/cat-diwali/diwali-showcase.mp4",
+    type: "video",
+    aspectRatio: "1 / 1",
+    coverAspectRatio: "1 / 1",
+    categories: ["Illustrations"],
+    tags: ["Illustrations"],
+    projectType: "illustration series",
+    designsTitle: "illustrations",
+    description: "A personal illustration series capturing Diwali celebrations through the eyes of a curious little black cat.",
+    caption: "",
+    overview: "I wanted the illustrations to feel like a collection of playful editorial cartoons rather than traditional festive artwork.",
+    links: [
+      { label: "view on behance", url: "https://www.behance.net/gallery/258740855/Diwali-Illustrations-A-Cats-Festive-Adventures" },
+    ],
+    figmaDesigns: [
+      { src: "/project-details/cat-diwali/square-1.png", alt: "Cat Diwali illustration project overview", shape: "square" },
+      { src: "/project-details/cat-diwali/square-2.png", alt: "Cat Diwali square artwork", shape: "square" },
+      { src: "/project-details/cat-diwali/portrait-1.png", alt: "Cat Diwali portrait illustration", shape: "portrait" },
+      { src: "/project-details/cat-diwali/portrait-2.png", alt: "Cat Diwali portrait illustration", shape: "portrait" },
+    ],
+  },
 ];
 
 export const workGallerySamples = [
-  { id: "gallery-diwali-showcase", image: "/coverimg/diwali_showcase.mp4", type: "video", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments"] },
   { id: "gallery-app-showcase", image: "/coverimg/app_showcase_9x16.mp4", type: "video", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
-  { id: "gallery-diwali-showcase", image: "/coverimg/diwali_showcase.mp4", type: "video", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments"] },
   { id: "gallery-app-showcase", image: "/coverimg/app_showcase_9x16.mp4", type: "video", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
   // { id: "gallery-sample-1", image: "/coverimg/rapsora.png", aspectRatio: "2 / 3", categories: ["Illustrations", "Experiments"] },
   // { id: "gallery-sample-2", image: "/coverimg/lazytrunk.png", aspectRatio: "1 / 1", categories: ["Illustrations", "Experiments"] },

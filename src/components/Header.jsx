@@ -1,136 +1,45 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { introCompanies, profile } from "../data.js";
-import CompanyHoverContent from "./CompanyHoverContent.jsx";
+import { useCompanyPopover } from "./CompanyPopover.jsx";
+import SocialLogo, { socialLogos } from "./SocialLogo.jsx";
 
-function CompanyMention({
-  company,
-  isActive,
-  cardPosition,
-  cardRef,
-  isClosing,
-  onOpen,
-  onClose,
-  onToggle,
-}) {
+function CompanyMention({ company, isActive, onOpen, onClose }) {
   return (
-    <span
-      className="hero-company-anchor"
+    <button
+      type="button"
+      className={`hero-company-button${isActive ? " is-active" : ""}`}
+      aria-haspopup="dialog"
+      aria-expanded={isActive}
+      aria-controls="company-popover"
       onPointerEnter={(event) => {
-        if (event.pointerType !== "touch") onOpen(company, event);
+        if (event.pointerType !== "touch") onOpen(company, event.currentTarget);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType !== "touch") onClose();
       }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) onClose();
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible")) onOpen(company, event.currentTarget, 0);
+      }}
+      onBlur={() => onClose()}
+      onClick={(event) => {
+        if (!window.matchMedia("(hover: none)").matches) return;
+        if (isActive) onClose(0);
+        else onOpen(company, event.currentTarget, 0);
       }}
     >
-      <button
-        type="button"
-        className="hero-company-button"
-        aria-haspopup="dialog"
-        aria-expanded={isActive}
-        aria-controls={isActive ? `company-card-${company.id}` : undefined}
-        onFocus={(event) => onOpen(company, event)}
-        onClick={(event) => onToggle(company, event)}
-      >
-        {company.name}
-      </button>
-      {isActive && (
-        <span
-          ref={cardRef}
-          id={`company-card-${company.id}`}
-          className={`hero-company-card${isClosing ? " hero-company-card-closing" : ""}`}
-          role="dialog"
-          aria-label={`${company.name} experience`}
-          style={{
-            left: `${cardPosition?.left ?? 0}px`,
-            top: `${cardPosition?.top ?? 0}px`,
-            visibility: cardPosition ? "visible" : "hidden",
-          }}
-        >
-          <CompanyHoverContent company={company} />
-        </span>
-      )}
-    </span>
+      {company.name}
+    </button>
   );
 }
 
 export default function Header() {
-  const [activeCompanyId, setActiveCompanyId] = useState(null);
-  const [cardPosition, setCardPosition] = useState(null);
-  const [isClosing, setIsClosing] = useState(false);
-  const cardRef = useRef(null);
-  const anchorRef = useRef(null);
-  const closeTimerRef = useRef(null);
-  const activeCompany = introCompanies.find((company) => company.id === activeCompanyId);
-
-  useEffect(() => () => {
-    if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
-  }, []);
-
-  function closeCompanyCard() {
-    if (activeCompanyId === null || closeTimerRef.current !== null) return;
-    setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(() => {
-      setActiveCompanyId(null);
-      setCardPosition(null);
-      setIsClosing(false);
-      anchorRef.current = null;
-      closeTimerRef.current = null;
-    }, 180);
-  }
-
-  function openCompanyCard(company, event) {
-    if (closeTimerRef.current !== null) {
-      window.clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-    anchorRef.current = event.currentTarget;
-    setCardPosition(null);
-    setIsClosing(false);
-    setActiveCompanyId(company.id);
-  }
-
-  function toggleCompanyCard(company, event) {
-    if (!window.matchMedia("(hover: none)").matches) return;
-    if (activeCompanyId === company.id) {
-      closeCompanyCard();
-      return;
-    }
-    openCompanyCard(company, event);
-  }
-
-  useLayoutEffect(() => {
-    if (!activeCompany || !anchorRef.current || !cardRef.current) return;
-
-    const anchorBounds = anchorRef.current.getBoundingClientRect();
-    const cardBounds = cardRef.current.getBoundingClientRect();
-    const margin = 12;
-    const left = Math.max(
-      margin,
-      Math.min(
-        anchorBounds.left + anchorBounds.width / 2 - cardBounds.width / 2,
-        window.innerWidth - cardBounds.width - margin
-      )
-    );
-    let top = anchorBounds.bottom + 10;
-
-    if (top + cardBounds.height > window.innerHeight - margin) {
-      top = anchorBounds.top - cardBounds.height - 10;
-    }
-
-    top = Math.max(margin, Math.min(top, window.innerHeight - cardBounds.height - margin));
-    setCardPosition({ left, top });
-  }, [activeCompany]);
+  const { activeId, open, close, preload, card } = useCompanyPopover(introCompanies);
 
   const socialLinks = [
-    // { label: "Instagram", href: profile.instagramUrl, image: "/social-icons/instagram-social.png" },
-    { label: "Twitter", href: profile.twitterUrl, image: "/social-icons/x-social.png" },
-    { label: "LinkedIn", href: profile.linkedinUrl, image: "/social-icons/linkedin-social.png" },
-        { label: "Resume", href: profile.resumeUrl, image: "/social-icons/resume-social.png" },
-    { label: "Behance", href: profile.behanceUrl, image: "/social-icons/behance-social.png" },
-
+    { id: "medium", label: "Medium", href: profile.mediumUrl },
+    { id: "behance", label: "Behance", href: profile.behanceUrl },
+    { id: "x", label: "X", href: profile.twitterUrl },
+    { id: "linkedin", label: "LinkedIn", href: profile.linkedinUrl },
+    { id: "resume", label: "Resume", href: profile.resumeUrl },
   ];
 
   const companyMention = (id) => {
@@ -139,13 +48,9 @@ export default function Header() {
       <CompanyMention
         key={company.id}
         company={company}
-        isActive={activeCompanyId === company.id}
-        cardPosition={cardPosition}
-        cardRef={cardRef}
-        isClosing={isClosing}
-        onOpen={openCompanyCard}
-        onClose={closeCompanyCard}
-        onToggle={toggleCompanyCard}
+        isActive={activeId === company.id}
+        onOpen={open}
+        onClose={close}
       />
     );
   };
@@ -158,24 +63,30 @@ export default function Header() {
           <p className="hero-role">Product Designer</p>
         </div>
         <nav className="hero-social-links" aria-label="Social links">
-          {socialLinks.map(({ label, href, image }) => (
+          {socialLinks.map(({ id, label, href }) => (
             <a
               className="hero-social-link"
               href={href}
-              key={label}
+              key={id}
               aria-label={label}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img className="hero-social-image" src={image} alt="" />
+              <span className="hero-social-tooltip" aria-hidden="true">{label}</span>
+              <span
+                className="hero-social-tile"
+                style={{ backgroundColor: socialLogos[id].background, color: socialLogos[id].color }}
+              >
+                <SocialLogo id={id} />
+              </span>
             </a>
           ))}
         </nav>
       </div>
 
-      <div className="hero-copy">
+      <div className="hero-copy" onPointerEnter={preload}>
         <p>
-          Currently, I&apos;m with {companyMention("rapido")}. Before that, I shaped intuitive
+          Currently, I work as a product designer with {companyMention("rapido")}. Before that, I shaped intuitive
           observability workflows for {companyMention("parseable")}, built workflows for{" "}
           {companyMention("rapsora")} and {companyMention("trudev")}, crafted gaming experiences at{" "}
           {companyMention("lazy-trunk")}, designed AI-powered products at{" "}
@@ -183,17 +94,18 @@ export default function Header() {
           {companyMention("wandergenie")}.
         </p>
         <p>
-          I&apos;m a product designer based in India, with 3 years of experience across B2B SaaS,
+          I&apos;m a product designer based in Bangalore, India with 3 years of experience across B2B SaaS,
           AI-powered products, and G2C platforms. More{" "}
-          <a className="hero-link hero-link-bold" href="/about">about me :)</a>
+          <a className="hero-link hero-link-bold" href="/about">about me</a> :)
         </p>
         <p>
           Open to work on your project, drop a mail{" "}
           <a className="hero-link hero-link-bold" href="https://mail.google.com/mail/?view=cm&fs=1&to=angelicasingh2004@gmail.com"
   target="_blank"
-  rel="noopener noreferrer">here.</a>
+  rel="noopener noreferrer">here</a> :)
         </p>
       </div>
+      {card}
     </header>
   );
 }
