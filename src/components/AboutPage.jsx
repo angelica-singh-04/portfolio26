@@ -31,6 +31,7 @@ import ArtLightbox from "./ArtLightbox.jsx";
 import ArtWord from "./ArtWord.jsx";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
 import Experience from "./Experience.jsx";
+import PhotoBoard from "./PhotoBoard.jsx";
 
 const toolIcons = {
   Figma: { Icon: Shapes },
@@ -141,7 +142,8 @@ function getLocalTime() {
 export default function AboutPage() {
   const [localTime, setLocalTime] = useState(getLocalTime);
   const [activePhotoId, setActivePhotoId] = useState(null);
-  const [openGallery, setOpenGallery] = useState(null); // { gallery, index }
+  const [openGallery, setOpenGallery] = useState(null); // one large image: { gallery, index }
+  const [board, setBoard] = useState(null); // all of them: { gallery, isClosing }
   const [activeInfoId, setActiveInfoId] = useState(null);
   const [cardPosition, setCardPosition] = useState(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -226,8 +228,19 @@ export default function AboutPage() {
   }, [activeInfoItem]);
 
   const closeGallery = useCallback(() => setOpenGallery(null), []);
+  const hideBoard = useCallback(() => setBoard((now) => now && { ...now, isClosing: true }), []);
+  const removeBoard = useCallback(() => setBoard(null), []);
+  const openArt = (gallery, index) => {
+    if (index !== null) return setOpenGallery({ gallery, index });
+    // Clicking the same word again puts its board away.
+    return setBoard((now) => ({ gallery, isClosing: now?.gallery === gallery && !now.isClosing }));
+  };
   const artWord = (word, gallery) => (
-    <ArtWord gallery={gallery} onOpenGallery={(chosen, index) => setOpenGallery({ gallery: chosen, index })}>
+    <ArtWord
+      gallery={gallery}
+      isExpanded={board?.gallery === gallery && !board.isClosing}
+      onOpenGallery={openArt}
+    >
       {word}
     </ArtWord>
   );
@@ -278,6 +291,15 @@ export default function AboutPage() {
           {artWord("photographs", artGalleries.photographs)}. I&apos;ve always enjoyed experimenting
           with colours, compositions, textures, and visual storytelling.
         </p>
+        {board && (
+          <PhotoBoard
+            key={board.gallery.title}
+            gallery={board.gallery}
+            isClosing={board.isClosing}
+            onHide={hideBoard}
+            onClosed={removeBoard}
+          />
+        )}
       </div>
 
       <div className="about-experience">

@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-const CYCLE_MS = 1500;
 const CLOSE_DELAY_MS = 120;
 const MORE_LABEL = "5+ more"; // on the card peeking out behind the fan
 const FAN_HALF_WIDTH = 112;
 const FAN_HEIGHT = 148;
 
-// A word that fans out three image cards and a "more" card on hover, and opens
+// A word that fans out three image cards on hover, plus a "more" card if there are more, and opens
 // the full gallery on click.
-export default function ArtWord({ children, gallery, onOpenGallery }) {
+export default function ArtWord({ children, gallery, isExpanded, onOpenGallery }) {
   const { images, title } = gallery;
-  const count = images.length;
+  const cards = images.slice(0, 3); // middle, right, left
   const [isOpen, setIsOpen] = useState(false);
-  const [isOnCards, setIsOnCards] = useState(false);
-  const [step, setStep] = useState(0);
   const [isPrimed, setIsPrimed] = useState(false);
   const [placement, setPlacement] = useState({ shift: 0, below: false });
   const anchorRef = useRef(null);
@@ -29,14 +26,7 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!isOpen || isOnCards || count < 4) return undefined; // three already all show
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = setInterval(() => setStep((value) => value + 1), CYCLE_MS);
-    return () => clearInterval(timer);
-  }, [isOpen, isOnCards, count]);
-
-  if (!count) return <strong>{children}</strong>;
+  if (!cards.length) return <strong>{children}</strong>;
 
   function open() {
     clearTimeout(closeTimer.current);
@@ -50,12 +40,13 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
     });
     setIsPrimed(true);
     setIsOpen(true);
+    // Have the board's photos ready by the time someone clicks.
+    if (gallery.board) images.forEach((image) => { new Image().src = image.src; });
   }
 
   function close() {
     clearTimeout(closeTimer.current);
     setIsOpen(false);
-    setIsOnCards(false);
   }
 
   function openGallery(index) {
@@ -64,13 +55,10 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
     onOpenGallery(gallery, index);
   }
 
-  const current = step % count;
-  const slotOf = (index) => {
-    const offset = (index - current + count) % count;
-    if (offset === 0) return "center";
-    if (offset === 1) return "right";
-    return offset === count - 1 ? "left" : "hidden";
-  };
+  // The word and the "more" card open everything; a single card opens its own image.
+  const openAll = (index) => openGallery(gallery.board ? null : index);
+
+  const slots = cards.length === 2 ? ["center", "right"] : ["center", "right", "left"];
 
   return (
     <span
@@ -85,7 +73,8 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
       <button
         type="button"
         className="about-hover-button"
-        aria-haspopup="dialog"
+        aria-haspopup={gallery.board ? undefined : "dialog"}
+        aria-expanded={gallery.board ? isExpanded : undefined}
         aria-label={`${children}, open ${title.toLowerCase()} gallery`}
         onFocus={(event) => {
           if (ignoreFocus.current) ignoreFocus.current = false;
@@ -93,7 +82,7 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
         }}
         onBlur={close}
         onKeyDown={(event) => { if (event.key === "Escape") close(); }}
-        onClick={() => openGallery(current)}
+        onClick={() => openAll(0)}
       >
         {children}
       </button>
@@ -101,28 +90,22 @@ export default function ArtWord({ children, gallery, onOpenGallery }) {
         className="art-fan"
         aria-hidden="true"
         style={{ "--shift": `${placement.shift}px` }}
-        onPointerEnter={() => setIsOnCards(true)}
-        onPointerLeave={() => setIsOnCards(false)}
       >
-        {images.map((image, index) => {
-          const isNeeded = isPrimed && (index <= step + 2 || index === count - 1);
-          return (
-            <span
-              key={image.src}
-              className={`art-card art-card-${slotOf(index)}`}
-              onClick={() => openGallery(index)}
-            >
-              {isNeeded && <img src={image.src} alt="" draggable="false" decoding="async" />}
-            </span>
-          );
-        })}
-        {/* With more than three images it opens on the next one not yet showing. */}
-        <span
-          className="art-card art-card-more"
-          onClick={() => openGallery(count > 3 ? (current + 2) % count : current)}
-        >
-          <span>{MORE_LABEL}</span>
-        </span>
+        {cards.map((image, index) => (
+          <span
+            key={image.src}
+            className={`art-card art-card-${slots[index]}`}
+            onClick={() => openGallery(index)}
+          >
+            {isPrimed && <img src={image.src} alt="" draggable="false" decoding="async" />}
+          </span>
+        ))}
+        {/* Without a board it opens on the first image that is not in the fan. */}
+        {images.length > 3 && (
+          <span className="art-card art-card-more" onClick={() => openAll(3)}>
+            <span>{MORE_LABEL}</span>
+          </span>
+        )}
       </span>
     </span>
   );

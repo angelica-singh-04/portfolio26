@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
+import useModal from "./useModal.js";
 
 const CLOSE_MS = 240;
 const SWIPE_PX = 50;
@@ -10,8 +11,7 @@ export default function ArtLightbox({ gallery, startIndex, onClose }) {
   const count = images.length;
   const [{ index, previous }, setPosition] = useState({ index: startIndex, previous: startIndex });
   const [drag, setDrag] = useState(null); // px moved while swiping
-  const [isClosing, setIsClosing] = useState(false);
-  const dialogRef = useRef(null);
+  const { dialogRef, isClosing, close } = useModal(onClose, CLOSE_MS);
   const thumbsRef = useRef(null);
   const pointer = useRef(null);
 
@@ -23,28 +23,6 @@ export default function ArtLightbox({ gallery, startIndex, onClose }) {
   }, [count]);
   const goNext = useCallback(() => goTo((now) => now + 1), [goTo]);
   const goBack = useCallback(() => goTo((now) => now - 1), [goTo]);
-
-  // A layout effect, so the dialog closes while still on the page and focus returns.
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    const { body, documentElement } = document;
-    // Hold the page still behind the gallery, without it jumping as the scrollbar goes.
-    const scrollbar = window.innerWidth - documentElement.clientWidth;
-    documentElement.style.overflow = "hidden";
-    body.style.paddingRight = `${scrollbar}px`;
-    if (!dialog.open) dialog.showModal();
-    return () => {
-      if (dialog.open) dialog.close();
-      documentElement.style.overflow = "";
-      body.style.paddingRight = "";
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isClosing) return undefined;
-    const timer = setTimeout(onClose, CLOSE_MS);
-    return () => clearTimeout(timer);
-  }, [isClosing, onClose]);
 
   useEffect(() => {
     const strip = thumbsRef.current;
@@ -83,7 +61,7 @@ export default function ArtLightbox({ gallery, startIndex, onClose }) {
     if (!start) return;
     const moved = event.clientX - start.x;
     if (drag === null) {
-      if (!start.onImage) setIsClosing(true); // a click on the empty space
+      if (!start.onImage) close(); // a click on the empty space
       return;
     }
     setDrag(null);
@@ -94,11 +72,12 @@ export default function ArtLightbox({ gallery, startIndex, onClose }) {
   return (
     <dialog
       ref={dialogRef}
+      tabIndex={-1}
       className={`art-lightbox${isClosing ? " is-closing" : ""}${drag !== null ? " is-dragging" : ""}`}
       aria-label={`${title} gallery`}
       onCancel={(event) => {
         event.preventDefault();
-        setIsClosing(true);
+        close();
       }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") goNext();
@@ -110,7 +89,7 @@ export default function ArtLightbox({ gallery, startIndex, onClose }) {
       <div className="art-lightbox-bar">
         <span>{title}</span>
         <span className="art-lightbox-counter" aria-live="polite">{index + 1} / {count}</span>
-        <button type="button" className="art-lightbox-button" aria-label="Close gallery" onClick={() => setIsClosing(true)}>
+        <button type="button" className="art-lightbox-button" aria-label="Close gallery" onClick={close}>
           <X size={18} weight="bold" aria-hidden="true" />
         </button>
       </div>

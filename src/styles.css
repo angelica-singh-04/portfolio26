@@ -606,7 +606,6 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 .art-card-center { z-index: 3; }
 .art-card-left { z-index: 2; }
 .art-card-right { z-index: 1; }
-.art-card-hidden { pointer-events: none; }
 .art-card:hover { scale: 1.12; z-index: 4; } /* the card you point at comes to the top */
 /* Closed, the cards wait in a pile; open, they spread into the fan. */
 .is-open .art-card-center { opacity: 1; transform: rotate(5deg); }
@@ -631,12 +630,144 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 .art-card-more:hover { scale: 1.04; z-index: 0; } /* stays behind the images */
 .art-card-more:hover span { color: var(--text-222); }
 
-/* ---------- About: full gallery (ArtLightbox.jsx), over the blurred page ---------- */
+/* ---------- About: scattered photo board (PhotoBoard.jsx) ---------- */
+/* Beside the text on windows of 1230px and wider, over the page on smaller ones. */
+.photo-board-beside {
+  bottom: -3px;
+  left: calc(100% + 24px);
+  position: absolute;
+  width: min(312px, (100vw - var(--page-width)) / 2 - 44px);
+  z-index: 10;
+}
+.photo-board-beside .photo-board-panel {
+  animation: photo-beside-in 460ms cubic-bezier(.22, 1, .36, 1) both;
+  width: 100%;
+}
+.photo-board-beside.is-left { --slide: -1; left: auto; right: calc(100% + 24px); }
+@keyframes photo-beside-in { from { opacity: 0; transform: translateX(calc(-18px * var(--slide, 1))) scale(.97); } }
+.photo-board-beside.is-closing { pointer-events: none; }
+.photo-board-beside.is-closing .photo-board-panel { animation: photo-beside-out 240ms ease both; }
+@keyframes photo-beside-out { to { opacity: 0; transform: translateX(calc(-10px * var(--slide, 1))); } }
+.photo-board-beside .photo-board-scroll { overflow: visible; } /* a raised photo may cross the edge */
+.photo-board {
+  align-items: center;
+  animation: art-fade-in 260ms ease both;
+  background: color-mix(in srgb, var(--background) 74%, transparent); /* fades the page behind */
+  border: 0;
+  height: 100dvh;
+  justify-content: center;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  padding: 0;
+  width: 100vw;
+}
+.photo-board[open] { display: flex; }
+.photo-board:focus, .art-lightbox:focus { outline: none; }
+.photo-board::backdrop { background: none; }
+.photo-board.is-closing { animation: art-fade-out 240ms ease both; pointer-events: none; }
+.photo-board-panel {
+  animation: photo-panel-in 460ms cubic-bezier(.22, 1, .36, 1) both;
+  background: var(--surface-fafafa); /* the band between the outer and inner line */
+  border: 1px solid var(--line-efefef);
+  border-radius: 13px;
+  padding: 5px;
+  position: relative;
+  width: min(460px, 100vw - 56px, (100dvh - 72px) * var(--board-w) / var(--board-h));
+}
+@keyframes photo-panel-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+/* One unit is a fraction of the board's width, so the whole arrangement scales together. */
+.photo-board-scroll {
+  background: var(--background);
+  border: 1px solid var(--line-efefef);
+  border-radius: 8px;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.photo-board-canvas {
+  --u: calc(100cqw / var(--board-w));
+  height: calc(var(--board-h) * var(--u));
+  position: relative;
+}
+.photo-board-panel p.photo-board-note {
+  color: var(--text-a7a7a7);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  margin: 0;
+  padding: 0 12px 12px;
+  text-align: center;
+}
+.photo-card {
+  animation: photo-card-in 520ms cubic-bezier(.34, 1.4, .64, 1) calc(90ms + var(--order) * 32ms) backwards;
+  background: var(--surface-efefef);
+  border: 3px solid var(--surface-fafafa);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line-ebebeb); /* a fine outline, no shadow */
+  cursor: pointer;
+  height: calc(var(--h) * var(--u));
+  left: calc((var(--x) - var(--w) / 2) * var(--u));
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  top: calc((var(--y) - var(--h) / 2) * var(--u));
+  transform: rotate(var(--tilt));
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+  width: calc(var(--w) * var(--u));
+  z-index: var(--layer);
+}
+@keyframes photo-card-in { from { opacity: 0; transform: translateY(16px) rotate(0deg) scale(.7); } }
+.photo-card img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.photo-card:hover,
+.photo-card:focus-visible {
+  transform: rotate(0deg) scale(1.2);
+  z-index: 10;
+}
+.photo-card:focus-visible { outline: 2px solid var(--text-222); outline-offset: 2px; }
+.photo-card.is-sample {
+  align-items: center;
+  color: var(--text-a7a7a7);
+  cursor: default;
+  display: flex;
+  font-size: 10px;
+  font-weight: 500;
+  justify-content: center;
+}
+.photo-board-close {
+  background: var(--text-222);
+  border: 0;
+  border-radius: 99px;
+  color: var(--background);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  padding: 4px 10px;
+  pointer-events: none;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 11;
+}
+.photo-board-close:focus-visible { opacity: 1; pointer-events: auto; }
+@media (max-width: 640px) {
+  /* Phones: two loose columns that scroll, one landscape or square and one portrait per row. */
+  .photo-board-panel { width: calc(100vw - 32px); }
+  .photo-board-scroll { max-height: calc(100dvh - 180px); /* leaves room to tap outside */ overflow-y: auto; overscroll-behavior: contain; }
+  .photo-board-canvas { --u: calc(100cqw / 360); height: calc((var(--rows) * 160 + 48) * var(--u)); }
+  .photo-card { --w: 126 !important; --h: 178 !important; --x: var(--phone-x) !important; --y: calc(104 + var(--phone-row) * 160) !important; }
+  .photo-card.is-landscape { --w: 178 !important; --h: 132 !important; }
+  .photo-card.is-square { --w: 154 !important; --h: 154 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-board, .photo-board-panel, .photo-board-beside .photo-board-panel, .photo-card { animation-duration: 1ms; animation-delay: 0ms; transition-duration: 1ms; }
+}
+
+/* ---------- About: full gallery (ArtLightbox.jsx), over the darkened page ---------- */
 .art-lightbox {
   animation: art-fade-in 260ms ease both;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  background: rgba(14, 14, 14, .62);
+  background: rgba(14, 14, 14, .88);
   border: 0;
   color: #fff;
   flex-direction: column;
@@ -1035,7 +1166,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   text-decoration: none;
 }
 .about-header a:hover { color: var(--text-222); }
-.about-copy { margin-top: 20px; }
+.about-copy { margin-top: 20px; position: relative; }
 .about-copy p {
   color: var(--text-52525c);
   font-size: 14px;
@@ -1043,7 +1174,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   margin: 0 0 14px;
   font-weight: 600;
 }
-.about-copy p:last-child { margin-bottom: 0; }
+.about-copy p:last-of-type { margin-bottom: 0; }
 .about-copy strong { color: var(--text-222); font-weight: 650; }
 .about-copy .about-role { color: #FF7037; }
 .about-experience { margin-top: 44px; }

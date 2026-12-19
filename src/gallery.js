@@ -1,3 +1,5 @@
+import { photoBoards } from "./photoBoards.js";
+
 // Collects the images in src/gallery/<folder>. See src/gallery/README.txt.
 const files = import.meta.glob(
   "./gallery/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}",
@@ -19,12 +21,25 @@ function samples(label) {
   });
 }
 
+// The published site waits for more than three images (or every spot of a smaller
+// board), so visitors never see a nearly empty board.
+function isBoardReady({ portrait, landscape, square }, count) {
+  const spots = [portrait, landscape, square].reduce((sum, shape) => sum + (shape?.spots.length ?? 0), 0);
+  return import.meta.env.DEV || count >= Math.min(4, spots);
+}
+
 function gallery(folder, title, label) {
+  const board = photoBoards[folder];
   const images = Object.entries(files)
     .filter(([path]) => path.startsWith(`./gallery/${folder}/`))
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
     .map(([path, src]) => ({ src, caption: captionFrom(path.split("/").pop()) }));
-  return { title, images: images.length || !import.meta.env.DEV ? images : samples(label) };
+  return {
+    title,
+    images: images.length || !import.meta.env.DEV ? images : samples(label),
+    // Clicking the word opens the scattered board (PhotoBoard.jsx).
+    board: board && isBoardReady(board, images.length) ? folder : null,
+  };
 }
 
 export const artGalleries = {

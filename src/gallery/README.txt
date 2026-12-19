@@ -10,9 +10,16 @@ The file name becomes the caption, and a number at the start sets the order:
 
   01 Pen sketch, 2024.jpg   ->  first image, caption "Pen sketch, 2024"
 
-The first image is the middle card on hover. With more than three, the cards
-also change by themselves. The "5+ more" label is at the top of
-src/components/ArtWord.jsx.
+On hover the first image is the middle card, the second is on the right and the third
+on the left. With more than three images a "5+ more" card shows too; its label is at the top of src/components/ArtWord.jsx.
+
+Clicking a word opens its board (the spots are in src/photoBoards.js):
+  sketches       3 portrait
+  photographs    7 portrait, 3 landscape
+  paintings      8 portrait, 2 landscape
+  illustrations  7 portrait, 5 square
+Each image goes to a spot of its own shape. The published site shows the
+board once there are more than three images.
 
 Camera names such as IMG_2041.jpg get no caption. Keep each image under about
 500 KB and 2000px wide so the page stays quick.
