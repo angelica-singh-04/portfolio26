@@ -1,4 +1,4 @@
-import { List } from "@phosphor-icons/react";
+import { ArrowUpRight, List } from "@phosphor-icons/react";
 import { writingEntries } from "../data.js";
 
 function WritingEntries() {
@@ -20,10 +20,17 @@ function WritingEntries() {
                 aria-hidden="true"
               />
             )}
-            <span className="homepage-writing-title">{entry.title}</span>
-            <time className="homepage-writing-date" dateTime={entry.dateTime}>
-              {entry.date}
-            </time>
+            <span className="homepage-writing-title">
+              {entry.title}
+              {entry.href && <ArrowUpRight className="hover-arrow" size={12} weight="bold" aria-hidden="true" />}
+            </span>
+            {entry.dateTime ? (
+              <time className="homepage-writing-date" dateTime={entry.dateTime}>
+                {entry.date}
+              </time>
+            ) : (
+              <span className="homepage-writing-date">{entry.date}</span>
+            )}
           </>
         );
 

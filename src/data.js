@@ -294,31 +294,38 @@ const projectByUrl = (url) => {
   return project;
 };
 
+// featuredSizes = sharp, pre-resized copies of featuredImage (480 to 800px wide).
+// If you swap a featuredImage, delete its featuredSizes line so the new image shows.
 export const featuredProjects = [
   {
     ...projectByUrl("/work/flutter-kanpur"),
     featuredTitle: "Flutter Kanpur App Revamp",
     featuredImage: "/coverimg/featured_flutter_kanpur.png",
+    featuredSizes: "/coverimg/featured/flutter_kanpur",
   },
   {
     ...projectByUrl("/work/trudev"),
     featuredTitle: "Cache Mobile App Experience",
     featuredImage: "/coverimg/featured_cache.png",
+    featuredSizes: "/coverimg/featured/cache",
   },
   {
     ...projectByUrl("/work/zomato-meal-planner"),
     featuredTitle: "Zomato AI Meal Planner",
     featuredImage: "/coverimg/featured_zomato.png",
+    featuredSizes: "/coverimg/featured/zomato",
   },
   {
     ...projectByUrl("/work/airly"),
     featuredTitle: "Avelia Post-Booking Experience",
     featuredImage: "/coverimg/featured_avelia.png",
+    featuredSizes: "/coverimg/featured/avelia",
   },
   {
     ...projectByUrl("/work/design-system"),
     featuredTitle: "Design System & Component Library",
-    featuredImage: "/coverimg/featured_design_system.png",
+    featuredImage: "/coverimg/featured_design_components.webp",
+    featuredSizes: "/coverimg/featured/design_components",
   },
 ];
 
@@ -376,6 +383,13 @@ export const writingEntries = [
     dateTime: "2026-01-17",
     href: "https://medium.com/@angelica21/ui-ux-case-study-the-flutterkanpur-app-revamp-f801c97d36d7",
     thumbnail: "/coverimg/writing_flutterkanpur.png",
+  },
+  {
+    // Coming soon: add `href` and `dateTime` (and a real date) once it is published.
+    id: "open-source-observability",
+    title: "Shipping the Front Door for an Open-Source Observability Platform",
+    date: "coming soon",
+    thumbnail: "/coverimg/writing_observability.png",
   },
 ];
 

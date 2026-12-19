@@ -1,4 +1,12 @@
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { featuredProjects } from "../data.js";
+
+// About twice the displayed size is the sweet spot for crisp small text:
+// the full-size originals only look right on high-resolution (2x and up) screens.
+function coverSrcSet({ featuredSizes: base, featuredImage }) {
+  if (!base) return undefined;
+  return `${base}-480.png 1x, ${base}-640.png 1.25x, ${base}-800.png 1.5x, ${featuredImage} 2x`;
+}
 
 export default function Work() {
   return (
@@ -21,12 +29,21 @@ export default function Work() {
               aria-label={`View ${project.featuredTitle}`}
             >
               <span className="featured-project-visual" aria-hidden="true">
-                <img src={project.featuredImage || project.image} alt="" loading="lazy" decoding="async" />
+                <img
+                  srcSet={coverSrcSet(project)}
+                  src={project.featuredImage || project.image}
+                  alt=""
+                  decoding="async"
+                />
               </span>
-              <span className="featured-project-title">{project.featuredTitle}</span>
+              <span className="featured-project-title">
+                {project.featuredTitle}
+                <ArrowUpRight className="hover-arrow" size={12} weight="bold" aria-hidden="true" />
+              </span>
             </a>
           </li>
         ))}
+        <li className="featured-project-soon">coming soon..(hopefully)</li>
       </ul>
     </section>
   );

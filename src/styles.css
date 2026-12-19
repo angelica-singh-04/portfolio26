@@ -936,6 +936,21 @@ body::-webkit-scrollbar { display: none; }
 .section-title { color: var(--text-secondary); }
 .muted { color: var(--text-secondary); }
 
+/* Small arrow that slides in after a title when its card or row is hovered */
+.hover-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 180ms ease, transform 260ms cubic-bezier(.22, 1, .36, 1);
+  vertical-align: -1px;
+}
+a:hover > * > .hover-arrow,
+a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
+@media (hover: none) {
+  .hover-arrow { display: none; }
+}
+
 /* Links with the dotted underline */
 .dotted-link {
   text-decoration: underline dotted;
@@ -1090,26 +1105,47 @@ body::-webkit-scrollbar { display: none; }
   text-underline-offset: 4px;
 }
 .featured-projects-more:hover { color: var(--text-primary); }
+/* Runs edge to edge: the first card lines up with the page content, and scrolling
+   stops once the last box is a small gap away from the right edge of the screen. */
 .featured-projects-track {
+  --track-edge: max(var(--page-gutter), calc(50vw - var(--page-width) / 2));
   display: flex;
   gap: 18px;
   list-style: none;
-  margin: 0;
+  margin: 0 calc(50% - 50vw);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  padding: 0 40px 0px;
+  padding: 0 var(--page-gutter) 0 var(--track-edge);
   scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--track-edge);
   scrollbar-width: none;
-  width: calc(50vw + var(--page-width) / 2);
+  width: 100vw;
   -webkit-overflow-scrolling: touch;
 }
 .featured-projects-track::-webkit-scrollbar { display: none; }
 .featured-project-item {
   flex: 0 0 clamp(215px, 19.5vw, 350px);
+  flex-basis: round(clamp(215px, 19.5vw, 350px), 1px); /* whole pixels keep the covers sharp */
   min-width: 0;
   scroll-snap-align: start;
+}
+.featured-project-soon {
+  align-items: center;
+  background: #f7f7f7;
+  border-radius: 18px;
+  color: #8c8c8c;
+  display: flex;
+  flex: 0 0 68px;
+  font-size: 13px;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+/* Gentle snapping for swipes only: on a trackpad or wheel it makes scrolling jumpy. */
+@media (hover: none) {
+  .featured-projects-track { scroll-snap-type: x proximity; }
 }
 .featured-project-card {
   aspect-ratio: 1.5;
@@ -1141,6 +1177,8 @@ body::-webkit-scrollbar { display: none; }
   justify-content: center;
   border-radius: 12px;
   min-height: 0;
+  overflow: hidden;
+  margin: 8px 8px 0; /* space around the cover: top, left and right */
 }
 .featured-project-visual img {
   height: 100%;
@@ -1149,6 +1187,7 @@ body::-webkit-scrollbar { display: none; }
   object-fit: contain;
   border-radius: 12px;
   /* border: 1px solid #e9e9e9; */
+  transform: scale(1.12); /* trims the empty margin so the artwork reads larger */
   width: 100%;
 }
 .featured-project-title {
@@ -1162,13 +1201,12 @@ body::-webkit-scrollbar { display: none; }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {
-  .featured-projects-track { width: calc(100vw - 32px); }
-  .featured-project-item { flex-basis: clamp(230px, 35vw, 305px); }
+  .featured-project-item { flex-basis: clamp(230px, 35vw, 305px); flex-basis: round(clamp(230px, 35vw, 305px), 1px); }
 }
 
 @media (max-width: 640px) {
-  .featured-projects-track { width: calc(100vw - 40px); }
-  .featured-project-item { flex-basis: 80%; }
+  .featured-project-item { flex-basis: calc(80vw - 96px); flex-basis: round(calc(80vw - 96px), 1px); }
+  .featured-project-soon { flex-basis: 56px; font-size: 11px; }
 }
 
 .homepage-writing-header {
@@ -1197,7 +1235,7 @@ body::-webkit-scrollbar { display: none; }
 .homepage-writing-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1266,7 +1304,7 @@ body::-webkit-scrollbar { display: none; }
   text-decoration: none;
 }
 .writing-archive-header a:hover { color: var(--text-primary); }
-.writing-archive-content .homepage-writing-list { gap: 22px; }
+.writing-archive-content .homepage-writing-list { gap: 20px; }
 
 /* ============================================================
    6. EXPERIMENTS
