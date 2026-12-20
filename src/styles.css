@@ -1361,6 +1361,235 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
   .row-highlight, .awards-card-frame, .is-active .awards-card-frame { transition-duration: 1ms; }
 }
+/* The doodle board. The paper colour is also in src/doodle.js, which uses it
+   for the picture that is sent. */
+.doodle {
+  --weave: rgba(60, 50, 40, .032);
+  background: var(--surface-fafafa);
+  border: 1px solid var(--line-efefef);
+  border-radius: 16px;
+  padding: 5px;
+}
+.doodle-paper {
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+  background-color: var(--surface-fff);
+  background-image: /* a faint canvas weave */
+    repeating-linear-gradient(0deg, var(--weave) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--weave) 0 1px, transparent 1px 4px);
+  border: 1px solid var(--line-efefef);
+  border-radius: 11px;
+  height: 260px;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:root[data-theme="dark"] .doodle { --weave: rgba(255, 255, 255, .022); }
+.doodle-art { cursor: none; inset: 0; isolation: isolate; position: absolute; touch-action: none; }
+.doodle-canvas { height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; }
+.doodle-thanks {
+  color: var(--text-777);
+  font-size: 14px;
+  left: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: 36%;
+  transition: opacity 260ms ease;
+}
+.doodle-thanks.is-shown { opacity: 1; }
+.doodle-cursor { /* as big as the line it will draw */
+  --dot: max(5px, var(--cursor));
+  background: var(--ink);
+  border-radius: 50%;
+  height: var(--dot);
+  left: calc(var(--dot) / -2);
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: calc(var(--dot) / -2);
+  transition: opacity 140ms ease, background-color 200ms ease;
+  width: var(--dot);
+}
+.doodle-cursor.is-marker { border-radius: 3px; transform: skewX(25deg) scaleX(.45); }
+.doodle-cursor.is-eraser { background: color-mix(in srgb, var(--surface-fff) 70%, transparent); border: 1px solid #8c8c8c; }
+@media (hover: hover) {
+  .doodle-art:hover + .doodle-cursor { opacity: .75; }
+}
+
+.doodle-actions { bottom: 9px; display: flex; position: absolute; right: 10px; transition: opacity 260ms ease; }
+.doodle-action { position: relative; }
+.doodle-action button {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-52525c);
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  height: 30px;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 180ms ease, color 180ms ease, transform 260ms var(--spring);
+  width: 27px;
+}
+.doodle-action button:active { transform: scale(.88); }
+.doodle-action button[aria-disabled="true"] { color: color-mix(in srgb, var(--text-222) 30%, transparent); cursor: default; }
+
+.doodle-tools {
+  bottom: 0;
+  display: flex;
+  gap: 6px;
+  left: 50%;
+  pointer-events: none; /* the gaps between tools can be drawn on */
+  position: absolute;
+  transform: translateX(-50%);
+  transition: opacity 260ms ease, transform 480ms cubic-bezier(.22, 1, .36, 1);
+}
+.doodle-tool { height: 86px; position: relative; width: 32px; }
+.doodle-tool button {
+  background: none;
+  border: 0;
+  clip-path: inset(-30px -8px 0); /* the tool sinks behind the edge it stands on */
+  cursor: pointer;
+  display: block;
+  height: 100%;
+  padding: 0;
+  pointer-events: auto;
+  width: 100%;
+}
+.doodle-tool svg {
+  display: block;
+  fill: var(--surface-fff);
+  height: 110px;
+  overflow: visible;
+  stroke: var(--text-222);
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  transform: translateY(26px);
+  transition: transform 460ms var(--spring);
+  width: 32px;
+}
+.doodle-tool .tip { fill: var(--ink); transition: fill 260ms ease; }
+.doodle-tool .rubber { fill: #ffc9c4; }
+.doodle-tool button[aria-pressed="true"] svg { transform: translateY(2px); }
+.doodle-tooltip { bottom: calc(100% + 4px); top: auto; transform: translate(-50%, 8px) scale(.92); }
+.doodle-action:last-child .doodle-tooltip { margin-left: -8px; } /* clear of the edge */
+.doodle-tool button:focus-visible { outline: none; }
+.doodle-tool button:focus-visible svg { stroke: #FF520D; }
+
+.doodle-colors {
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+  left: 14px;
+  position: absolute;
+  transition: opacity 260ms ease;
+}
+.doodle-color {
+  background: var(--swatch);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 20px;
+  padding: 0;
+  position: relative;
+  transition: transform 300ms var(--spring);
+  width: 20px;
+}
+.doodle-color::after { /* ring around the chosen colour */
+  border: 1.5px solid var(--swatch);
+  border-radius: 50%;
+  content: "";
+  inset: -4px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: scale(.7);
+  transition: opacity 180ms ease, transform 300ms var(--spring);
+}
+.doodle-color[aria-pressed="true"], .doodle-color.is-picked { transform: scale(.86); }
+.doodle-color[aria-pressed="true"]::after, .doodle-color.is-picked::after { opacity: 1; transform: none; }
+.doodle-color-any {
+  background: radial-gradient(circle, var(--swatch) 0 4.5px, transparent 5px),
+    conic-gradient(from 90deg, #ff5f57, #ffc233, #49c979, #35b6e6, #6b6bf5, #e961c4, #ff5f57);
+}
+.doodle-color-any input {
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.doodle-send {
+  background: #FF7037;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  height: 32px;
+  padding: 0 14px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  transition: background-color 200ms ease, opacity 220ms ease, transform 360ms var(--spring), visibility 220ms;
+}
+.doodle-send:active { transform: scale(.94); }
+.doodle-send[aria-disabled="true"] { cursor: default; opacity: .6; } /* while sending */
+.doodle-send.is-hidden { opacity: 0; transform: scale(.8); visibility: hidden; } /* nothing drawn yet */
+.doodle-action button:focus-visible { outline: 1px solid #FF520D; outline-offset: -1px; }
+.doodle-color:focus-visible,
+.doodle-color-any:has(:focus-visible),
+.doodle-send:focus-visible { outline: 1px solid #FF520D; outline-offset: 4px; }
+
+/* A stroke has come down to the tools: they step aside until it is finished. */
+.is-ducking .doodle-tools { opacity: .5; transform: translate(-50%, 72px); }
+.is-ducking .doodle-colors, .is-ducking .doodle-actions { opacity: .15; }
+
+.doodle-note { /* only shown when a doodle couldn't be sent */
+  color: var(--text-707079);
+  display: grid;
+  font-size: 13px;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1);
+}
+.doodle-note.is-shown { grid-template-rows: 1fr; }
+.doodle-note p { margin: 0; min-height: 0; overflow: hidden; }
+.doodle-note.is-shown p { padding: 8px 8px 4px; }
+
+.doodle-action button:focus-visible + .doodle-tooltip,
+.doodle-tool button:focus-visible + .doodle-tooltip { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .doodle-action button:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--text-222) 6%, transparent); color: var(--text-222); }
+  .doodle-tool button[aria-pressed="false"]:hover svg { transform: translateY(16px); }
+  .doodle-color:hover { transform: scale(1.15); }
+  .doodle-send:not([aria-disabled="true"]):hover { background: #FF520D; }
+  .doodle-action:hover .doodle-tooltip,
+  .doodle-tool:hover .doodle-tooltip { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (max-width: 600px) {
+  /* Phones: the colours and undo buttons sit in a strip under the tools. */
+  .doodle-paper { height: 310px; }
+  .doodle-art { border-bottom: 1px solid var(--line-e4e4e4); bottom: 52px; }
+  .doodle-tools { bottom: 53px; gap: 8px; }
+  .doodle-colors { bottom: 16px; gap: 14px; }
+  .doodle-actions { bottom: 11px; }
+  .is-ducking .doodle-tools { opacity: 0; transform: translate(-50%, 0); }
+  .is-ducking .doodle-colors, .is-ducking .doodle-actions { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle *, .doodle *::after { transition-duration: 1ms !important; }
+}
 .about-footer {
   align-items: center;
   color: var(--text-888);

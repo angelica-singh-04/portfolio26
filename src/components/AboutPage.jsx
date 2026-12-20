@@ -9,6 +9,7 @@ import { playClick } from "../sound.js";
 import ArtLightbox from "./ArtLightbox.jsx";
 import ArtWord from "./ArtWord.jsx";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
+import DoodleBoard from "./DoodleBoard.jsx";
 import Experience from "./Experience.jsx";
 import Footer from "./Footer.jsx";
 import AwardsList from "./AwardsList.jsx";
@@ -257,6 +258,11 @@ export default function AboutPage() {
       <section className="about-section" aria-labelledby="about-awards-heading">
         <h2 id="about-awards-heading">awards &amp; certificates</h2>
         <AwardsList awards={aboutAwardsAndCertificates} />
+      </section>
+
+      <section className="about-section" aria-labelledby="about-doodle-heading">
+        <h2 id="about-doodle-heading">leave me a doodle</h2>
+        <DoodleBoard />
       </section>
 
       <Footer />
