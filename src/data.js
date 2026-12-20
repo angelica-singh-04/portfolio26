@@ -33,7 +33,7 @@ export const experience = [
     logo: "/logos/rapido.png",
     image: "/coverimg/rapido.png",
     role: "Product Designer",
-    duration: "Oct'26 - Present",
+    duration: "October 2026 – Present",
     points: [
       "Conducted **on-site restaurant research** to map order management workflows and identify product opportunities."
     ],
@@ -45,7 +45,7 @@ export const experience = [
     image: "/coverimg/parseable.png",
     website: "www.parseable.com",
     role: "Product Designer",
-    duration: "Aug - Oct'26",
+    duration: "August – October 2026",
     points: [
       "Shaped intuitive **observability workflows** and designed interactive animations for an enterprise platform."
     ],
@@ -56,7 +56,7 @@ export const experience = [
     logo: "/logos/rapsora.png",
     image: "/coverimg/rapsora.png",
     role: "Freelance Product Designer",
-    duration: "Jun - Jul'26",
+    duration: "June – July 2026",
     points: [
       "Designed end-to-end **G2C PLEDGE Portal workflows** for promoters and government departments."
     ],
@@ -68,7 +68,7 @@ export const experience = [
     image: "/coverimg/trudev-cover.webp",
     website: "www.trudev.io",
     role: "Freelance Product Designer",
-    duration: "Jun - Jul'26",
+    duration: "June – July 2026",
     points: [
       "Designed **end-to-end UX** for a **B2B developer assessment platform**, simplifying hiring workflows with adaptive assessments, coding evaluations, and ATS integration.",
     ],
@@ -79,7 +79,7 @@ export const experience = [
     logo: "/logos/lazytrunk.png",
     image: "/coverimg/lazytrunk.png",
     role: "Visual & UI/UX Design Intern",
-    duration: "Aug - Oct'25",
+    duration: "August – October 2025",
     points: [
       "Designed **game interfaces**, reusable UI patterns and visual assets for social party games."
     ],
@@ -90,7 +90,7 @@ export const experience = [
     logo: "/logos/artizence.png",
     image: "/coverimg/artizence.png",
     role: "UI/UX Designer",
-    duration: "Mar - May 2025",
+    duration: "March – May 2025",
     points: [
       "Designed user interfaces for **AI-powered SaaS products**, refining experiences through client feedback."
     ],
@@ -101,7 +101,7 @@ export const experience = [
     logo: "/logos/wandergiene.png",
     image: "/coverimg/wandergiene.png",
     role: "UI/UX & Graphic Designer",
-    duration: "Nov'24 - Jan'25",
+    duration: "November 2024 – January 2025",
     points: [
       "Designed **AI-driven travel experiences** covering itinerary creation and destination discovery."
     ],
@@ -112,7 +112,7 @@ export const experience = [
     logo: "/logos/point-blank.png",
     image: "/coverimg/pointblank.png",
     role: "Media Team Member",
-    duration: "Nov 2024 - Present",
+    duration: "November 2024 – Present",
     points: [
       "Contributed to event branding by designing posters, merchandise, and promotional graphics.",
     ],
@@ -123,7 +123,7 @@ export const experience = [
     logo: "/logos/genesis.png",
     image: "/coverimg/genesis.png",
     role: "Design Lead",
-    duration: "Nov 2024 - Present",
+    duration: "November 2024 – Present",
     points: [
       "Led the design team, driving branding, mentoring junior designers, and collaborating on community events.",
     ],
@@ -134,7 +134,7 @@ export const experience = [
     logo: "/logos/flutter-kanpur.png",
     image: "/coverimg/flutterkanpur.png",
     role: "Design Lead",
-    duration: "Mar - Apr 2026",
+    duration: "March – April 2026",
     points: [
       "Led the design team, driving UI/UX and collaborating with developers and marketing on community initiatives.",
     ],
@@ -340,20 +340,94 @@ export const featuredProjects = [
   },
 ];
 
-export const aboutTools = [
-  "Figma",
-  "Framer",
-  "Miro",
-  "Maze",
-  "Hotjar",
-  "Zeplin",
-  "Notion",
-  "Adobe Illustrator",
-  "Photoshop",
-  "LottieFiles",
-  "Procreate",
-  "Claude",
-  "ChatGPT",
+// A thin line separates the groups. Icons are in public/tool-tiles.
+export const aboutToolGroups = [
+  {
+    category: "Product design and research",
+    tools: [
+      { name: "Figma", icon: "figma.svg" },
+      { name: "Framer", icon: "framer.svg" },
+      { name: "Paper", icon: "paper.svg" },
+      { name: "Balsamiq", icon: "balsamiq.svg" },
+      { name: "Miro", icon: "miro.svg" },
+      { name: "Maze", icon: "maze.svg" },
+      { name: "Hotjar", icon: "hotjar.svg" },
+      { name: "Zeplin", icon: "zeplin.svg" },
+      { name: "Notion", icon: "notion.svg" },
+    ],
+  },
+  {
+    category: "Visual design",
+    tools: [
+      { name: "Adobe Illustrator", icon: "illustrator.svg" },
+      { name: "Photoshop", icon: "photoshop.svg" },
+      { name: "LottieFiles", icon: "lottiefiles.svg" },
+      { name: "Procreate", icon: "procreate.jpg" },
+    ],
+  },
+  {
+    category: "AI",
+    tools: [
+      { name: "Claude", icon: "claude.svg" },
+      { name: "ChatGPT", icon: "chatgpt.svg" },
+    ],
+  },
+];
+
+// The experience list on the about page. Logos come from the experience entries above;
+// the hover cards on the home page keep their own shorter text.
+export const aboutExperience = [
+  {
+    company: "Rapido (Ownly)",
+    logo: getExperienceRecord("Rapido (Ownly)").logo,
+    role: "Product Designer",
+    period: getExperienceRecord("Rapido (Ownly)").duration,
+    summary: "Conducted on-site UX research and contextual inquiry across restaurants, studying order workflows end to end and turning the findings into workflow insights and actionable design recommendations.",
+  },
+  {
+    company: "Parseable",
+    logo: getExperienceRecord("Parseable").logo,
+    website: getExperienceRecord("Parseable").website,
+    role: "Product Designer",
+    period: getExperienceRecord("Parseable").duration,
+    summary: "Designed product interfaces, information architectures and interactive coded animations that make complex observability concepts intuitive, and improved B2B product experiences by refining interfaces around user workflows.",
+  },
+  {
+    company: "Rapsora Technologies",
+    logo: getExperienceRecord("Rapsora Technologies").logo,
+    role: "Freelance Product Designer",
+    period: getExperienceRecord("Rapsora Technologies").duration,
+    summary: "Designed end-to-end workflows for a G2C PLEDGE Portal serving promoters and government departments, translating complex government policies into developer-ready Figma specs.",
+  },
+  {
+    company: "TruDev",
+    logo: getExperienceRecord("TruDev").logo,
+    website: getExperienceRecord("TruDev").website,
+    role: "Freelance Product Designer",
+    period: getExperienceRecord("TruDev").duration,
+    summary: "Designed end-to-end UX for a B2B developer assessment platform, simplifying hiring workflows with adaptive assessments, coding evaluations and ATS integration.",
+  },
+  {
+    company: "Lazy Trunk",
+    logo: getExperienceRecord("Lazy Trunk").logo,
+    role: "Visual and UI/UX Design Intern",
+    period: getExperienceRecord("Lazy Trunk").duration,
+    summary: "Designed interfaces and visual assets across multiple social party game apps, creating reusable UI patterns, gaming assets and game-specific experiences.",
+  },
+  {
+    company: "Artizence",
+    logo: getExperienceRecord("Artizence").logo,
+    role: "UI/UX Designer",
+    period: getExperienceRecord("Artizence").duration,
+    summary: "Designed interfaces for AI-powered SaaS products, translating requirements into intuitive user experiences and refining designs through client feedback.",
+  },
+  {
+    company: "WanderGenie LLM",
+    logo: getExperienceRecord("WanderGenie LLM").logo,
+    role: "UI/UX & Graphic Designer",
+    period: getExperienceRecord("WanderGenie LLM").duration,
+    summary: "Designed AI-powered travel planning experiences by mapping user journeys and translating product requirements into intuitive itinerary creation, destination discovery and AI interaction flows.",
+  },
 ];
 
 export const aboutHoverCompanies = [
@@ -436,14 +510,29 @@ export const testimonials = [
 ];
 
 export const aboutAwardsAndCertificates = [
-  { achievement: "Winner", title: "Flutter Kanpur Design Hackathon", date: "Coming soon" },
-  { achievement: "Runner-up", title: "UI/UX Competition", date: "Jan 2025" },
-  { achievement: "Winner", title: "Photography Competition", date: "May 2025" },
+  {
+    achievement: "Winner",
+    by: "Flutter Kanpur",
+    title: "Website for a student learning community.",
+    date: "March 2025",
+    image: "/awards/flutter-kanpur.webp",
+    imageAlt: "Angelica receiving a gift from the Flutter Kanpur team",
+  },
+  {
+    achievement: "Runner-up",
+    by: "CSD Department",
+    title: "Challenge Campus collaboration app.",
+    date: "October 2024",
+    image: "/awards/ignite-certificate.webp",
+    imageAlt: "Ignite 2.0 certificate of appreciation",
+  },
+  {
+    achievement: "Winner",
+    by: "Photography",
+    title: "Rainy greens across our campus.",
+    date: "April 2024",
+    image: "/awards/photography-winner.webp",
+    imageAlt: "Pixel's winner announcement for Angelica",
+  },
 ];
-
-export const aboutPhotos = Array.from({ length: 6 }, (_, index) => ({
-  id: `photo-${index + 1}`,
-  alt: `Photo placeholder ${index + 1}`,
-  src: null,
-}));
 

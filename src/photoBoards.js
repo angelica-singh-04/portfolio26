@@ -17,32 +17,6 @@ export const photoBoards = {
       ],
     },
   },
-  illustrations: {
-    width: 371,
-    height: 426,
-    portrait: {
-      size: [86, 122],
-      spots: [
-        { x: 222, y: 84, tilt: 4, layer: 2 }, // row 1, third
-        { x: 148, y: 211, tilt: 5, layer: 2 }, // row 2, second
-        { x: 305, y: 213, tilt: 5, layer: 2 }, // row 2, fourth
-        { x: 66, y: 82, tilt: -5, layer: 2 }, // row 1, first
-        { x: 65, y: 341, tilt: 5, layer: 2 }, // row 3, first
-        { x: 229, y: 345, tilt: -4, layer: 1 }, // row 3, third
-        { x: 307, y: 341, tilt: 5, layer: 2 }, // row 3, fourth
-      ],
-    },
-    square: {
-      size: [96, 96],
-      spots: [
-        { x: 144, y: 80, tilt: 3, layer: 1 }, // row 1, second
-        { x: 302, y: 82, tilt: -5, layer: 1 }, // row 1, fourth
-        { x: 70, y: 211, tilt: -5, layer: 1 }, // row 2, first
-        { x: 227, y: 209, tilt: -4, layer: 1 }, // row 2, third
-        { x: 146, y: 342, tilt: -5, layer: 2 }, // row 3, second
-      ],
-    },
-  },
   photographs: {
     side: "left",
     width: 371,

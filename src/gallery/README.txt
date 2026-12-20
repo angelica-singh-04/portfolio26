@@ -17,8 +17,10 @@ Clicking a word opens its board (the spots are in src/photoBoards.js):
   sketches       3 portrait
   photographs    7 portrait, 3 landscape
   paintings      8 portrait, 2 landscape
-  illustrations  7 portrait, 5 square
-Each image goes to a spot of its own shape. The published site shows the
+Illustrations has no board: hovering "illustrate" deals through all its images, and a
+click opens the large view.
+
+On a board each image goes to a spot of its own shape. The published site shows the
 board once there are more than three images.
 
 Camera names such as IMG_2041.jpg get no caption. Keep each image under about

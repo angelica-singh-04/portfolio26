@@ -28,7 +28,7 @@ function isBoardReady({ portrait, landscape, square }, count) {
   return import.meta.env.DEV || count >= Math.min(4, spots);
 }
 
-function gallery(folder, title, label) {
+function gallery(folder, title, label, isSlider = false) {
   const board = photoBoards[folder];
   const images = Object.entries(files)
     .filter(([path]) => path.startsWith(`./gallery/${folder}/`))
@@ -36,6 +36,7 @@ function gallery(folder, title, label) {
     .map(([path, src]) => ({ src, caption: captionFrom(path.split("/").pop()) }));
   return {
     title,
+    isSlider, // hovering the word keeps changing the images (ArtWord.jsx)
     images: images.length || !import.meta.env.DEV ? images : samples(label),
     // Clicking the word opens the scattered board (PhotoBoard.jsx).
     board: board && isBoardReady(board, images.length) ? folder : null,
@@ -45,6 +46,6 @@ function gallery(folder, title, label) {
 export const artGalleries = {
   sketches: gallery("sketches", "Sketches", "sketch"),
   paintings: gallery("paintings", "Paintings", "painting"),
-  illustrations: gallery("illustrations", "Illustrations", "illustration"),
+  illustrations: gallery("illustrations", "Illustrations", "illustration", true),
   photographs: gallery("photographs", "Photographs", "photo"),
 };

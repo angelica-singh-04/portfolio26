@@ -17,7 +17,7 @@ export default function CompanyHoverContent({ company }) {
           <img src={company.logo} alt="" />
           <strong>{company.role}</strong>
         </span>
-        <span>{company.duration}</span>
+        <span className="hero-company-date">{company.duration}</span>
       </span>
       <span className="hero-company-description">
         {renderBold(company.points[0])}
