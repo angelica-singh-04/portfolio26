@@ -8,10 +8,8 @@ export const profile = {
   email: "angelicasingh2004@gmail.com",
   mediumUrl: "https://medium.com/@angelica21",
   behanceUrl: "https://www.behance.com/angelica21",
-  twitterUrl: "https://x.com/yourhandle", // <-- your X / Twitter profile
-  instagramUrl: "https://www.instagram.com/yourhandle/",
-  linkedinUrl: "https://www.linkedin.com/in/yourhandle/",
-  githubUrl: "https://github.com/yourhandle",
+  twitterUrl: "https://x.com/angexis0",
+  linkedinUrl: "https://www.linkedin.com/in/angelica21/",
   resumeUrl: "/resume.pdf",
 };
 
@@ -243,9 +241,6 @@ export const projects = [
     type: "image", aspectRatio: "3 / 2", tags: ["Figma", "Notion"] },
   { title: "Design System", url: "/work/design-system", flower: 4,
     image: "/coverimg/zomato.png", type: "image", aspectRatio: "3 / 2", tags: ["Figma"] },
-  { title: "Parseable", url: "/work/parseable",
-    image: "/logos/parseable.png", featuredImage: "/coverimg/zomato-placeholder-2.png",
-    type: "image", aspectRatio: "1 / 1", tags: ["Observability"] },
   {
     title: "Cat Diwali Illustrations",
     url: "/work/cat-diwali-illustrations",
@@ -307,12 +302,12 @@ export const featuredProjects = [
     featuredSizesDark: "/coverimg/featured/flutter_kanpur_dark",
   },
   {
-    ...projectByUrl("/work/trudev"),
-    featuredTitle: "Cache Mobile App Experience",
-    featuredImage: "/coverimg/featured_cache.png",
-    featuredSizes: "/coverimg/featured/cache",
-    featuredImageDark: "/coverimg/featured_cache_dark.png",
-    featuredSizesDark: "/coverimg/featured/cache_dark",
+    ...projectByUrl("/work/design-system"),
+    featuredTitle: "Design System & Component Library",
+    featuredImage: "/coverimg/featured_design_components.webp",
+    featuredSizes: "/coverimg/featured/design_components",
+    featuredImageDark: "/coverimg/featured_design_components_dark.webp",
+    featuredSizesDark: "/coverimg/featured/design_components_dark",
   },
   {
     ...projectByUrl("/work/zomato-meal-planner"),
@@ -331,12 +326,12 @@ export const featuredProjects = [
     featuredSizesDark: "/coverimg/featured/avelia_dark",
   },
   {
-    ...projectByUrl("/work/design-system"),
-    featuredTitle: "Design System & Component Library",
-    featuredImage: "/coverimg/featured_design_components.webp",
-    featuredSizes: "/coverimg/featured/design_components",
-    featuredImageDark: "/coverimg/featured_design_components_dark.webp",
-    featuredSizesDark: "/coverimg/featured/design_components_dark",
+    ...projectByUrl("/work/trudev"),
+    featuredTitle: "Cache Mobile App Experience",
+    featuredImage: "/coverimg/featured_cache.png",
+    featuredSizes: "/coverimg/featured/cache",
+    featuredImageDark: "/coverimg/featured_cache_dark.png",
+    featuredSizesDark: "/coverimg/featured/cache_dark",
   },
 ];
 

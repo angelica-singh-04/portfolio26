@@ -2,10 +2,12 @@ import Header from "./components/Header.jsx";
 import Work from "./components/Work.jsx";
 import Writing, { WritingArchive } from "./components/Writing.jsx";
 import Experiments from "./components/Experiments.jsx";
-import Testimonials from "./components/Testimonials.jsx";
+import DoodleBoard from "./components/DoodleBoard.jsx";
 import Footer from "./components/Footer.jsx";
 import WorkGallery from "./components/WorkGallery.jsx";
 import ProjectDetail from "./components/ProjectDetail.jsx";
+import CaseStudy from "./components/CaseStudy.jsx";
+import { findCaseStudy } from "./caseStudies.js";
 import AboutPage from "./components/AboutPage.jsx";
 import { playClick } from "./sound.js";
 import { findProject, usePath } from "./router.js";
@@ -41,7 +43,9 @@ export default function App() {
   if (selectedProject) {
     return (
       <main className="work-page project-detail-page" onClick={playClick}>
-        <ProjectDetail project={selectedProject} />
+        {findCaseStudy(selectedProject.url)
+          ? <CaseStudy study={findCaseStudy(selectedProject.url)} url={selectedProject.url} />
+          : <ProjectDetail project={selectedProject} />}
       </main>
     );
   }
@@ -53,7 +57,12 @@ export default function App() {
         <Work />
         <Writing />
         {SHOW_EXPERIMENTS && <Experiments />}
-        <Testimonials />
+        <section className="homepage-doodle" aria-labelledby="homepage-doodle-heading">
+          <div className="homepage-writing-header">
+            <h2 id="homepage-doodle-heading">leave me a doodle</h2>
+          </div>
+          <DoodleBoard />
+        </section>
         <Footer />
       </div>
     </main>

@@ -54,7 +54,6 @@ export default function Work() {
             </a>
           </li>
         ))}
-        <li className="featured-project-soon">coming soon..(hopefully)</li>
       </ul>
     </section>
   );
