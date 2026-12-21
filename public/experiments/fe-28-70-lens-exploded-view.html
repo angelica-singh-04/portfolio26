@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FE 28-70 Lens — Exploded View</title>
+<style>
+:root{--bg:#ffffff;--ink:#1637ae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.stage{position:relative;height:94vh;max-height:100%;aspect-ratio:1541/3040;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg{width:100%;height:100%;overflow:visible;display:block}
+.p{--e:cubic-bezier(.22,1,.36,1);transition:transform 1.05s var(--e),filter 1s ease;transition-delay:calc((4 - var(--i))*45ms);filter:drop-shadow(0 0 0 rgba(22,55,174,0));will-change:transform}
+.on .p{transform:translateY(calc(var(--dy)*1px));transition-delay:calc(var(--i)*60ms);filter:drop-shadow(0 18px 22px rgba(22,55,174,.22))}
+.glass{opacity:0;transition:opacity .7s ease .1s}
+.on .glass{opacity:1;transition-delay:.45s}
+.o{stroke:#1637AE;stroke-width:4;stroke-linejoin:round}
+text{fill:#1637AE;font-family:Inter,system-ui,sans-serif}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(10px,1.3vh,14px);letter-spacing:.32em;color:var(--ink);padding:.9em 1.4em;border:1px solid currentColor;border-radius:99px;opacity:.85;transition:opacity .4s;pointer-events:none;white-space:nowrap;background:color-mix(in srgb,var(--bg) 70%,transparent);animation:pulse 2.4s ease-in-out infinite}
+.on .hint{opacity:0;animation:none}
+@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.p,.glass{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Camera lens exploded view. Hover or tap to explode.">
+<svg viewBox="0 0 1541 3040" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(0 315)">
+
+<!-- 1 rings -->
+<g class="p" style="--i:4;--dy:-315">
+ <path class="o" fill="#A8BAFA" d="M205 72Q770 -30 1334 72L1350 56Q1362 30 1335 28Q770 -26 208 28Q185 30 185 52Q185 64 197 70Z"/>
+ <path class="o" fill="#1637AE" d="M190 148L1350 148Q1352 172 1330 174Q770 222 210 174Q188 172 190 148Z"/>
+ <path class="o" fill="#A8BAFA" d="M110 78Q770 2 1425 78Q1460 82 1460 112Q1460 148 1425 148L115 148Q80 148 80 112Q80 82 110 78Z"/>
+</g>
+
+<!-- 2 front optical glass -->
+<g class="p glass" style="--i:3;--dy:-135">
+ <ellipse class="o" cx="770" cy="120" rx="580" ry="52" fill="#B0BEFB"/>
+ <ellipse cx="770" cy="120" rx="500" ry="30" fill="#DCE1FD"/>
+</g>
+
+<!-- 3 upper barrel -->
+<g class="p" style="--i:2;--dy:-15">
+ <path class="o" fill="#B8C5FB" d="M22 262L22 212Q22 192 40 182L78 160Q90 154 105 153Q770 88 1435 153Q1450 154 1462 160L1500 182Q1518 192 1518 212L1518 262Z"/>
+</g>
+
+<!-- 4 front housing -->
+<g class="p" style="--i:2;--dy:-15">
+ <path class="o" fill="#1637AE" d="M15 595Q770 528 1525 595Q1528 622 1500 622Q770 566 40 622Q12 622 15 595Z"/>
+ <path class="o" fill="#D8DFFC" d="M0 280Q0 250 32 248Q770 162 1509 248Q1541 250 1541 280L1541 580Q1541 605 1515 603Q770 541 25 603Q0 605 0 580Z"/>
+</g>
+
+<!-- 5 rear housing -->
+<g class="p" style="--i:1;--dy:85">
+ <path class="o" fill="#1637AE" d="M15 1225L1528 1225Q1528 1254 1500 1254L42 1254Q15 1254 15 1225Z"/>
+ <path class="o" fill="#BCC8F0" d="M12 700L18 650Q20 622 38 620Q770 562 1500 620Q1518 622 1522 650L1530 700Z"/>
+ <path class="o" fill="#D8DFFC" d="M0 718Q0 688 32 686Q770 628 1509 686Q1541 688 1541 718L1541 1205Q1541 1235 1510 1235L30 1235Q0 1235 0 1205Z"/>
+</g>
+
+<!-- 6 zoom ring -->
+<g class="p" style="--i:0;--dy:170">
+ <path class="o" fill="#C7D2FC" d="M18 1250Q770 1210 1523 1250L1523 1354Q770 1326 18 1354Z"/>
+ <path class="o" fill="#D8DFFC" d="M14 1354Q770 1326 1520 1354L1530 1408Q1520 1410 1517 1420L25 1420Q22 1410 10 1408Z"/>
+ <g font-size="54" text-anchor="middle"><text x="440" y="1308">35</text><text x="770" y="1308">50</text><text x="913" y="1308">28</text><text x="1148" y="1308">70</text></g>
+</g>
+
+<!-- 7 mounting collar -->
+<g class="p" style="--i:1;--dy:230">
+ <path class="o" fill="#9EB0F4" d="M25 1420Q770 1396 1517 1420L1410 1540L122 1540Z"/>
+</g>
+
+<!-- 8 main barrel -->
+<g class="p" style="--i:1;--dy:230">
+ <rect class="o" x="125" y="1540" width="1292" height="256" fill="#B8C6FB"/>
+ <path class="o" fill="#7F95EC" d="M125 1796L1417 1796L1400 1813L140 1813Z"/>
+ <text x="770" y="1708" font-size="68" text-anchor="middle" letter-spacing="1">FE 3.5-5.6/28-70</text>
+</g>
+
+<!-- 9 rear cap -->
+<g class="p" style="--i:2;--dy:310">
+ <path class="o" fill="#D8DFFC" d="M2 1895Q770 1862 1539 1895L1539 2380Q1539 2408 1511 2408L30 2408Q2 2408 2 2380Z"/>
+ <path class="o" fill="#4559BA" d="M3 1882Q3 1840 145 1813L1395 1813Q1537 1840 1537 1882Q1537 1904 1400 1892Q770 1866 140 1892Q3 1906 3 1882Z"/>
+</g>
+
+</g>
+</svg>
+<div class="hint" id="hint">HOVER TO EXPLORE</div>
+</div>
+<script>
+const s=document.getElementById('stage');
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const set=v=>s.classList.toggle('on',v);
+if(fine){s.addEventListener('pointerenter',()=>set(true));s.addEventListener('pointerleave',()=>set(false));}
+s.addEventListener('click',()=>{if(!fine)set(!s.classList.contains('on'))});
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!s.classList.contains('on'))}});
+s.addEventListener('focus',()=>{});
+if(!fine)document.getElementById('hint').textContent='TAP TO EXPLORE';
+</script>
+</body>
+</html>

@@ -895,6 +895,45 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   .art-lightbox-back,
   .art-lightbox-next { display: none; } /* swipe or tap a thumbnail instead */
 }
+/* Work gallery version: plain page colour, the art, two small arrows and "back". */
+.art-lightbox--minimal { background: var(--background); color: var(--text-222); }
+.art-lightbox--minimal .art-slide { padding: 64px 96px 0; }
+.art-lightbox--minimal .art-slide img { border-radius: 2px; max-height: min(100%, 680px); }
+.art-lightbox--minimal .art-lightbox-button {
+  background: none;
+  color: var(--text-a9a9a9);
+  height: 32px;
+  margin-top: 16px;
+  transition: color 180ms ease;
+  width: 32px;
+}
+.art-lightbox--minimal .art-lightbox-button:hover { background: none; color: var(--text-222); }
+/* Just outside the art's edges (set from the script), never off the screen. */
+.art-lightbox--minimal .art-lightbox-back { left: max(4px, calc(var(--art-left, 64px) - 48px)); transition: color 180ms ease, left 420ms cubic-bezier(.22, 1, .36, 1); }
+.art-lightbox--minimal .art-lightbox-next { right: max(4px, calc(var(--art-right, 64px) - 48px)); transition: color 180ms ease, right 420ms cubic-bezier(.22, 1, .36, 1); }
+.art-lightbox--minimal .art-lightbox-button:focus-visible,
+.art-lightbox-close-text:focus-visible { outline: 2px solid var(--text-222); outline-offset: 2px; }
+.art-lightbox-close-text {
+  align-self: center;
+  animation: art-fade-in 360ms ease both;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-949494);
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  font-size: 13px;
+  margin: 18px 0 44px;
+  padding: 4px 10px;
+  transition: color 180ms ease;
+}
+.art-lightbox-close-text:hover { color: var(--text-222); }
+@media (max-width: 640px) {
+  .art-lightbox--minimal .art-slide { padding: 48px 40px 0; }
+  .art-lightbox--minimal .art-lightbox-back,
+  .art-lightbox--minimal .art-lightbox-next { display: flex; }
+}
 @media (prefers-reduced-motion: reduce) {
   .art-fan, .is-open .art-fan, .art-card, .art-slide { transition-duration: 1ms; }
   .art-lightbox, .art-lightbox-stage, .art-lightbox-caption { animation-duration: 1ms; }
@@ -1466,28 +1505,46 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   .cs-zoom-view { animation: none; }
 }
 
+/* ---------- Work gallery: everything in one masonry wall ---------- */
 .work-page.work-gallery-page {
   box-sizing: border-box;
   max-width: calc(var(--page-width) + 2 * var(--page-gutter));
-  padding: 110px var(--page-gutter) 40px;
+  padding: 110px var(--page-gutter) 64px;
 }
 .work-gallery-header {
   align-items: center;
   display: flex;
   gap: 24px;
   justify-content: space-between;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 .work-gallery-tabs {
   align-items: center;
   background: var(--surface-f4f4f4);
   border-radius: 10px;
   display: flex;
-  gap: 0px;
   padding: 3px;
+  position: relative;
+}
+/* The white pill behind the selected tab. Its place is set from the script. */
+.work-gallery-tabs::before {
+  background: var(--surface-tab);
+  border: 1px solid var(--line-eeeeee);
+  border-radius: 8px;
+  bottom: 3px;
+  box-sizing: border-box;
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 3px;
+  transform: translateX(var(--pill-x, 3px));
+  width: var(--pill-w, 0);
+}
+.work-gallery-tabs.is-ready::before {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), width 420ms cubic-bezier(.22, 1, .36, 1);
 }
 .work-gallery-tab {
-  align-items: center;
+  align-items: baseline;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -1495,69 +1552,81 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   cursor: pointer;
   display: flex;
   font: inherit;
-  font-size: clamp(12px, 2.4vw, 10px);
+  font-size: 12px;
   font-weight: 500;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
   line-height: 1.15;
-  padding: 6px 10px;
+  padding: 6px 9px;
+  position: relative;
+  transition: color 260ms ease;
   white-space: nowrap;
 }
-.work-gallery-tab.is-active {
-  background: var(--surface-tab);
-  border-color: var(--line-eeeeee);
-  color: var(--text-222);
-  font-weight: 600;
-}
+.work-gallery-tab:hover { color: var(--text-222); }
+.work-gallery-tab.is-active { color: var(--text-222); font-weight: 600; }
+/* Numbers share the label's baseline and keep the same width as they change. */
 .work-gallery-tab-count {
   color: var(--text-b0b0b0);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   font-weight: 400;
-  font-size: 12px;
 }
+.work-gallery-tab:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 2px; }
 .work-gallery-home-link {
-  align-items: center;
   color: var(--text-949494);
-  display: flex;
   flex: 0 0 auto;
   font-size: 13px;
   font-weight: 600;
-  gap: 12px;
   text-decoration: none;
   white-space: nowrap;
 }
 .work-gallery-home-link:hover { color: var(--text-555); }
-.work-gallery-home-link span:first-child { font-size: 1.2em; }
-.work-gallery-grid {
-  column-count: 3;
-  column-gap: 8px;
-}
+
+.work-gallery-grid { align-items: start; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.work-gallery-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .work-gallery-card {
-  background: var(--surface-f2f2f2);
-  border: 1px solid var(--line-e9e9e9);
+  animation: work-card-in 520ms cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: calc(min(var(--order, 0), 8) * 45ms);
+  background: var(--surface-f3f3f3);
+  border: 5px solid #f4f4f4;
   border-radius: 12px;
-  break-inside: avoid;
   box-sizing: border-box;
+  color: inherit;
+  cursor: pointer;
   display: block;
-  margin: 0 0 8px;
+  font: inherit;
   overflow: hidden;
+  padding: 0;
   position: relative;
-  transition: opacity var(--transition-speed);
+  text-align: left;
+  text-decoration: none;
   width: 100%;
 }
-.work-gallery-cover {
+.work-gallery-visual { aspect-ratio: 2 / 3; display: block; overflow: hidden; }
+.work-gallery-visual[data-shape="landscape"] { aspect-ratio: 3 / 2; }
+.work-gallery-visual[data-shape="square"] { aspect-ratio: 1; }
+.work-gallery-visual img {
   display: block;
   height: 100%;
   object-fit: cover;
   width: 100%;
 }
-.work-gallery-card-sample { cursor: default; }
-.work-gallery-grid:has(.work-gallery-card:hover) .work-gallery-card:not(:hover),
-.work-gallery-grid:has(.work-gallery-card:focus-visible) .work-gallery-card:not(:focus-visible) {
-  opacity: .18;
+.work-gallery-visual video { display: block; height: 100%; object-fit: cover; width: 100%; }
+div.work-gallery-card { cursor: default; }
+/* Hovering one card dims the rest a little. */
+@media (hover: hover) {
+  /* Hovering a card only lightens that card a little. */
+  .work-gallery-card { transition: opacity 280ms ease; }
+  .work-gallery-card:hover { opacity: .9; }
 }
-.work-gallery-card:focus-visible {
-  outline: 2px solid var(--text-secondary);
-  outline-offset: 3px;
+.work-gallery-card:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 3px; }
+@keyframes work-card-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+.work-gallery-grid { transition: opacity 200ms ease, transform 200ms ease; }
+.work-gallery-grid.is-leaving { opacity: 0; transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .work-gallery-card { animation: none; }
+  .work-gallery-tabs.is-ready::before, .work-gallery-grid { transition: none; }
+  .work-gallery-card { transition: none; }
 }
 .about-page {
   box-sizing: border-box;
@@ -2654,22 +2723,6 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   50%      { translate: 0 -14px; }
 }
 
-@media (max-width: 900px) {
-  .work-gallery-header { align-items: stretch; flex-direction: column; gap: 12px; }
-  .work-gallery-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .work-gallery-tab {
-    font-size: clamp(16px, 2.4vw, 24px);
-    justify-content: space-between;
-  }
-  .work-gallery-home-link {
-    align-self: flex-end;
-    font-size: clamp(16px, 2.4vw, 24px);
-  }
-}
-
 /* Label that lifts a little on hover */
 .experiment-label {
   bottom: 14px;
@@ -2694,19 +2747,13 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   .about-footer { gap: 16px; margin-top: 40px; }
   .work-page { padding: 110px 20px 48px; }
   .work-page.work-gallery-page { padding: 110px 20px 48px; }
-  .project-detail-page { padding: 110px 20px 36px; }
-  .work-gallery-grid { column-count: 2; }
+  .work-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-gallery-header { align-items: stretch; flex-direction: column; gap: 12px; }
-  .work-gallery-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .work-gallery-tab {
-    font-size: 16px;
-    justify-content: space-between;
-    padding: 10px 12px;
-  }
-  .work-gallery-home-link { align-self: flex-end; font-size: 16px; }
+  .work-gallery-tabs { display: flex; }
+  .work-gallery-tab { flex: auto; justify-content: center; padding: 9px 10px; }
+  .work-gallery-home-link { align-self: flex-end; }
+  .work-gallery-grid, .work-gallery-column { gap: 8px; }
+  .project-detail-page { padding: 110px 20px 36px; }
   /* The role moves below the company name. */
   .experience-head { flex-wrap: wrap; }
   .experience-role { margin-left: 0; order: 1; width: 100%; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sony α7 III — Exploded Product Showcase</title>
 <style>
-  :root{ --bg:#f7f7f7; }
+  :root{ --bg:#000; }
   html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
   #frame{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;isolation:isolate}
   #frame img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -76,7 +76,9 @@ function seek(t){
 }
 window.seek=seek;
 
-function fit(){ const k=Math.min(innerWidth/1920,innerHeight/1080);
+// ?w=800 shows only the middle 800px of the scene, for small portrait cards.
+const VIEW_W=Math.min(1920,parseFloat(new URLSearchParams(location.search).get('w'))||1920);
+function fit(){ const k=Math.min(innerWidth/VIEW_W,innerHeight/1080);
   frame.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`; }
 addEventListener('resize',fit); fit();
 
