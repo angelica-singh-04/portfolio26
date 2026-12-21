@@ -189,6 +189,8 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+/* Phones keep the sizes set here instead of enlarging text on their own. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* `hidden` here would turn body into its own scroll area and break sticky elements */
 body { overflow-x: clip; }
@@ -487,7 +489,8 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(4px); }
 }
-.hero-company-card-meta { display: block; margin: 8px 8px 0; }
+/* Role on the left, dates on the right, on one line. */
+.hero-company-card-meta { align-items: center; display: flex; gap: 10px; justify-content: space-between; margin: 8px 8px 0; }
 .hero-company-card-meta strong {
   color: var(--text-222);
   font-size: 12px;
@@ -513,7 +516,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   white-space: nowrap;
   font-weight: 500;
 }
-.hero-company-card-meta > .hero-company-date { display: block; margin-left: 22px; } /* under the role, past the logo */
+.hero-company-card-meta > .hero-company-date { flex: none; line-height: 16px; }
 .hero-company-description {
   color: var(--text-707079);
   display: block;
@@ -2017,16 +2020,18 @@ div.work-gallery-card { cursor: default; }
   width: 100%;
 }
 
-.doodle-send {
+.doodle-send { /* round icon button */
+  align-items: center;
   background: #FF7037;
   border: 0;
-  border-radius: 8px;
+  border-radius: 50%;
   color: #fff;
   cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  height: 32px;
-  padding: 0 14px;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  padding: 0;
+  width: 36px;
   position: absolute;
   right: 10px;
   top: 10px;
@@ -2770,6 +2775,8 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   }
   /* Titles need the room on phones, so no dots there */
   .homepage-writing-entry .homepage-writing-title { background: none; margin-right: 12px; padding-right: 0; }
+  .homepage-writing-title { font-size: 12px; }
+  .homepage-writing-title .homepage-writing-text { font-size: 12px; }
   .homepage-writing-text { padding: 0; }
   .writing-archive-page { padding: 110px 20px 48px; }
   .experiment-dialog-panel { border-radius: 12px; padding: 12px; }

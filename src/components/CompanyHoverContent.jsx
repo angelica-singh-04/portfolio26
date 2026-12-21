@@ -6,6 +6,23 @@ function renderBold(text) {
   );
 }
 
+// Short dates for these hover cards only, e.g. "March – May 2026" becomes "Mar-May'26",
+// "November 2024 – January 2025" becomes "Nov'24-Jan'25" and "Present" stays as it is.
+export function shortDuration(text) {
+  const parts = text.split(/\s*[–—-]\s*/).map((part) => {
+    const [, month, year] = part.trim().match(/^([A-Za-z]+)\s*(\d{4})?$/) || [];
+    return { month: month === "Present" ? month : month?.slice(0, 3), year: year?.slice(2) };
+  });
+  if (parts.some((part) => !part.month)) return text;
+  const [start, end] = parts;
+  if (!end) return start.year ? `${start.month}'${start.year}` : start.month;
+  if (end.month === "Present") return `${start.month}'${start.year}-Present`;
+  const startYear = start.year || end.year;
+  return startYear === end.year
+    ? `${start.month}-${end.month}'${end.year}`
+    : `${start.month}'${startYear}-${end.month}'${end.year}`;
+}
+
 export default function CompanyHoverContent({ company }) {
   return (
     <>
@@ -17,7 +34,7 @@ export default function CompanyHoverContent({ company }) {
           <img src={company.logo} alt="" />
           <strong>{company.role}</strong>
         </span>
-        <span className="hero-company-date">{company.duration}</span>
+        <span className="hero-company-date">{shortDuration(company.duration)}</span>
       </span>
       <span className="hero-company-description">
         {renderBold(company.points[0])}

@@ -87,7 +87,7 @@ export default function Header() {
 
       <div className="hero-section hero-copy" onPointerEnter={preload}>
         <p>
-          Currently, I work as a product designer with {companyMention("rapido")}. Before that, I shaped intuitive
+          Recently completed my Product Design internship at {companyMention("rapido")}. Before that, I shaped intuitive
           observability workflows for {companyMention("parseable")}, built workflows for{" "}
           {companyMention("rapsora")} and {companyMention("trudev")}, crafted gaming experiences at{" "}
           {companyMention("lazy-trunk")}, designed AI-powered products at{" "}
@@ -103,7 +103,7 @@ export default function Header() {
           Open to work on your project, drop a mail{" "}
           <a className="hero-link hero-link-bold" href="https://mail.google.com/mail/?view=cm&fs=1&to=angelicasingh2004@gmail.com"
   target="_blank"
-  rel="noopener noreferrer">here</a> :)
+  rel="noopener noreferrer">here</a>.
         </p>
       </div>
       {card}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowClockwise, ArrowCounterClockwise } from "@phosphor-icons/react";
+import { ArrowClockwise, ArrowCounterClockwise, ArrowUp } from "@phosphor-icons/react";
 import { doodleTools, getBlend, redraw, settle, Stroker, toPicture, wipe } from "../doodle.js";
 
 const COLORS = [
@@ -427,9 +427,10 @@ export default function DoodleBoard() {
           type="button"
           className={`doodle-send${counts.isEmpty ? " is-hidden" : ""}`}
           aria-disabled={status === "sending"}
+          aria-label={status === "sending" ? "Sending doodle" : "Send doodle"}
           onClick={send}
         >
-          {status === "sending" ? "sending" : "send"}
+          <ArrowUp size={18} weight="bold" aria-hidden="true" />
         </button>
       </div>
       <div className={`doodle-note${status === "failed" ? " is-shown" : ""}`} aria-live="polite">
