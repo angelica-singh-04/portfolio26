@@ -35,6 +35,7 @@ export default function App() {
     return (
       <main className="work-page work-gallery-page" onClick={playClick}>
         <WorkGallery />
+        <Footer />
       </main>
     );
   }

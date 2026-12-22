@@ -7,6 +7,17 @@ const COLORS = [
   { name: "pink", value: "#F26FA8" },
   { name: "green", value: "#35A46B" },
 ];
+// The rainbow swatch opens a small picker: these colours, plus a hue slider for any other.
+const MORE_COLORS = [
+  "#E5484D", "#FF7037", "#F5A524", "#F2C94C", "#35A46B",
+  "#2BB0A6", "#3B82F6", "#6E56CF", "#F26FA8", "#222222",
+];
+function hueToHex(hue, saturation = 0.78, lightness = 0.58) {
+  const k = (n) => (n + hue / 30) % 12;
+  const a = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (n) => lightness - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return `#${[0, 8, 4].map((n) => Math.round(channel(n) * 255).toString(16).padStart(2, "0")).join("")}`;
+}
 const KEEP_EVERY = 10; // strokes between saved copies, so undo never redraws much
 const TRAY = 84; // the tools step aside when a stroke comes this close to the bottom
 
@@ -63,6 +74,21 @@ export default function DoodleBoard() {
   const [tool, setTool] = useState("pencil");
   const [color, setColor] = useState(COLORS[0].value);
   const [custom, setCustom] = useState(null);
+  const [isPickerOpen, setPickerOpen] = useState(false);
+  const [hue, setHue] = useState(18);
+  const pickerRef = useRef(null);
+  // The picker closes on a click outside it or on Escape.
+  useEffect(() => {
+    if (!isPickerOpen) return undefined;
+    const onPointer = (event) => { if (!pickerRef.current?.contains(event.target)) setPickerOpen(false); };
+    const onKey = (event) => { if (event.key === "Escape") setPickerOpen(false); };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isPickerOpen]);
   const [counts, setCounts] = useState({ undo: 0, redo: 0, isEmpty: true });
   const [isDucking, setIsDucking] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
@@ -336,6 +362,11 @@ export default function DoodleBoard() {
     if (tool === "eraser") setTool(lastToolRef.current);
   }
 
+  function pickCustom(value) {
+    setCustom(value);
+    pickColor(value);
+  }
+
   const isCustom = custom !== null && color === custom;
   const actions = [
     { label: "undo", icon: ArrowCounterClockwise, run: undo, isOff: !counts.undo },
@@ -406,21 +437,50 @@ export default function DoodleBoard() {
               onClick={() => pickColor(value)}
             />
           ))}
-          <label
-            className={`doodle-color doodle-color-any${isCustom ? " is-picked" : ""}`}
-            style={{ "--swatch": custom ?? "#ffffff" }}
-          >
-            <input
-              type="color"
-              aria-label="pick any colour"
-              value={custom ?? "#ff7037"}
-              onClick={() => custom && pickColor(custom)}
-              onChange={(event) => {
-                setCustom(event.target.value);
-                pickColor(event.target.value);
-              }}
+          <div className="doodle-picker-anchor" ref={pickerRef}>
+            <button
+              type="button"
+              className={`doodle-color doodle-color-any${isCustom ? " is-picked" : ""}`}
+              style={{ "--swatch": custom ?? "#ffffff" }}
+              aria-label="more colours"
+              aria-expanded={isPickerOpen}
+              onClick={() => setPickerOpen((open) => !open)}
             />
-          </label>
+            {isPickerOpen && (
+              <div className="doodle-picker" role="dialog" aria-label="Pick a colour">
+                <div className="doodle-picker-grid">
+                  {MORE_COLORS.map((value) => (
+                    <button
+                      type="button"
+                      key={value}
+                      className="doodle-picker-swatch"
+                      style={{ "--swatch": value }}
+                      aria-label={value}
+                      aria-pressed={color === value}
+                      onClick={() => {
+                        pickCustom(value);
+                        setPickerOpen(false);
+                      }}
+                    />
+                  ))}
+                </div>
+                <label className="doodle-picker-hue" style={{ "--thumb": hueToHex(hue) }}>
+                  <span className="visually-hidden">any colour</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="359"
+                    value={hue}
+                    onChange={(event) => {
+                      const next = Number(event.target.value);
+                      setHue(next);
+                      pickCustom(hueToHex(next));
+                    }}
+                  />
+                </label>
+              </div>
+            )}
+          </div>
         </div>
 
         <button

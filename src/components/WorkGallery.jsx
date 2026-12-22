@@ -232,10 +232,10 @@ function Card({ item, onOpen, order = 0 }) {
 // Three columns, or two on phones.
 const PHONE = "(max-width: 640px)";
 function useColumnCount() {
-  const [count, setCount] = useState(() => (window.matchMedia(PHONE).matches ? 2 : 4));
+  const [count, setCount] = useState(() => (window.matchMedia(PHONE).matches ? 3 : 4));
   useEffect(() => {
     const query = window.matchMedia(PHONE);
-    const update = () => setCount(query.matches ? 2 : 4);
+    const update = () => setCount(query.matches ? 3 : 4);
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);

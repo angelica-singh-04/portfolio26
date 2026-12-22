@@ -30,6 +30,7 @@ export const experience = [
     current: true,
     logo: "/logos/rapido.png",
     image: "/coverimg/rapido.png",
+    imageDark: "/coverimg/rapido-dark.webp",
     role: "Product Designer",
     duration: "October 2026 – Present",
     points: [
@@ -41,6 +42,7 @@ export const experience = [
     current: false,
     logo: "/logos/parseable.png",
     image: "/coverimg/parseable.png",
+    imageDark: "/coverimg/parseable-dark.webp",
     website: "www.parseable.com",
     role: "Product Designer",
     duration: "August – October 2026",
@@ -53,6 +55,7 @@ export const experience = [
     current: false,
     logo: "/logos/rapsora.png",
     image: "/coverimg/rapsora.png",
+    imageDark: "/coverimg/rapsora-dark.webp",
     role: "Freelance Product Designer",
     duration: "June – July 2026",
     points: [
@@ -76,6 +79,7 @@ export const experience = [
     current: false,
     logo: "/logos/lazytrunk.png",
     image: "/coverimg/lazytrunk.png",
+    imageDark: "/coverimg/lazytrunk-dark.webp",
     role: "Visual & UI/UX Design Intern",
     duration: "August – October 2025",
     points: [
@@ -87,6 +91,7 @@ export const experience = [
     current: false,
     logo: "/logos/artizence.png",
     image: "/coverimg/artizence.png",
+    imageDark: "/coverimg/artizence-dark.webp",
     role: "UI/UX Designer",
     duration: "March – May 2025",
     points: [
@@ -98,6 +103,7 @@ export const experience = [
     current: false,
     logo: "/logos/wandergiene.png",
     image: "/coverimg/wandergiene.png",
+    imageDark: "/coverimg/wandergiene-dark.webp",
     role: "UI/UX & Graphic Designer",
     duration: "November 2024 – January 2025",
     points: [
@@ -109,6 +115,7 @@ export const experience = [
     current: true,
     logo: "/logos/point-blank.png",
     image: "/coverimg/pointblank.png",
+    imageDark: "/coverimg/pointblank-dark.webp",
     role: "Media Team Member",
     duration: "November 2024 – Present",
     points: [
@@ -120,6 +127,7 @@ export const experience = [
     current: true,
     logo: "/logos/genesis.png",
     image: "/coverimg/genesis.png",
+    imageDark: "/coverimg/genesis-dark.webp",
     role: "Design Lead",
     duration: "November 2024 – Present",
     points: [
@@ -131,6 +139,7 @@ export const experience = [
     current: false,
     logo: "/logos/flutter-kanpur.png",
     image: "/coverimg/flutterkanpur.png",
+    imageDark: "/coverimg/flutterkanpur-dark.webp",
     role: "Design Lead",
     duration: "March – April 2026",
     points: [

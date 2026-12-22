@@ -490,6 +490,10 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   to { opacity: 0; transform: translateY(4px); }
 }
 /* Role on the left, dates on the right, on one line. */
+/* Companies with a dark cover show it only in dark mode. */
+.hero-company-cover .hero-company-cover-dark { display: none; }
+:root[data-theme="dark"] .hero-company-cover .hero-company-cover-light { display: none; }
+:root[data-theme="dark"] .hero-company-cover .hero-company-cover-dark { display: block; }
 .hero-company-card-meta { align-items: center; display: flex; gap: 10px; justify-content: space-between; margin: 8px 8px 0; }
 .hero-company-card-meta strong {
   color: var(--text-222);
@@ -2010,15 +2014,69 @@ div.work-gallery-card { cursor: default; }
   background: radial-gradient(circle, var(--swatch) 0 4.5px, transparent 5px),
     conic-gradient(from 90deg, #ff5f57, #ffc233, #49c979, #35b6e6, #6b6bf5, #e961c4, #ff5f57);
 }
-.doodle-color-any input {
-  cursor: pointer;
-  height: 100%;
-  inset: 0;
-  opacity: 0;
-  padding: 0;
+/* The small colour picker that opens from the rainbow swatch. */
+.doodle-picker-anchor { display: flex; position: relative; }
+.doodle-picker {
+  animation: doodle-picker-in 220ms cubic-bezier(.22, 1, .36, 1) both;
+  background: var(--surface-tab);
+  border: 1px solid var(--line-eeeeee);
+  border-radius: 14px;
+  bottom: calc(100% + 12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  left: -8px;
+  padding: 12px;
   position: absolute;
+  transform-origin: 16px 100%;
+  width: 130px; /* five 16px squares, their 6px gaps, padding and border */
+  z-index: 5;
+}
+@keyframes doodle-picker-in { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+.doodle-picker-grid { display: grid; gap: 6px; grid-template-columns: repeat(5, 16px); }
+.doodle-picker-swatch {
+  aspect-ratio: 1;
+  background: var(--swatch);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+:root[data-theme="dark"] .doodle-picker-swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.doodle-picker-swatch:hover { transform: scale(1.12); }
+.doodle-picker-swatch[aria-pressed="true"],
+:root[data-theme="dark"] .doodle-picker-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface-tab), 0 0 0 3.5px var(--swatch); }
+.doodle-picker-swatch:focus-visible { outline: 1px solid #FF520D; outline-offset: 3px; }
+.doodle-picker-hue { display: block; margin-top: 12px; }
+.doodle-picker-hue input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg, #f0605a, #f5a524, #e8d24a, #49c979, #35b6e6, #6b6bf5, #e961c4, #f0605a);
+  border-radius: 99px;
+  cursor: pointer;
+  display: block;
+  height: 10px;
+  margin: 0;
   width: 100%;
 }
+.doodle-picker-hue input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--thumb);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  height: 18px;
+  width: 18px;
+}
+.doodle-picker-hue input::-moz-range-thumb {
+  background: var(--thumb);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  height: 13px;
+  width: 13px;
+}
+.doodle-picker-hue input:focus-visible { outline: 1px solid #FF520D; outline-offset: 4px; }
 
 .doodle-send { /* round icon button */
   align-items: center;
@@ -2042,7 +2100,6 @@ div.work-gallery-card { cursor: default; }
 .doodle-send.is-hidden { opacity: 0; transform: scale(.8); visibility: hidden; } /* nothing drawn yet */
 .doodle-action button:focus-visible { outline: 1px solid #FF520D; outline-offset: -1px; }
 .doodle-color:focus-visible,
-.doodle-color-any:has(:focus-visible),
 .doodle-send:focus-visible { outline: 1px solid #FF520D; outline-offset: 4px; }
 
 /* A stroke has come down to the tools: they step aside until it is finished. */
@@ -2170,7 +2227,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 .experience .row-highlight { border-radius: 12px; }
 .experience-list { display: grid; list-style: none; margin: 0; padding: 0; }
 .experience-item {
-  column-gap: 10px;
+  column-gap: 24px;
   display: grid;
   color: var(--text-52525c);
   font-size: 14px;
@@ -2240,7 +2297,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 .featured-projects-more {
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.4;
   text-decoration: underline dotted;
   text-underline-offset: 4px;
@@ -2338,7 +2395,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 
 @media (max-width: 640px) {
-  .featured-project-item { flex-basis: calc(80vw - 96px); flex-basis: round(calc(80vw - 96px), 1px); }
+  .featured-project-item { flex-basis: calc(80vw - 56px); flex-basis: round(calc(80vw - 56px), 1px); }
 }
 
 .homepage-writing-header {
@@ -2752,12 +2809,28 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   .about-footer { gap: 16px; margin-top: 40px; }
   .work-page { padding: 110px 20px 48px; }
   .work-page.work-gallery-page { padding: 110px 20px 48px; }
-  .work-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-gallery-header { align-items: stretch; flex-direction: column; gap: 12px; }
+  /* The tabs and "go home" stay at the top while the gallery scrolls, like the home header. */
+  .work-gallery-header {
+    margin: -34px 0 14px;
+    padding: 34px 0 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .work-gallery-header::before {
+    background: linear-gradient(var(--background) calc(100% - 16px), transparent);
+    content: "";
+    inset: 0 calc(50% - 50vw) -16px;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
   .work-gallery-tabs { display: flex; }
   .work-gallery-tab { flex: auto; justify-content: center; padding: 9px 10px; }
-  .work-gallery-home-link { align-self: flex-end; }
-  .work-gallery-grid, .work-gallery-column { gap: 8px; }
+  .work-gallery-home-link { display: none; }
+  .work-gallery-grid, .work-gallery-column { gap: 6px; }
   .project-detail-page { padding: 110px 20px 36px; }
   /* The role moves below the company name. */
   .experience-head { flex-wrap: wrap; }

@@ -28,6 +28,10 @@ function isBoardReady({ portrait, landscape, square }, count) {
   return import.meta.env.DEV || count >= Math.min(4, spots);
 }
 
+// Clicking a word opens the large viewer straight away, like Illustrations. Set this
+// to true to open the scattered boards (photoBoards.js) instead.
+const SHOW_BOARDS = false;
+
 function gallery(folder, title, label, isSlider = false) {
   const board = photoBoards[folder];
   const images = Object.entries(files)
@@ -39,13 +43,13 @@ function gallery(folder, title, label, isSlider = false) {
     isSlider, // hovering the word keeps changing the images (ArtWord.jsx)
     images: images.length || !import.meta.env.DEV ? images : samples(label),
     // Clicking the word opens the scattered board (PhotoBoard.jsx).
-    board: board && isBoardReady(board, images.length) ? folder : null,
+    board: SHOW_BOARDS && board && isBoardReady(board, images.length) ? folder : null,
   };
 }
 
 export const artGalleries = {
-  sketches: gallery("sketches", "Sketches", "sketch"),
-  paintings: gallery("paintings", "Paintings", "painting"),
+  sketches: gallery("sketches", "Sketches", "sketch", true),
+  paintings: gallery("paintings", "Paintings", "painting", true),
   illustrations: gallery("illustrations", "Illustrations", "illustration", true),
-  photographs: gallery("photographs", "Photographs", "photo"),
+  photographs: gallery("photographs", "Photographs", "photo", true),
 };

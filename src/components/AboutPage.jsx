@@ -267,7 +267,7 @@ export default function AboutPage() {
       <Footer />
 
       {openGallery && (
-        <ArtLightbox gallery={openGallery.gallery} startIndex={openGallery.index} onClose={closeGallery} />
+        <ArtLightbox variant="minimal" gallery={openGallery.gallery} startIndex={openGallery.index} onClose={closeGallery} />
       )}
     </main>
   );

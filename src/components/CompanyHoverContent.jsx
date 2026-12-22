@@ -27,7 +27,8 @@ export default function CompanyHoverContent({ company }) {
   return (
     <>
       <span className="hero-company-cover">
-        {company.image && <img src={company.image} alt="" />}
+        {company.image && <img className={company.imageDark ? "hero-company-cover-light" : undefined} src={company.image} alt="" />}
+        {company.imageDark && <img className="hero-company-cover-dark" src={company.imageDark} alt="" loading="lazy" />}
       </span>
       <span className="hero-company-card-meta">
         <span className="hero-company-role">
