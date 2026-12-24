@@ -9,7 +9,6 @@ import ProjectDetail from "./components/ProjectDetail.jsx";
 import CaseStudy from "./components/CaseStudy.jsx";
 import { findCaseStudy } from "./caseStudies.js";
 import AboutPage from "./components/AboutPage.jsx";
-import { playClick } from "./sound.js";
 import { findProject, usePath } from "./router.js";
 
 // Experiments is hidden for now. Change to true to bring it back.
@@ -25,7 +24,7 @@ export default function App() {
 
   if (path === "/writing") {
     return (
-      <main className="writing-archive-page" onClick={playClick}>
+      <main className="writing-archive-page">
         <WritingArchive />
       </main>
     );
@@ -33,7 +32,7 @@ export default function App() {
 
   if (path === "/work") {
     return (
-      <main className="work-page work-gallery-page" onClick={playClick}>
+      <main className="work-page work-gallery-page">
         <WorkGallery />
         <Footer />
       </main>
@@ -43,7 +42,7 @@ export default function App() {
   const selectedProject = findProject(path);
   if (selectedProject) {
     return (
-      <main className="work-page project-detail-page" onClick={playClick}>
+      <main className="work-page project-detail-page">
         {findCaseStudy(selectedProject.url)
           ? <CaseStudy study={findCaseStudy(selectedProject.url)} url={selectedProject.url} />
           : <ProjectDetail project={selectedProject} />}
@@ -52,7 +51,7 @@ export default function App() {
   }
 
   return (
-    <main className="page" onClick={playClick}>
+    <main className="page">
       <Header />
       <div className="page-content homepage-section-stack flex flex-col">
         <Work />

@@ -70,6 +70,7 @@
   --surface-f7f7f7: #f7f7f7;
   --surface-f9f9f9: #f9f9f9;
   --surface-fafafa: #fafafa;
+  --surface-ffede6: #ffede6; /* selected text */
   --surface-fff: #fff;
   --line-e4e4e4: #e4e4e4;
   --line-e4e4e7: #e4e4e7;
@@ -103,6 +104,10 @@
   /* Speed of animations */
   --transition-speed: 350ms;
 }
+
+/* Selected text: a light tint of the orange instead of the browser's blue. The words keep their own colour.
+   Not fully solid, because Chrome washes out solid selection colours. */
+::selection { background-color: color-mix(in srgb, var(--surface-ffede6) 99.6%, transparent); }
 
 /* Dark mode: switched by the icon in the footer (see src/theme.js) */
 :root[data-theme="dark"] {
@@ -150,6 +155,7 @@
   --surface-f7f7f7: #1c1c1c;
   --surface-f9f9f9: #1d1d1d;
   --surface-fafafa: #1a1a1a;
+  --surface-ffede6: #40241a;
   --surface-fff: #1b1b1b;
   --line-e4e4e4: #363636;
   --line-e4e4e7: #37373a;

@@ -95,7 +95,7 @@ export default function Header() {
           {companyMention("wandergenie")}.
         </p>
         <p>
-          I&apos;m a product designer based in Bangalore, India with 3 years of experience across B2B SaaS,
+          I&apos;m a product designer based in Bangalore, India with 2+ years of experience across B2B SaaS,
           AI-powered products, and G2C platforms. More{" "}
           <a className="hero-link hero-link-bold" href="/about">about me</a> :)
         </p>

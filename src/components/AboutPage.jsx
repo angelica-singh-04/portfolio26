@@ -5,7 +5,6 @@ import {
   aboutToolGroups,
 } from "../data.js";
 import { artGalleries } from "../gallery.js";
-import { playClick } from "../sound.js";
 import ArtLightbox from "./ArtLightbox.jsx";
 import ArtWord from "./ArtWord.jsx";
 import CompanyHoverContent from "./CompanyHoverContent.jsx";
@@ -18,7 +17,7 @@ import PhotoBoard from "./PhotoBoard.jsx";
 const studyParagraph =
   "I'm currently pursuing my **B.E.** in **Information Science** at **Dayananda Sagar College of Engineering (DSCE), Bangalore.** While my academic journey introduced me to the technical side of technology, I found myself drawn towards its creative side.";
 const workParagraph =
-  "Over the past 3 years, I've explored different corners of product design, working across **AI-powered products, B2B SaaS, G2C platforms, travel experiences,** and **gaming applications**.";
+  "Over the past 2+ years, I've explored different corners of product design, working across **AI-powered products, B2B SaaS, G2C platforms, travel experiences,** and **gaming applications**.";
 
 const hoverItems = aboutHoverCompanies.map((company) => ({
   id: `company-${company.id}`,
@@ -194,7 +193,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="about-page" onClick={playClick}>
+    <main className="about-page">
       <header className="about-header">
         <h1>About</h1>
         <a href="/">go home</a>

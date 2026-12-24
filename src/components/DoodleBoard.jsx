@@ -395,7 +395,6 @@ export default function DoodleBoard() {
           onPointerUp={finishStroke}
           onPointerCancel={finishStroke}
           onLostPointerCapture={finishStroke}
-          onClick={(event) => event.stopPropagation()} // no click sound after every stroke
         >
           <canvas className="doodle-canvas" ref={baseRef} />
           <canvas className="doodle-canvas" ref={liveRef} />
