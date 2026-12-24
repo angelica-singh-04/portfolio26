@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import Header from "./components/Header.jsx";
 import Work from "./components/Work.jsx";
 import Writing, { WritingArchive } from "./components/Writing.jsx";
@@ -19,13 +20,19 @@ export default function App() {
   const path = usePath();
 
   if (path === "/about") {
-    return <AboutPage />;
+    return (
+      <>
+        <AboutPage />
+        <Analytics />
+      </>
+    );
   }
 
   if (path === "/writing") {
     return (
       <main className="writing-archive-page">
         <WritingArchive />
+        <Analytics />
       </main>
     );
   }
@@ -35,6 +42,7 @@ export default function App() {
       <main className="work-page work-gallery-page">
         <WorkGallery />
         <Footer />
+        <Analytics />
       </main>
     );
   }
@@ -46,6 +54,7 @@ export default function App() {
         {findCaseStudy(selectedProject.url)
           ? <CaseStudy study={findCaseStudy(selectedProject.url)} url={selectedProject.url} />
           : <ProjectDetail project={selectedProject} />}
+        <Analytics />
       </main>
     );
   }
@@ -65,6 +74,7 @@ export default function App() {
         </section>
         <Footer />
       </div>
+      <Analytics />
     </main>
   );
 }
