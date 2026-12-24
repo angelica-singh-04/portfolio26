@@ -232,7 +232,7 @@ body::-webkit-scrollbar { display: none; }
   width: 100%;
 }
 .hero-top {
-  --bar-space: 34px; /* room above the name; leaves space for the icon tooltips */
+  --bar-space: 4px; /* room above the name; leaves space for the icon tooltips */
   align-items: flex-start;
   display: flex;
   justify-content: space-between;
