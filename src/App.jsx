@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import Header from "./components/Header.jsx";
 import Work from "./components/Work.jsx";
 import Writing, { WritingArchive } from "./components/Writing.jsx";
@@ -19,52 +20,69 @@ export default function App() {
   const path = usePath();
 
   if (path === "/about") {
-    return <AboutPage />;
+    return (
+      <>
+        <AboutPage />
+        <Analytics />
+      </>
+    );
   }
 
   if (path === "/writing") {
     return (
-      <main className="writing-archive-page">
-        <WritingArchive />
-      </main>
+      <>
+        <main className="writing-archive-page">
+          <WritingArchive />
+        </main>
+        <Analytics />
+      </>
     );
   }
 
   if (path === "/work") {
     return (
-      <main className="work-page work-gallery-page">
-        <WorkGallery />
-        <Footer />
-      </main>
+      <>
+        <main className="work-page work-gallery-page">
+          <WorkGallery />
+          <Footer />
+        </main>
+        <Analytics />
+      </>
     );
   }
 
   const selectedProject = findProject(path);
   if (selectedProject) {
     return (
-      <main className="work-page project-detail-page">
-        {findCaseStudy(selectedProject.url)
-          ? <CaseStudy study={findCaseStudy(selectedProject.url)} url={selectedProject.url} />
-          : <ProjectDetail project={selectedProject} />}
-      </main>
+      <>
+        <main className="work-page project-detail-page">
+          {findCaseStudy(selectedProject.url)
+            ? <CaseStudy study={findCaseStudy(selectedProject.url)} url={selectedProject.url} />
+            : <ProjectDetail project={selectedProject} />}
+        </main>
+        <Analytics />
+      </>
     );
   }
 
   return (
-    <main className="page">
-      <Header />
-      <div className="page-content homepage-section-stack flex flex-col">
-        <Work />
-        <Writing />
-        {SHOW_EXPERIMENTS && <Experiments />}
-        <section className="homepage-doodle" aria-labelledby="homepage-doodle-heading">
-          <div className="homepage-writing-header">
-            <h2 id="homepage-doodle-heading">leave me a doodle</h2>
-          </div>
-          <DoodleBoard />
-        </section>
-        <Footer />
-      </div>
-    </main>
+    <>
+      <main className="page">
+        <Header />
+        <div className="page-content homepage-section-stack flex flex-col">
+          <Work />
+          <Writing />
+          {SHOW_EXPERIMENTS && <Experiments />}
+          <section className="homepage-doodle" aria-labelledby="homepage-doodle-heading">
+            <div className="homepage-writing-header">
+              <h2 id="homepage-doodle-heading">leave me a doodle</h2>
+            </div>
+            <DoodleBoard />
+          </section>
+          <Footer />
+        </div>
+      </main>
+      <Analytics />
+    </>
   );
 }
