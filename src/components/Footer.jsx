@@ -4,11 +4,14 @@ import {
   LinkedinLogo,
   Moon,
   SunDim,
+  TreeEvergreen,
   XLogo,
 } from "@phosphor-icons/react";
+import { loadChristmasArt } from "../christmas/layout.js";
 import { profile } from "../data.js";
-import { useTheme } from "../theme.js";
-import { useEffect, useState } from "react";
+import { goTo } from "../router.js";
+import { saveMode, showMode, useTheme } from "../theme.js";
+import { useEffect, useRef, useState } from "react";
 
 const projectLinks = [
   { label: "Behance", href: profile.behanceUrl, icon: BehanceLogo },
@@ -59,19 +62,59 @@ export function ProjectDetailFooter() {
   );
 }
 
+const ART_WAIT_MS = 2500; // on a slow connection, open the scene without waiting longer
+
+// Leave Christmas for the saved mode. Its home page has its own address, other pages just change colour.
+function showSavedMode() {
+  if (/^\/christmas\/?$/.test(window.location.pathname)) goTo("/", { keepFooter: true });
+  else showMode();
+}
+
+// The third theme. It lives at /christmas, with the scene at the top (ChristmasScene.jsx).
+function ChristmasToggle({ isOn }) {
+  const isLoading = useRef(false);
+
+  async function toggle() {
+    if (isOn) return showSavedMode();
+    if (isLoading.current) return;
+    isLoading.current = true;
+    await Promise.race([loadChristmasArt(), new Promise((done) => { setTimeout(done, ART_WAIT_MS); })]);
+    isLoading.current = false;
+    goTo("/christmas");
+  }
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle christmas-toggle"
+      aria-label="Christmas theme"
+      aria-pressed={isOn}
+      onPointerEnter={loadChristmasArt}
+      onFocus={loadChristmasArt}
+      onClick={toggle}
+    >
+      <TreeEvergreen size={20} weight={isOn ? "fill" : "regular"} aria-hidden="true" />
+    </button>
+  );
+}
+
 export default function Footer() {
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const theme = useTheme();
+  const isDark = theme !== "light";
   const Icon = isDark ? Moon : SunDim;
 
   return (
     <footer className="site-footer">
       <small className="site-footer-copy">© 2026 Angelica Singh</small>
+      <ChristmasToggle isOn={theme === "christmas"} />
       <button
         type="button"
         className="theme-toggle"
         aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-        onClick={toggleTheme}
+        onClick={() => {
+          saveMode(isDark ? "light" : "dark");
+          showSavedMode();
+        }}
       >
         <Icon size={20} aria-hidden="true" />
       </button>

@@ -1,3 +1,4 @@
+import ChristmasScene from "./components/ChristmasScene.jsx";
 import Header from "./components/Header.jsx";
 import Work from "./components/Work.jsx";
 import Writing, { WritingArchive } from "./components/Writing.jsx";
@@ -52,6 +53,7 @@ export default function App() {
 
   return (
     <main className="page">
+      <ChristmasScene />
       <Header />
       <div className="page-content homepage-section-stack flex flex-col">
         <Work />

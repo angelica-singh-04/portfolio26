@@ -8,7 +8,7 @@ const HOVER_GAP_MS = 180; // the least time between two hover sounds
 const FADE = 0.012; // seconds: hover sounds start softly, and end softly when the next one starts
 
 // Whole rows count as one thing, including the links and cards in them.
-const ROWS = ".experience-item, .awards-row, .art-word, .work-gallery-card";
+const ROWS = ".experience-item, .awards-row, .art-word, .work-gallery-card, .xmas-star";
 const CONTROLS = 'a[href], button:not(:disabled, [aria-disabled="true"])';
 // Clickable, but not a link or a button
 const ALSO_CLICKABLE = ".art-card, .testimonial-stack, .cs-zoom-view";

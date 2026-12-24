@@ -26,7 +26,12 @@
     <script>
       // Apply the saved theme before anything is drawn, so dark mode never flashes white.
       try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+        // Christmas is on at /christmas and on the pages visited from there, never on the normal home page.
+        const path = location.pathname;
+        const isChristmas = /^\/christmas\/?$/.test(path) || (path !== "/" && sessionStorage.getItem("christmas") === "on");
+        sessionStorage[isChristmas ? "setItem" : "removeItem"]("christmas", "on");
+        if (isChristmas) document.documentElement.dataset.season = "christmas";
+        if (isChristmas || localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
   </head>
