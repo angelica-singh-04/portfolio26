@@ -168,6 +168,7 @@
   --line-fff: #111111;
   --surface-button: rgba(32, 32, 32, .92);
   --surface-tab: #303030;
+  --tool-line: #6b6b6b; /* the drawing tools on the doodle board */
   --art-frame: #2b2b2b;
 }
 
@@ -232,7 +233,7 @@ body::-webkit-scrollbar { display: none; }
   width: 100%;
 }
 .hero-top {
-  --bar-space: 34px; /* room above the name; leaves space for the icon tooltips */
+  --bar-space: 4px; /* room above the name; leaves space for the icon tooltips */
   align-items: flex-start;
   display: flex;
   justify-content: space-between;
@@ -1968,7 +1969,7 @@ div.work-gallery-card { cursor: default; }
   fill: var(--surface-fff);
   height: 110px;
   overflow: visible;
-  stroke: var(--text-222);
+  stroke: var(--tool-line, var(--text-222));
   stroke-linejoin: round;
   stroke-width: 1.2;
   transform: translateY(26px);
@@ -2995,3 +2996,136 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 .theme-toggle svg { transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
 @media (hover: hover) { .theme-toggle:hover svg { transform: rotate(30deg); } }
 @media (prefers-reduced-motion: reduce) { .theme-toggle svg { transition: none; } }
+.christmas-toggle { margin-left: auto; margin-right: 10px; }
+.christmas-toggle[aria-pressed="true"], .christmas-toggle[aria-pressed="true"]:hover { color: #e3bd52; }
+@media (hover: hover) { .christmas-toggle:hover svg { transform: rotate(-8deg) scale(1.08); } }
+
+/* ============================================================
+   CHRISTMAS THEME (at /christmas, see src/christmas)
+   ============================================================ */
+/* A black page, so the edges of the night sky disappear into it */
+:root[data-season="christmas"] { --background: #000; --line-fff: #000; }
+
+/* The night above the home page header: a small banner over the text column.
+   Drawings are placed in scene units; --u is one unit. */
+.xmas {
+  --height: 226px;
+  --u: calc(var(--height) / 835);
+  height: var(--height);
+  margin: calc(-1 * var(--page-padding-top)) calc(-1 * var(--page-gutter)) 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: relative;
+  user-select: none;
+}
+/* The left, right and bottom edges melt into the page. The elf flies in front of this. */
+.xmas-edges {
+  --half: color-mix(in srgb, var(--background) 50%, transparent);
+  background:
+    linear-gradient(to right, var(--background) 2%, var(--half) 7%, transparent 16%, transparent 84%, var(--half) 93%, var(--background) 98%),
+    linear-gradient(transparent 62%, var(--half) 84%, var(--background) 98%);
+  inset: 0 -1px -1px;
+  position: absolute;
+}
+/* The forest alone fades much further in, so it grows out of the dark instead of ending at
+   an edge: the outer trees get fainter one by one, and the ground sinks away in a curve.
+   Painted in the black of the page, behind the stars, which keep their brightness. */
+.xmas-forest { inset: 0; position: absolute; }
+.xmas-forest::after {
+  background:
+    linear-gradient(to right,
+      #000 2%, rgb(0 0 0 / .84) 8%, rgb(0 0 0 / .5) 15%, rgb(0 0 0 / .16) 22%, transparent 30%,
+      transparent 70%, rgb(0 0 0 / .16) 78%, rgb(0 0 0 / .5) 85%, rgb(0 0 0 / .84) 92%, #000 98%),
+    radial-gradient(ellipse 80% 72% at 50% 27%,
+      transparent 46%, rgb(0 0 0 / .2) 55%, rgb(0 0 0 / .56) 66%, rgb(0 0 0 / .86) 77%, #000 88%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+/* The header moves up over the dark ground of the banner, so its own backdrop waits until
+   the banner has scrolled away. */
+.xmas + .hero-top { margin-top: calc(-1 * var(--bar-space) - 34px); }
+.xmas + .hero-top::before { transition: opacity 200ms ease; }
+.xmas:not(.is-away) + .hero-top::before { opacity: 0; }
+.xmas-layer {
+  height: 0;
+  left: 50%;
+  opacity: 0;
+  position: absolute;
+  top: calc(71 * var(--u));
+  transform: translate3d(calc(var(--drift-x, 0) * var(--depth) * 1.5 * var(--u)), calc(var(--drift-y, 0) * var(--depth) * .8 * var(--u)), 0);
+  transition: opacity 600ms ease, transform 1400ms cubic-bezier(.2, .7, .2, 1);
+  width: 0;
+}
+.xmas[data-ready="true"] .xmas-layer { opacity: 1; }
+.xmas-art, .xmas-light {
+  height: calc(var(--h) * var(--u));
+  left: calc(var(--x) * var(--u));
+  max-width: none;
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+
+/* The light of the star: it spreads from the middle, tree by tree. */
+.xmas-lit { opacity: 0; }
+.xmas[data-lit="true"] .xmas-lit { opacity: var(--light); transition: opacity 550ms ease-out var(--wait); }
+/* The main tree bounces on its foot when the star lands (story.js). */
+.xmas-main { inset: 0; position: absolute; transform-origin: 0 calc(764 * var(--u)); }
+
+/* The night sky */
+.xmas-stars { animation: xmas-twinkle var(--time) ease-in-out var(--delay) infinite alternate; }
+@keyframes xmas-twinkle { from { opacity: .5; } to { opacity: 1; } }
+
+/* Small lights from the star */
+.xmas-light { background: #ffdf7e; border-radius: 50%; will-change: transform, opacity; }
+.xmas-light.is-sparkle {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+/* The star and the elf move in boxes of 100 units, so 1% is one unit (story.js) */
+.xmas-star-place { left: calc(var(--x) * var(--u)); position: absolute; top: calc(var(--y) * var(--u)); }
+.xmas-mover {
+  height: calc(100 * var(--u));
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform-origin: 0 0;
+  width: calc(100 * var(--u));
+}
+.xmas-elf { transform-origin: 70% -20%; will-change: transform; }
+.xmas-star .xmas-art { pointer-events: auto; }
+.xmas-glow { opacity: .7; }
+.xmas-glow i {
+  animation: xmas-breathe 4.5s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side, rgba(255, 214, 107, .4), rgba(250, 202, 92, .2) 28%, rgba(244, 190, 78, .07) 56%, rgba(244, 190, 78, .02) 78%, transparent);
+  height: 440%;
+  left: -220%;
+  position: absolute;
+  top: -220%;
+  width: 440%;
+}
+@keyframes xmas-breathe { from { opacity: .75; } to { opacity: 1; } }
+/* Before the elf arrives: a bare tree */
+.xmas[data-stage="waiting"] .xmas-star-place { opacity: 0; }
+
+/* The elf's own little movements */
+.xmas-joint { inset: 0; position: absolute; }
+.xmas-leg { animation: xmas-kick 420ms ease-in-out infinite alternate; }
+.xmas-shin { animation: xmas-shin 420ms ease-in-out -170ms infinite alternate; }
+.xmas-leg.is-far { animation-delay: -420ms; }
+.xmas-leg.is-far .xmas-shin { animation-delay: -590ms; }
+.xmas-leg.is-far .xmas-art { filter: brightness(.62); }
+.xmas-tail { animation: xmas-tail 480ms ease-in-out infinite alternate; }
+.xmas-head { animation: xmas-nod 900ms ease-in-out infinite alternate; }
+@keyframes xmas-kick { from { transform: rotate(-9deg); } to { transform: rotate(7deg); } }
+@keyframes xmas-shin { from { transform: rotate(-15deg); } to { transform: rotate(9deg); } }
+@keyframes xmas-tail { from { transform: rotate(-7deg) skewY(4deg); } to { transform: rotate(8deg) skewY(-5deg); } }
+@keyframes xmas-nod { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+
+.xmas.is-away * { animation-play-state: paused; }
+@media (max-width: 480px) { .xmas .is-wide { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .xmas * { animation: none !important; transition: none !important; }
+}

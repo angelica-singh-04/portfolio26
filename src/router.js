@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { projects } from "./data.js";
+import { followPath, getTheme } from "./theme.js";
 
 // Moves between the site's own pages without reloading, so the old page can fade
 // smoothly into the new one. Plain <a href="/about"> links work as they are.
@@ -19,7 +20,7 @@ export const findProject = (path) =>
   projects.find((project) => project.url === (projectRouteAliases[path] || path));
 
 const isPage = (path) =>
-  ["/", "/about", "/writing", "/work"].includes(path) || Boolean(findProject(path));
+  ["/", "/christmas", "/about", "/writing", "/work"].includes(path) || Boolean(findProject(path));
 
 // ---------- Scroll position of every visited page, for back and forward ----------
 function readPositions() {
@@ -44,6 +45,11 @@ function visibleImagesReady() {
   ]);
 }
 
+// Opens a page from code, with a plain cross-fade. `keepFooter` leaves the footer where it is
+// on the screen, instead of starting at the top.
+let openPage = () => {};
+export const goTo = (path, options) => openPage(path, options);
+
 export function usePath() {
   const [path, setPath] = useState(() => cleanPath(window.location.pathname));
 
@@ -59,13 +65,19 @@ export function usePath() {
     let running = null; // the fade in progress, if any
     let interrupted = false; // the button went down during a fade
 
-    function show(nextPath, top, animate) {
+    function show(nextPath, top, animate, { isThemeSwitch = false, keepFooter = false } = {}) {
+      const root = document.documentElement;
       const render = () => {
-        flushSync(() => setPath(nextPath));
-        window.scrollTo({ top, behavior: "instant" });
+        const fromBottom = root.scrollHeight - window.scrollY;
+        flushSync(() => {
+          followPath(nextPath);
+          setPath(nextPath);
+        });
+        window.scrollTo({ top: keepFooter ? root.scrollHeight - fromBottom : top, behavior: "instant" });
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!animate || reduceMotion || !document.startViewTransition) return render();
+      root.classList.toggle("theme-switching", isThemeSwitch);
       const transition = document.startViewTransition(() => {
         clearTimeout(giveUp);
         render();
@@ -75,8 +87,19 @@ export function usePath() {
       const giveUp = setTimeout(() => transition.skipTransition(), START_LIMIT_MS);
       transition.ready.catch(() => {}); // skipped transitions are fine
       running = transition;
-      transition.finished.finally(() => { if (running === transition) running = null; });
+      transition.finished.finally(() => {
+        if (running !== transition) return;
+        running = null;
+        root.classList.remove("theme-switching");
+      });
     }
+
+    openPage = (nextPath, { keepFooter } = {}) => {
+      savePosition(key);
+      key = newKey();
+      window.history.pushState({ key }, "", nextPath);
+      show(nextPath, 0, true, { isThemeSwitch: true, keepFooter });
+    };
 
     // Browsers ignore clicks during a fade. End it at once and pass the click on
     // to whatever is under the pointer, so quick visitors never have to wait.
@@ -97,6 +120,8 @@ export function usePath() {
       const link = event.target.closest?.("a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href);
+      // "Go home" leads back to the Christmas home page while that theme is on.
+      if (url.origin === window.location.origin && url.pathname === "/" && getTheme() === "christmas") url.pathname = "/christmas";
       const nextPath = cleanPath(url.pathname);
       if (url.origin !== window.location.origin || url.hash || !isPage(nextPath)) return;
 

@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/christmas", "destination": "/" },
     { "source": "/about", "destination": "/" },
     { "source": "/writing", "destination": "/" },
     { "source": "/work", "destination": "/" },

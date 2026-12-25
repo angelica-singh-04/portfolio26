@@ -1,14 +1,14 @@
 // A soft tick when something clickable is clicked, and an even softer one when the mouse reaches something
 // that reacts to it.
 const CLICK_VOLUME = 0.1; // 0 is silent, 1 is as loud as the file itself
-const HOVER_VOLUME = 0.1; // this file is very quiet, so it still ends up softer than the click
+const HOVER_VOLUME = 0.4; // this file is very quiet, so it still ends up softer than the click
 const SILENT_START = 0.026; // seconds of silence at the start of both files, skipped
 const SETTLE_MS = 70; // the mouse has to stay this long, so things it only passes stay silent
 const HOVER_GAP_MS = 180; // the least time between two hover sounds
 const FADE = 0.012; // seconds: hover sounds start softly, and end softly when the next one starts
 
 // Whole rows count as one thing, including the links and cards in them.
-const ROWS = ".experience-item, .awards-row, .art-word, .work-gallery-card";
+const ROWS = ".experience-item, .awards-row, .art-word, .work-gallery-card, .xmas-star";
 const CONTROLS = 'a[href], button:not(:disabled, [aria-disabled="true"])';
 // Clickable, but not a link or a button
 const ALSO_CLICKABLE = ".art-card, .testimonial-stack, .cs-zoom-view";
