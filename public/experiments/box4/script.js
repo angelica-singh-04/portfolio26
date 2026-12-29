@@ -55,41 +55,6 @@ function showMessage(message) {
   }, 2300);
 }
 
-// Small synthesized UI sounds. No audio files or sound toggle are needed.
-let audioContext = null;
-function playSound(type = "click") {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    if (!audioContext) audioContext = new AudioContextClass();
-    if (audioContext.state === "suspended") audioContext.resume();
-
-    const sounds = {
-      click: [520, 0.045, "sine"],
-      switch: [680, 0.075, "sine"],
-      open: [740, 0.11, "triangle"],
-      add: [820, 0.09, "sine"],
-      remove: [390, 0.07, "sine"],
-      success: [920, 0.16, "sine"]
-    };
-    const [frequency, duration, wave] = sounds[type] || sounds.click;
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const now = audioContext.currentTime;
-    oscillator.type = wave;
-    oscillator.frequency.setValueAtTime(frequency, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration + 0.015);
-  } catch (error) {
-    // Sound is optional; the component still works if audio is unavailable.
-  }
-}
-
 // Keep the textarea height matched to its content, animating between heights.
 // The card itself has height:auto, so it simply follows the content every frame.
 let promptAnimation = null;
@@ -320,7 +285,6 @@ function removeAttachment(id) {
   releaseUrl(removed);
   renderAttachments();
   updateSendButton();
-  playSound("remove");
 }
 
 // Move an attachment to another position.
@@ -331,12 +295,10 @@ function moveAttachment(fromId, toId) {
   const [movedItem] = attachments.splice(fromIndex, 1);
   attachments.splice(toIndex, 0, movedItem);
   renderAttachments();
-  playSound("click");
 }
 
 // Open the image preview overlay (waits for the image so the card doesn't pop).
 async function openPreview(url) {
-  playSound("click");
   const modal = document.getElementById("previewModal");
   const previewImage = document.getElementById("previewImage");
   previewImage.src = url;
@@ -359,7 +321,6 @@ function closePreview() {
 
 // Open the native file picker.
 function openFilePicker() {
-  playSound("click");
   if (attachments.length >= MAX_ATTACHMENTS) {
     showMessage("You can attach up to 8 images.");
     return;
@@ -385,7 +346,6 @@ function addFiles(fileList) {
   if (filesToAdd.length > 0) {
     renderAttachments();
     updateSendButton();
-    playSound("add");
     showMessage(filesToAdd.length + " image" + (filesToAdd.length === 1 ? "" : "s") + " added");
   }
 
@@ -398,7 +358,7 @@ function addFiles(fileList) {
 }
 
 // Switch between Image and Text modes.
-function setMode(mode, shouldPlaySound = true) {
+function setMode(mode) {
   selectedMode = mode;
 
   document.querySelectorAll(".mode-button").forEach((button) => {
@@ -409,8 +369,6 @@ function setMode(mode, shouldPlaySound = true) {
 
   const indicator = document.getElementById("modeIndicator");
   indicator.style.transform = mode === "text" ? "translateX(100%)" : "translateX(0)";
-
-  if (shouldPlaySound) playSound("switch");
 }
 
 // Open or close the suggestion chips (the row animates open via CSS).
@@ -424,7 +382,6 @@ function setSuggestions(open) {
 function toggleSuggestions() {
   const isOpening = !suggestionsWrap.classList.contains("open");
   setSuggestions(isOpening);
-  playSound(isOpening ? "open" : "click");
 }
 
 // Add the selected suggestion to the prompt.
@@ -439,7 +396,6 @@ function addSuggestion(text) {
   resizePrompt();
   updateSendButton();
   promptInput.focus();
-  playSound("add");
 }
 
 // Clear the prompt and attachments.
@@ -453,7 +409,6 @@ function clearComposer() {
   updateSendButton();
   resizePrompt();
   setSuggestions(false);
-  playSound("remove");
 }
 
 // Demo send: switch to the green Sent state. The button stays enabled, and
@@ -463,7 +418,6 @@ function sendPrompt() {
   isSent = true;
   renderSendState();
   updateSendButton();
-  playSound("success");
 }
 
 // Try browser speech recognition for voice input.
@@ -562,7 +516,7 @@ composer.addEventListener("drop", (event) => {
 
 // Keep the component's selected mode and indicator aligned after resizing.
 window.addEventListener("resize", () => {
-  setMode(selectedMode, false);
+  setMode(selectedMode);
 });
 
 // Start the component in the same state as the supplied default design.

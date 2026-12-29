@@ -23,14 +23,17 @@ const waveformEl = $("custom-audio-wave");
 // ---------- 3. STATE ----------
 const audio = new Audio();
 audio.preload = "auto";
+audio.muted = location.protocol === "file:";   // opened as a file, it would play directly to the speakers
 let trackIndex = 0;
 let isPlaying = false;       // what the user wants (play / pause)
 let shuffleOn = false;
 let isDragging = false;
 let loadToken = 0;           // protects against fast repeated Next/Prev clicks
 
-// ---------- 4. AUDIO ENGINE (Web Audio API) ----------
-let ctx, fader, analyser, sfxGain;
+// ---------- 4. SILENT AUDIO ENGINE (Web Audio API) ----------
+// Tracks are only read to drive the timer and the waveform. Nothing is connected to the
+// speakers (ctx.destination), so the player makes no sound.
+let ctx, fader, analyser;
 const canAnalyse = location.protocol !== "file:";   // browsers silence analysed audio on file:// (see README)
 
 function ensureAudio() {
@@ -43,11 +46,7 @@ function ensureAudio() {
     if (canAnalyse) {
       ctx.createMediaElementSource(audio).connect(fader);
       fader.connect(analyser);
-      analyser.connect(ctx.destination);
     }
-    sfxGain = ctx.createGain();
-    sfxGain.gain.value = 0.5;
-    sfxGain.connect(ctx.destination);
   }
   if (ctx.state === "suspended") ctx.resume();
 }
@@ -59,29 +58,6 @@ function fadeTo(value, seconds) {
   fader.gain.linearRampToValueAtTime(value, now + seconds);
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// ---------- 5. SOUND EFFECTS (tiny synthesised clicks, no files needed) ----------
-function blip(freq, length = 0.05, volume = 0.07, delay = 0, slideTo = freq, type = "triangle") {
-  if (!ctx) return;
-  const t = ctx.currentTime + delay, osc = ctx.createOscillator(), g = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, t);
-  osc.frequency.exponentialRampToValueAtTime(slideTo, t + length);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(volume, t + 0.004);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-  osc.connect(g).connect(sfxGain);
-  osc.start(t); osc.stop(t + length + 0.02);
-}
-const SFX = {
-  play:    () => { blip(520, .06, .07, 0, 760); },
-  pause:   () => { blip(620, .06, .07, 0, 380); },
-  next:    () => { blip(700, .04, .06); blip(940, .05, .05, .045); },
-  prev:    () => { blip(940, .04, .06); blip(700, .05, .05, .045); },
-  replay:  () => { blip(560, .04, .06); blip(560, .04, .06, .07); },
-  shuffleOn:  () => { blip(600, .05, .06); blip(900, .06, .05, .06); },
-  shuffleOff: () => { blip(900, .05, .06); blip(600, .06, .05, .06); },
-};
 
 // ---------- 6. TRACK LOADING ----------
 const formatTime = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
@@ -141,12 +117,10 @@ function setPlayingUI(playing) {
 async function togglePlay() {
   ensureAudio();
   if (!isPlaying) {
-    SFX.play();
     setPlayingUI(true);
     try { fader && (fader.gain.value = 0); await audio.play(); fadeTo(1, 0.15); }
     catch (e) { setPlayingUI(false); }
   } else {
-    SFX.pause();
     setPlayingUI(false);
     fadeTo(0, 0.1);
     await wait(110);
@@ -154,17 +128,16 @@ async function togglePlay() {
   }
 }
 playBtn.addEventListener("click", togglePlay);
-nextBtn.addEventListener("click", () => { ensureAudio(); SFX.next(); loadTrack(nextIndex()); });
-prevBtn.addEventListener("click", () => { ensureAudio(); SFX.prev(); loadTrack(prevIndex()); });
+nextBtn.addEventListener("click", () => { ensureAudio(); loadTrack(nextIndex()); });
+prevBtn.addEventListener("click", () => { ensureAudio(); loadTrack(prevIndex()); });
 replayBtn.addEventListener("click", () => {
-  ensureAudio(); SFX.replay();
+  ensureAudio();
   audio.currentTime = 0;                          // keeps playing if it was playing
 });
 shuffleBtn.addEventListener("click", () => {
   ensureAudio();
   shuffleOn = !shuffleOn;
   shuffleBtn.setAttribute("aria-pressed", String(shuffleOn));
-  (shuffleOn ? SFX.shuffleOn : SFX.shuffleOff)();
 });
 audio.addEventListener("ended", () => loadTrack(nextIndex()));
 

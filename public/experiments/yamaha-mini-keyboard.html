@@ -96,54 +96,8 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden;font
 (()=>{
 const $=(t,c,p,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.style.cssText=s;(p||document.body).appendChild(e);return e};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-/* ================= AUDIO ENGINE ================= */
+/* ================= STATE (the keyboard is silent) ================= */
 const P={vrate:5.2,vol:.7,tone:.6,rev:.3,sus:.5,rel:.35,pitch:.5,mod:0,oct:0,pedal:false};
-const Synth={ctx:null,voices:new Map(),
- init(){ if(this.ctx){ if(this.ctx.state==='suspended')this.ctx.resume(); return; }
-  const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
-  const c=this.ctx=new AC();
-  this.master=c.createGain(); this.comp=c.createDynamicsCompressor();
-  this.comp.threshold.value=-14;this.comp.ratio.value=4;
-  this.bus=c.createGain(); this.dry=c.createGain(); this.wet=c.createGain();
-  this.conv=c.createConvolver(); this.conv.buffer=this.impulse(2.4,2.8);
-  this.bus.connect(this.dry);this.bus.connect(this.conv);this.conv.connect(this.wet);
-  this.dry.connect(this.master);this.wet.connect(this.master);
-  this.master.connect(this.comp);this.comp.connect(c.destination);
-  this.apply(); },
- impulse(sec,decay){const c=this.ctx,n=c.sampleRate*sec|0,b=c.createBuffer(2,n,c.sampleRate);
-  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b},
- apply(){ if(!this.ctx)return; const t=this.ctx.currentTime;
-  this.master.gain.setTargetAtTime(P.vol*P.vol*1.1,t,.02);
-  this.wet.gain.setTargetAtTime(P.rev*.9,t,.05); this.dry.gain.setTargetAtTime(1-P.rev*.35,t,.05); },
- freq(m){return 440*Math.pow(2,(m-69+12*P.oct)/12)*Math.pow(2,((P.pitch-.5)*200)/1200)},
- on(id,midi){ this.init(); const c=this.ctx; if(!c||this.voices.has(id))return; const t=c.currentTime,f=this.freq(midi);
-  const out=c.createGain(), lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=.7;
-  const hi=1500+P.tone*7500+f, lo=500+P.tone*1200+f*.5;
-  lp.frequency.setValueAtTime(hi,t); lp.frequency.setTargetAtTime(lo,t+.01,.6);
-  const peak=.28*(1.15-Math.min(midi-48,36)/90);
-  const tc=.35+P.sus*3.2, floor=P.sus*.22*peak;
-  out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(peak,t+.006);          // Attack
-  out.gain.setTargetAtTime(floor,t+.006,tc*.45);                                        // Decay -> Sustain
-  const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=P.vrate; lg.gain.value=P.mod*35; lfo.connect(lg); lfo.start(t);
-  const oscs=[lfo];
-  [[1,1],[2,.5],[3,.28],[4,.17],[5,.1],[6,.06],[7,.03]].forEach(([n,a],i)=>{
-   [-3,3].forEach(d=>{ if(i>2&&d>0)return; const o=c.createOscillator(),g=c.createGain();
-    o.type=i===0?'triangle':'sine'; o.frequency.value=f*n*(1+.00035*n*n); o.detune.value=d*(i?.6:1);
-    g.gain.value=a*(i>2?1:.5)*(i?1:1.2); lg.connect(o.detune); o.connect(g);g.connect(lp);o.start(t);oscs.push(o)});
-  });
-  const nz=c.createBufferSource(), nb=c.createBuffer(1,2205,c.sampleRate), d=nb.getChannelData(0); // hammer thump
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
-  nz.buffer=nb; const ng=c.createGain(); ng.gain.value=.07; nz.connect(ng); ng.connect(lp); nz.start(t);
-  lp.connect(out); out.connect(this.bus);
-  this.voices.set(id,{out,oscs,held:true,pedal:false,lp}); },
- off(id,force){ const v=this.voices.get(id); if(!v)return; v.held=false;
-  if(P.pedal&&!force){v.pedal=true;return}
-  const c=this.ctx,t=c.currentTime,r=.06+P.rel*1.1; v.out.gain.cancelScheduledValues(t);
-  v.out.gain.setValueAtTime(v.out.gain.value,t); v.out.gain.setTargetAtTime(0,t,r/3.5);
-  const end=t+r*2.2+.1; v.oscs.forEach(o=>{try{o.stop(end)}catch(e){}});
-  setTimeout(()=>{try{v.out.disconnect()}catch(e){}},(r*2.2+.3)*1000); this.voices.delete(id); },
- pedalUp(){ this.voices.forEach((v,id)=>{ if(v.pedal&&!v.held)this.off(id,true)}) }
-};
 /* ================= KEYBOARD (13 white keys, top = high) ================= */
 const bed=document.getElementById('bed');
 const WH=62.5; // white-key pitch
@@ -151,8 +105,8 @@ const whites=[64,65,67,69,71,72,74,76,77,79,81,83,84]; // E3 .. C5 (bottom -> to
 const wkeys='asdfghjkl;\'zx'.split(''), bkeys='wertyuop'.split('');
 const blackAfter=[1,2,3,5,6,8,9,10]; // black sits between white i and i+1 (counting from bottom)
 const keyEls=new Map(), keyMap={};
-const press=(id,el,midi)=>{Synth.on(id,midi);el.classList.add('dn');act(1)};
-const release=(id,el)=>{Synth.off(id);el.classList.remove('dn');act(-1)};
+const press=(id,el,midi)=>{el.classList.add('dn');act(1)};
+const release=(id,el)=>{el.classList.remove('dn');act(-1)};
 function bindPointer(el,id,midi){
  const dn=e=>{e.preventDefault();try{el.releasePointerCapture(e.pointerId)}catch(_){ } press(id,el,midi)};
  el.addEventListener('pointerdown',dn);
@@ -180,15 +134,15 @@ function updateLeds(){
  const o=(n,b)=>leds[n].classList.toggle('on',!!b);
  o('pw',P.vol>.02);o('rv',P.rev>.03);o('tn',P.tone>.5);o('su',P.sus>.5);o('rl',P.rel>.5);o('act',count>0||P.pedal);}
 function act(d){count=Math.max(0,count+d);updateLeds()}
-function setPedal(b){P.pedal=b;slot.classList.toggle('on',b);if(!b)Synth.pedalUp();updateLeds()}
-slot.addEventListener('pointerdown',e=>{e.preventDefault();Synth.init();setPedal(!P.pedal)});
+function setPedal(b){P.pedal=b;slot.classList.toggle('on',b);updateLeds()}
+slot.addEventListener('pointerdown',e=>{e.preventDefault();setPedal(!P.pedal)});
 function knob(key,x,y,init){
  const el=$('div','knob',ctl,`left:${x}px;top:${y}px`);$('div','cap',el);
  let v=init,sy,sv,drag=false;
  const draw=()=>{el.style.transform=`rotate(${-135+v*270}deg)`};
- const set=nv=>{v=clamp(nv,0,1);draw();P[key]=v;Synth.apply();updateLeds()};
+ const set=nv=>{v=clamp(nv,0,1);draw();P[key]=v;updateLeds()};
  draw();P[key]=init;
- el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);sy=e.clientY;sv=v;drag=true;Synth.init()});
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);sy=e.clientY;sv=v;drag=true;});
  el.addEventListener('pointermove',e=>{if(drag)set(sv+(sy-e.clientY)/(140*scale))});
  ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>{drag=false}));
  el.addEventListener('wheel',e=>{e.preventDefault();set(v-Math.sign(e.deltaY)*.04)},{passive:false});
@@ -199,7 +153,7 @@ function slider(x,top,init,onChange,steps){
  const R=96-20;let v=init;
  const draw=()=>{h.style.top=(1-v)*R+'px'};draw();
  let drag=false,sy,sv;
- h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);drag=true;sy=e.clientY;sv=v;Synth.init()});
+ h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);drag=true;sy=e.clientY;sv=v;});
  h.addEventListener('pointermove',e=>{if(!drag)return;let n=clamp(sv+(sy-e.clientY)/(R*scale),0,1);
   if(steps)n=Math.round(n*(steps-1))/(steps-1);v=n;draw();onChange(n)});
  ['pointerup','pointercancel'].forEach(n=>h.addEventListener(n,()=>{drag=false}));
@@ -223,7 +177,6 @@ slider(132,950,0,n=>{P.vrate=3+n*6},0);
 function fitAll(){scale=Math.min(innerHeight*.94/1235,innerWidth*.96/403);
  fit.style.width=403*scale+'px';fit.style.height=1235*scale+'px';kbEl.style.transform=`scale(${scale})`}
 addEventListener('resize',fitAll);fitAll();
-document.addEventListener('pointerdown',()=>Synth.init(),{once:true});
 updateLeds();
 })();
 </script>

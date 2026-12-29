@@ -1,6 +1,6 @@
 # Retro Music Player
 
-A working music player built with plain HTML, CSS and JavaScript, based on the Figma frame "radio" (399 × 296).
+A silent music player interface built with plain HTML, CSS and JavaScript, based on the Figma frame "radio" (399 × 296).
 
 ## Run it
 Browsers only let the audio visualizer read sound when the page is served from a web address, not opened as a file.
@@ -8,7 +8,7 @@ Browsers only let the audio visualizer read sound when the page is served from a
 2. Run `python3 -m http.server 8000` (or `npx serve`).
 3. Open http://localhost:8000 and press the big round Play button.
 
-If you double-click `index.html` instead, the music still plays, but the waveform visualizer stays at its quiet resting line (browser security rule for `file://`). VS Code's "Live Server" extension also works.
+If you double-click `index.html` instead, the player still runs, but the waveform visualizer stays at its quiet resting line (browser security rule for `file://`). VS Code's "Live Server" extension also works.
 
 ## Change songs or artwork
 Open `script.js` and edit the `PLAYLIST` list at the top. Each entry has a title, artist, audio file and cover image:
@@ -24,5 +24,6 @@ Open `style.css`. Colours and radii are at the top under `:root`. All sizes use 
 - `assets/art/` six generated cover images
 
 ## Notes
+- The player makes no sound. The tracks only drive the timer and the waveform.
 - The Power button intentionally does nothing.
 - Font: Inter loads from Google Fonts (needs internet); a system font is used offline.

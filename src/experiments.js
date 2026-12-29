@@ -106,7 +106,7 @@ export const experiments = [
     order: 6,
     visible: true,
     title: "CD Turntable",
-    description: "An interactive turntable with draggable CDs and looping music.",
+    description: "An interactive turntable with draggable CDs.",
     type: "component",
     src: "/experiments/box3/index.html",
     standaloneUrl: "/experiments/box3/index.html",

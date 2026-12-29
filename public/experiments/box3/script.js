@@ -1,17 +1,17 @@
 /* =========================================================
    CD TURNTABLE – INTERACTION
-   1. Track list (CD image + music file for each CD)
+   1. Track list (CD image for each CD)
    2. Dragging a small CD
-   3. Dropping it on the platter (snap, tonearm, spin, music)
-   4. Spinning + music helpers
+   3. Dropping it on the platter (snap, tonearm, spin)
+   4. Spinning + play/pause button
    ========================================================= */
 
 /* ---------- 1. Tracks: index matches the order of the small CDs ---------- */
 const TRACKS = [
-  { title: "Neon Rain", image: "assets/covers/cd-1.png", audio: "assets/music/neon-rain.mp3" },
-  { title: "Paper Lanterns", image: "assets/covers/cd-2.png", audio: "assets/music/paper-lanterns.mp3" },
-  { title: "Dusk Drive", image: "assets/covers/cd-3.png", audio: "assets/music/dusk-drive.mp3" },
-  { title: "Last Light", image: "assets/covers/cd-4.png", audio: "assets/music/last-light.mp3" },
+  { title: "Neon Rain", image: "assets/covers/cd-1.png" },
+  { title: "Paper Lanterns", image: "assets/covers/cd-2.png" },
+  { title: "Dusk Drive", image: "assets/covers/cd-3.png" },
+  { title: "Last Light", image: "assets/covers/cd-4.png" },
 ];
 
 /* ---------- Settings you can tweak ---------- */
@@ -21,12 +21,9 @@ const SETTINGS = {
   flyDuration: 650,          // ms: CD flying onto the platter
   returnDuration: 450,       // ms: CD flying back if dropped elsewhere
   armSwingDelay: 150,        // ms: wait after landing before the arm moves
-  musicStartDelay: 650,      // ms: after arm starts moving, music fades in
+  spinStartDelay: 650,       // ms: after arm starts moving, the vinyl spins up
   spinSpeed: 150,            // degrees per second while playing
   spinEase: 2.2,             // how fast the vinyl speeds up / slows down
-  musicVolume: 0.8,
-  fadeInMs: 900,
-  fadeOutMs: 600,
   dropZoneExtra: 1.1,        // drop area = platter radius × this
 };
 
@@ -41,22 +38,11 @@ const thumbs = Array.from(document.querySelectorAll(".cd-thumb"));
 /* ---------- State ---------- */
 let activeIndex = -1;       // which CD is on the platter (-1 = none)
 let isPaused = false;
-let playbackRequestId = 0;
 let isBusy = false;         // true while a CD is flying onto the platter
 let spinAngle = 0;
 let spinSpeed = 0;
 let spinTarget = 0;
-let pendingMusicTimer = null;
-const audioPlayers = TRACKS.map((track) => {
-  const audio = new Audio(track.audio);
-  audio.loop = true;
-  audio.preload = "auto";
-  audio.volume = 0;
-  audio.addEventListener("error", () => {
-    console.warn(`Could not load audio for ${track.title}: ${track.audio}`);
-  });
-  return audio;
-});
+let pendingSpinTimer = null;
 
 /* ---------- Small helpers ---------- */
 function cardOrigin() {
@@ -86,7 +72,6 @@ thumbs.forEach((thumb) => {
 
   thumb.addEventListener("pointerdown", (event) => {
     if (isBusy || (event.pointerType === "mouse" && event.button !== 0)) return;
-    if (!isPaused) unlockAudio(audioPlayers[index]);
     pressed = true;
     dragging = false;
     startX = event.clientX;
@@ -204,12 +189,10 @@ async function placeCd(index, ghost, fromPoint, fromScaleOverride) {
   const startScale = fromScaleOverride ||
     thumbs[index].querySelector(".cd-art").getBoundingClientRect().width / ghostSize;
 
-  // If something is already playing: lift the arm, fade the old music, slow the vinyl
-  playbackRequestId += 1;
-  clearTimeout(pendingMusicTimer);
+  // If something is already playing: lift the arm, slow the vinyl
+  clearTimeout(pendingSpinTimer);
   card.classList.remove("is-playing");
   spinTarget = 0;
-  if (activeIndex !== -1) fadeAudio(audioPlayers[activeIndex], 0, SETTINGS.fadeOutMs, true);
 
   // Fly the CD to the platter (hub fades so the platter's spindle takes over)
   const hub = ghost.querySelector(".cd-hub");
@@ -236,77 +219,21 @@ async function placeCd(index, ghost, fromPoint, fromScaleOverride) {
     thumb._clearLift();
   });
   activeIndex = index;
-  prepareAudio(audioPlayers[index]);
   card.classList.add("has-track");
   updatePlaybackToggle();
 
-  // Tonearm swings onto the CD, then music + spin start
+  // Tonearm swings onto the CD, then the spin starts
   setTimeout(() => card.classList.add("is-playing"), SETTINGS.armSwingDelay);
-  pendingMusicTimer = setTimeout(() => {
+  pendingSpinTimer = setTimeout(() => {
     spinTarget = SETTINGS.spinSpeed;
-    if (!isPaused) startAudio(audioPlayers[index]);
-  }, SETTINGS.armSwingDelay + SETTINGS.musicStartDelay);
+  }, SETTINGS.armSwingDelay + SETTINGS.spinStartDelay);
 
   isBusy = false;
 }
 
-/* ---------- 4a. Music helpers ---------- */
-function unlockAudio(audio) {
-  audio.volume = 0;
-  const playPromise = audio.play();
-  if (playPromise) {
-    playPromise.then(() => {
-      audio.pause();
-      audio.currentTime = 0;
-    }).catch(() => {
-      /* The browser may require an explicit play action; normal playback is retried on drop. */
-    });
-  }
-}
-
-function startAudio(audio) {
-  const requestId = ++playbackRequestId;
-  const selectedIndex = activeIndex;
-  audio.currentTime = 0;
-  audio.volume = 0;
-  const playPromise = audio.play();
-  if (playPromise) {
-    playPromise.catch((error) => {
-      if (requestId === playbackRequestId && selectedIndex === activeIndex && !isPaused) {
-        isPaused = true;
-        updatePlaybackToggle();
-      }
-      console.warn("Audio playback could not start.", error);
-    });
-  }
-  fadeAudio(audio, SETTINGS.musicVolume, SETTINGS.fadeInMs, false);
-}
-
-function prepareAudio(audio) {
-  cancelAnimationFrame(audio._fadeFrame);
-  audio.pause();
-  audio.currentTime = 0;
-  audio.volume = 0;
-}
-
-function fadeAudio(audio, toVolume, duration, pauseAtEnd) {
-  cancelAnimationFrame(audio._fadeFrame);
-  const fromVolume = audio.volume;
-  const startTime = performance.now();
-  const step = (now) => {
-    const t = Math.min(1, (now - startTime) / duration);
-    audio.volume = Math.max(0, Math.min(1, fromVolume + (toVolume - fromVolume) * t));
-    if (t < 1) {
-      audio._fadeFrame = requestAnimationFrame(step);
-    } else if (pauseAtEnd) {
-      audio.pause();
-    }
-  };
-  audio._fadeFrame = requestAnimationFrame(step);
-}
-
+/* ---------- 4a. Play/pause button ---------- */
 function updatePlaybackToggle() {
-  const label = isPaused ? "Play music" : "Pause music";
+  const label = isPaused ? "Play" : "Pause";
   playbackToggle.classList.toggle("is-paused", isPaused);
   playbackToggle.setAttribute("aria-label", label);
   playbackToggle.title = label;
@@ -316,34 +243,11 @@ playbackToggle.addEventListener("click", (event) => {
   event.stopPropagation();
   if (activeIndex === -1) return;
 
-  const selectedIndex = activeIndex;
-  const audio = audioPlayers[selectedIndex];
-  clearTimeout(pendingMusicTimer);
-  pendingMusicTimer = null;
+  clearTimeout(pendingSpinTimer);
+  pendingSpinTimer = null;
 
-  if (isPaused) {
-    const requestId = ++playbackRequestId;
-    const playPromise = audio.play();
-    isPaused = false;
-    spinTarget = SETTINGS.spinSpeed;
-    updatePlaybackToggle();
-    if (playPromise) {
-      playPromise.catch((error) => {
-        if (requestId === playbackRequestId && selectedIndex === activeIndex) {
-          isPaused = true;
-          updatePlaybackToggle();
-        }
-        console.warn("Audio playback could not resume.", error);
-      });
-    }
-    fadeAudio(audio, SETTINGS.musicVolume, SETTINGS.fadeInMs, false);
-    return;
-  }
-
-  playbackRequestId += 1;
-  cancelAnimationFrame(audio._fadeFrame);
-  audio.pause();
-  isPaused = true;
+  isPaused = !isPaused;
+  if (!isPaused) spinTarget = SETTINGS.spinSpeed;
   updatePlaybackToggle();
 });
 

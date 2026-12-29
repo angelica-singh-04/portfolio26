@@ -18,7 +18,6 @@ A small responsive prompt-composer component built with plain HTML, CSS and Java
 - The textarea, attachment row and suggestion row each animate their own height, so the card grows and shrinks smoothly with its content.
 - Clear resets the prompt and attachments.
 - Send changes to a green checkmark and `Sent` state. The Sent button stays enabled; clicking it again does nothing. Clear resets it. This is a front-end demo; no AI service is connected.
-- Subtle synthesized button sounds play after the first user interaction. There is no mute control.
 - The close icon is intentionally inert, as requested.
 
 ## Easy customisation
