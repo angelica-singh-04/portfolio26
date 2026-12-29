@@ -54,6 +54,14 @@ window.addEventListener("storage", (event) => {
   if (getTheme() !== "christmas") setTheme(mode);
 });
 
+let running = null; // the fade in progress, if any
+
+// End a theme fade at once. Tells whether there was one (see onPointerDown in router.js).
+export function skipThemeFade() {
+  running?.skipTransition();
+  return Boolean(running);
+}
+
 // Show the saved mode without leaving the page.
 export function showMode() {
   const root = document.documentElement;
@@ -64,7 +72,13 @@ export function showMode() {
   // Cross-fade the whole page instead of every colour changing on its own.
   root.classList.add("theme-switching");
   const transition = document.startViewTransition(apply);
-  transition.finished.finally(() => root.classList.remove("theme-switching"));
+  running = transition;
+  transition.ready.catch(() => {}); // a second click skips the first fade
+  transition.finished.finally(() => {
+    if (running !== transition) return;
+    running = null;
+    root.classList.remove("theme-switching");
+  });
 }
 
 function subscribe(listener) {

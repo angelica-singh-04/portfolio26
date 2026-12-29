@@ -101,7 +101,7 @@ function ChristmasToggle({ isOn }) {
 export default function Footer() {
   const theme = useTheme();
   const isDark = theme !== "light";
-  const Icon = isDark ? Moon : SunDim;
+  const Icon = isDark ? SunDim : Moon;
 
   return (
     <footer className="site-footer">

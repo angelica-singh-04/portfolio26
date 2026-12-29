@@ -89,12 +89,13 @@
   --font-main: "Geist Variable", sans-serif;
   --font-size-body: 15px;
   --font-size-small: 13px;
+  --font-size-section-title: 14px; /* "featured projects", "writing", etc. on every page */
 
   /* Layout */
   --page-width: 580px;   /* content width on every page */
   --page-gutter: 20px;   /* minimum space at the screen edges */
   --page-padding-top: 110px;
-  --page-padding-bottom: 8px; /* gap below the footer, on every page */
+  --page-padding-bottom: 16px; /* gap below the footer, on every page */
 
   /* Shapes */
   --radius-card: 22px;
@@ -104,6 +105,7 @@
 
   /* Speed of animations */
   --transition-speed: 350ms;
+  --theme-fade-speed: 800ms; /* switching between light, dark and Christmas */
 }
 
 /* Selected text: a light tint of the orange instead of the browser's blue. The words keep their own colour.
@@ -175,7 +177,7 @@
 
 /* Switching theme is a plain cross-fade, without the page-change movement */
 .theme-switching::view-transition-old(root),
-.theme-switching::view-transition-new(root) { animation-delay: 0ms; animation-duration: 350ms; animation-timing-function: ease-in-out; }
+.theme-switching::view-transition-new(root) { animation-delay: 0ms; animation-duration: var(--theme-fade-speed); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
 .theme-switching::view-transition-old(root) { animation-name: none; }
 .theme-switching::view-transition-new(root) { animation-name: theme-fade-in; }
 
@@ -234,7 +236,7 @@ body::-webkit-scrollbar { display: none; }
   width: 100%;
 }
 .hero-top {
-  --bar-space: 4px; /* room above the name; leaves space for the icon tooltips */
+  --bar-space: 20px; /* room above the name; leaves space for the icon tooltips */
   align-items: flex-start;
   display: flex;
   justify-content: space-between;
@@ -1063,7 +1065,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 .project-detail-designs { margin-top: 28px; }
 .project-detail-designs h2 {
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-section-title);
   color:var(--text-8c8c8c);
   font-weight: 400;
   margin: 0 0 10px;
@@ -1211,7 +1213,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
 .cs-section { margin-top: 60px; scroll-margin-top: 40px; }
 .cs-section h2 { /* same as the section titles on the About and home pages */
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-section-title);
   font-weight: 400;
   line-height: 1.4;
   margin: 0 0 12px;
@@ -1602,7 +1604,7 @@ html:has(.hero-top) { scroll-padding-top: 100px; }
   animation: work-card-in 520ms cubic-bezier(.22, 1, .36, 1) both;
   animation-delay: calc(min(var(--order, 0), 8) * 45ms);
   background: var(--surface-f3f3f3);
-  border: 5px solid #f4f4f4;
+  border: 5px solid var(--surface-f4f4f4);
   border-radius: 12px;
   box-sizing: border-box;
   color: inherit;
@@ -1686,7 +1688,7 @@ div.work-gallery-card { cursor: default; }
 .about-section { margin-top: 44px; }
 .about-section h2 { /* same as the section titles on the home page */
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-section-title);
   font-weight: 400;
   line-height: 1.4;
   margin: 0 0 12px;
@@ -2171,7 +2173,7 @@ div.work-gallery-card { cursor: default; }
   outline-offset: 3px;
 }
 .about-local-time { color: var(--text-888); font-size: 10px; }
-.section-title { color: var(--text-secondary); }
+.section-title { color: var(--text-secondary); font-size: var(--font-size-section-title); }
 .muted { color: var(--text-secondary); }
 
 /* Small arrow that slides in after a title when its card or row is hovered */
@@ -2297,7 +2299,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 }
 .featured-projects-title {
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-section-title);
   font-weight: 400;
   line-height: 1.4;
   margin: 0;
@@ -2414,7 +2416,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
 .homepage-writing-header h2,
 .writing-archive-header h1 {
   color: var(--text-8c8c8c);
-  font-size: 15px;
+  font-size: var(--font-size-section-title);
   font-weight: 400;
   line-height: 1.4;
   margin: 0;
@@ -2513,7 +2515,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   margin: 0 auto;
   max-width: calc(var(--page-width) + 2 * var(--page-gutter));
   min-height: 100vh;
-  padding: 110px var(--page-gutter) 64px;
+  padding: 110px var(--page-gutter) var(--page-padding-bottom);
   width: 100%;
 }
 .writing-archive-header {
@@ -2858,7 +2860,7 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   .homepage-writing-title { font-size: 12px; }
   .homepage-writing-title .homepage-writing-text { font-size: 12px; }
   .homepage-writing-text { padding: 0; }
-  .writing-archive-page { padding: 110px 20px 48px; }
+  .writing-archive-page { padding: 110px 20px var(--page-padding-bottom); }
   .experiment-dialog-panel { border-radius: 12px; padding: 12px; }
 }
 
@@ -2985,12 +2987,12 @@ a:focus-visible > * > .hover-arrow { opacity: 1; transform: none; }
   color: var(--text-52525c);
   cursor: pointer;
   display: inline-flex;
-  height: 32px;
+  height: 26px;
   justify-content: center;
   margin: -6px;
   padding: 0;
   transition: color 180ms ease;
-  width: 32px;
+  width: 26px;
 }
 .theme-toggle:hover { color: var(--text-222); }
 .theme-toggle:focus-visible { outline: 2px solid var(--text-secondary); }

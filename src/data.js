@@ -442,6 +442,29 @@ export const aboutHoverCompanies = [
 
 export const writingEntries = [
   {
+    // Coming soon: add `href` and `dateTime` (and a real date) once it is published.
+    id: "open-source-observability",
+    title: "Shipping the Front Door for an Open-Source Observability Platform",
+    date: "coming soon",
+    thumbnail: "/coverimg/writing_observability.png",
+  },
+  {
+    id: "flutter-kanpur-community",
+    title: "Reimagining the Flutter Kanpur Community Experience",
+    date: "17 January, 2026",
+    dateTime: "2026-01-17",
+    href: "https://medium.com/@angelica21/ui-ux-case-study-the-flutterkanpur-app-revamp-f801c97d36d7",
+    thumbnail: "/coverimg/writing_flutterkanpur.png",
+  },
+  {
+    id: "avelia-post-booking",
+    title: "Rethinking the Post-Booking Airport Experience",
+    date: "7 May, 2026",
+    dateTime: "2026-05-07",
+    href: "https://medium.com/@angelica21/avelia-the-post-booking-airport-experience-deeb0832d3cb",
+    thumbnail: "/coverimg/writing_avelia.png",
+  },
+  {
     id: "zomato-meal-planning",
     title: "What Should I Eat Today? Exploring AI-Powered Meal Planning with\u00a0Zomato", // \u00a0 keeps "with Zomato" together on the second line
     date: "23 May, 2026",
@@ -456,29 +479,6 @@ export const writingEntries = [
     dateTime: "2025-04-08",
     href: "https://medium.com/@angelica21/linkedin-reimagined-a-ui-ux-case-study-on-website-redesign-8ab2509e1964",
     thumbnail: "/coverimg/writing_linkedin.png",
-  },
-  {
-    id: "avelia-post-booking",
-    title: "Rethinking the Post-Booking Airport Experience",
-    date: "7 May, 2026",
-    dateTime: "2026-05-07",
-    href: "https://medium.com/@angelica21/avelia-the-post-booking-airport-experience-deeb0832d3cb",
-    thumbnail: "/coverimg/writing_avelia.png",
-  },
-  {
-    id: "flutter-kanpur-community",
-    title: "Reimagining the Flutter Kanpur Community Experience",
-    date: "17 January, 2026",
-    dateTime: "2026-01-17",
-    href: "https://medium.com/@angelica21/ui-ux-case-study-the-flutterkanpur-app-revamp-f801c97d36d7",
-    thumbnail: "/coverimg/writing_flutterkanpur.png",
-  },
-  {
-    // Coming soon: add `href` and `dateTime` (and a real date) once it is published.
-    id: "open-source-observability",
-    title: "Shipping the Front Door for an Open-Source Observability Platform",
-    date: "coming soon",
-    thumbnail: "/coverimg/writing_observability.png",
   },
 ];
 

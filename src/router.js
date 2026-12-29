@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { projects } from "./data.js";
-import { followPath, getTheme } from "./theme.js";
+import { followPath, getTheme, skipThemeFade } from "./theme.js";
 
 // Moves between the site's own pages without reloading, so the old page can fade
 // smoothly into the new one. Plain <a href="/about"> links work as they are.
@@ -104,7 +104,7 @@ export function usePath() {
     // Browsers ignore clicks during a fade. End it at once and pass the click on
     // to whatever is under the pointer, so quick visitors never have to wait.
     function onPointerDown() {
-      interrupted = Boolean(running);
+      interrupted = skipThemeFade() || Boolean(running);
       running?.skipTransition();
     }
 
