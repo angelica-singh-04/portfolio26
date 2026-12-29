@@ -94,7 +94,7 @@
   --page-width: 580px;   /* content width on every page */
   --page-gutter: 20px;   /* minimum space at the screen edges */
   --page-padding-top: 110px;
-  --page-padding-bottom: 16px; /* gap below the footer, on every page */
+  --page-padding-bottom: 8px; /* gap below the footer, on every page */
 
   /* Shapes */
   --radius-card: 22px;
